@@ -6,8 +6,9 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>JagoKita — Program Belajar Matematika &amp; Numerasi Interaktif</title>
 <meta content="Program belajar Matematika &amp; Numerasi via webinar live dan private class intensif bersama JagoKita. Kuota terbatas 50 peserta per batch!" name="description"/>
-<!-- Favicon Placeholder -->
-<link href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2303359a%22/&gt;&lt;text x=%2250%22 y=%2268%22 font-family=%22Montserrat,sans-serif%22 font-size=%2258%22 font-weight=%22900%22 fill=%22%2397de2e%22 text-anchor=%22middle%22&gt;K&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="{{ asset('favicon.png') }}"/>
+<link rel="apple-touch-icon" href="{{ asset('favicon.png') }}"/>
 <!-- Google Fonts: Montserrat & Poppins -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -203,23 +204,14 @@
       font-weight: 800;
       font-size: 22px;
       color: var(--primary);
+      text-decoration: none;
     }
-    .logo-box {
+    .logo-brand img.brand-logo-img {
       width: 42px;
       height: 42px;
-      background: var(--primary);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(3, 53, 154, 0.25);
-    }
-    .logo-box span {
-      font-family: var(--font-heading);
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
     }
     .logo-brand .brand-text {
       letter-spacing: -0.5px;
@@ -1234,9 +1226,7 @@
            Tempat ganti logo: Ganti .logo-brand di bawah dengan <img src="URL_LOGO" alt="JagoKita">
       -->
 <a aria-label="JagoKita Beranda" class="logo-brand" href="#hero">
-<div class="logo-box">
-<span>K</span>
-</div>
+<img src="{{ asset('images/logo.png') }}" alt="JagoKita" class="brand-logo-img">
 <div class="brand-text">Jago<span>Kita</span></div>
 </a>
 <!-- Desktop Navigation Menu -->
@@ -1937,9 +1927,7 @@
 <div class="footer-grid"><!-- Kolom Brand -->
 <div class="footer-brand">
 <div class="logo-brand">
-<div class="logo-box">
-<span>K</span>
-</div>
+<img src="{{ asset('images/logo.png') }}" alt="JagoKita" class="brand-logo-img">
 <div class="brand-text" style="color: #ffffff;">Jago<span style="color: var(--accent);">Kita</span></div>
 </div>
 <p>
