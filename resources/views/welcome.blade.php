@@ -1,223 +1,2084 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<html class="scroll-smooth" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JagoKita — Program Belajar Matematika &amp; Numerasi Interaktif</title>
+<meta content="Program belajar Matematika &amp; Numerasi via webinar live dan private class intensif bersama JagoKita. Kuota terbatas 50 peserta per batch!" name="description"/>
+<!-- Favicon Placeholder -->
+<link href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2303359a%22/&gt;&lt;text x=%2250%22 y=%2268%22 font-family=%22Montserrat,sans-serif%22 font-size=%2258%22 font-weight=%22900%22 fill=%22%2397de2e%22 text-anchor=%22middle%22&gt;K&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
+<!-- Google Fonts: Montserrat & Poppins -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME CONFIGURATION
+       Warna dan spesifikasi identitas visual JagoKita
+       ========================================================================== */
+    :root {
+      --primary: #03359a;        /* Biru tua utama */
+      --accent: #97de2e;         /* Hijau lime CTA & highlight */
+      --bg-page: #f9fbfd;        /* Background utama bersih */
+      --secondary: #1b466d;      /* Biru kelam section gelap & teks */
+      --secondary-green: #5d9a65;/* Hijau pendukung & border */
+      --text-dark: #0f172a;      /* Teks judul gelap */
+      --text-body: #334155;      /* Teks paragraf */
+      --text-muted: #64748b;     /* Teks sekunder/keterangan */
+      --surface-white: #ffffff;  /* Warna kartu & kontainer putih */
+      --border-light: #e2e8f0;   /* Garis pemisah halus */
+      --shadow-sm: 0 2px 8px rgba(3, 53, 154, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(3, 53, 154, 0.08), 0 4px 12px -2px rgba(3, 53, 154, 0.04);
+      --shadow-lg: 0 16px 36px -6px rgba(3, 53, 154, 0.12), 0 8px 16px -4px rgba(3, 53, 154, 0.06);
+      --shadow-glow: 0 0 24px rgba(151, 222, 46, 0.35);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+      --font-quote: 'Times New Roman', serif;
+    }
 
-        @fonts
+    /* Reset dasar & layout */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        <!-- Styles / Scripts -->
-        @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-            @vite(['resources/css/app.css', 'resources/js/app.js'])
-        @else
-            <style>
-                /*! tailwindcss v4.0.7 | MIT License | https://tailwindcss.com */ @layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-x-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:""}}}@layer theme{:root,:host{--font-sans:"Instrument Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-serif:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-red-50:oklch(97.1% .013 17.38);--color-red-100:oklch(93.6% .032 17.717);--color-red-200:oklch(88.5% .062 18.334);--color-red-300:oklch(80.8% .114 19.571);--color-red-400:oklch(70.4% .191 22.216);--color-red-500:oklch(63.7% .237 25.331);--color-red-600:oklch(57.7% .245 27.325);--color-red-700:oklch(50.5% .213 27.518);--color-red-800:oklch(44.4% .177 26.899);--color-red-900:oklch(39.6% .141 25.723);--color-red-950:oklch(25.8% .092 26.042);--color-orange-50:oklch(98% .016 73.684);--color-orange-100:oklch(95.4% .038 75.164);--color-orange-200:oklch(90.1% .076 70.697);--color-orange-300:oklch(83.7% .128 66.29);--color-orange-400:oklch(75% .183 55.934);--color-orange-500:oklch(70.5% .213 47.604);--color-orange-600:oklch(64.6% .222 41.116);--color-orange-700:oklch(55.3% .195 38.402);--color-orange-800:oklch(47% .157 37.304);--color-orange-900:oklch(40.8% .123 38.172);--color-orange-950:oklch(26.6% .079 36.259);--color-amber-50:oklch(98.7% .022 95.277);--color-amber-100:oklch(96.2% .059 95.617);--color-amber-200:oklch(92.4% .12 95.746);--color-amber-300:oklch(87.9% .169 91.605);--color-amber-400:oklch(82.8% .189 84.429);--color-amber-500:oklch(76.9% .188 70.08);--color-amber-600:oklch(66.6% .179 58.318);--color-amber-700:oklch(55.5% .163 48.998);--color-amber-800:oklch(47.3% .137 46.201);--color-amber-900:oklch(41.4% .112 45.904);--color-amber-950:oklch(27.9% .077 45.635);--color-yellow-50:oklch(98.7% .026 102.212);--color-yellow-100:oklch(97.3% .071 103.193);--color-yellow-200:oklch(94.5% .129 101.54);--color-yellow-300:oklch(90.5% .182 98.111);--color-yellow-400:oklch(85.2% .199 91.936);--color-yellow-500:oklch(79.5% .184 86.047);--color-yellow-600:oklch(68.1% .162 75.834);--color-yellow-700:oklch(55.4% .135 66.442);--color-yellow-800:oklch(47.6% .114 61.907);--color-yellow-900:oklch(42.1% .095 57.708);--color-yellow-950:oklch(28.6% .066 53.813);--color-lime-50:oklch(98.6% .031 120.757);--color-lime-100:oklch(96.7% .067 122.328);--color-lime-200:oklch(93.8% .127 124.321);--color-lime-300:oklch(89.7% .196 126.665);--color-lime-400:oklch(84.1% .238 128.85);--color-lime-500:oklch(76.8% .233 130.85);--color-lime-600:oklch(64.8% .2 131.684);--color-lime-700:oklch(53.2% .157 131.589);--color-lime-800:oklch(45.3% .124 130.933);--color-lime-900:oklch(40.5% .101 131.063);--color-lime-950:oklch(27.4% .072 132.109);--color-green-50:oklch(98.2% .018 155.826);--color-green-100:oklch(96.2% .044 156.743);--color-green-200:oklch(92.5% .084 155.995);--color-green-300:oklch(87.1% .15 154.449);--color-green-400:oklch(79.2% .209 151.711);--color-green-500:oklch(72.3% .219 149.579);--color-green-600:oklch(62.7% .194 149.214);--color-green-700:oklch(52.7% .154 150.069);--color-green-800:oklch(44.8% .119 151.328);--color-green-900:oklch(39.3% .095 152.535);--color-green-950:oklch(26.6% .065 152.934);--color-emerald-50:oklch(97.9% .021 166.113);--color-emerald-100:oklch(95% .052 163.051);--color-emerald-200:oklch(90.5% .093 164.15);--color-emerald-300:oklch(84.5% .143 164.978);--color-emerald-400:oklch(76.5% .177 163.223);--color-emerald-500:oklch(69.6% .17 162.48);--color-emerald-600:oklch(59.6% .145 163.225);--color-emerald-700:oklch(50.8% .118 165.612);--color-emerald-800:oklch(43.2% .095 166.913);--color-emerald-900:oklch(37.8% .077 168.94);--color-emerald-950:oklch(26.2% .051 172.552);--color-teal-50:oklch(98.4% .014 180.72);--color-teal-100:oklch(95.3% .051 180.801);--color-teal-200:oklch(91% .096 180.426);--color-teal-300:oklch(85.5% .138 181.071);--color-teal-400:oklch(77.7% .152 181.912);--color-teal-500:oklch(70.4% .14 182.503);--color-teal-600:oklch(60% .118 184.704);--color-teal-700:oklch(51.1% .096 186.391);--color-teal-800:oklch(43.7% .078 188.216);--color-teal-900:oklch(38.6% .063 188.416);--color-teal-950:oklch(27.7% .046 192.524);--color-cyan-50:oklch(98.4% .019 200.873);--color-cyan-100:oklch(95.6% .045 203.388);--color-cyan-200:oklch(91.7% .08 205.041);--color-cyan-300:oklch(86.5% .127 207.078);--color-cyan-400:oklch(78.9% .154 211.53);--color-cyan-500:oklch(71.5% .143 215.221);--color-cyan-600:oklch(60.9% .126 221.723);--color-cyan-700:oklch(52% .105 223.128);--color-cyan-800:oklch(45% .085 224.283);--color-cyan-900:oklch(39.8% .07 227.392);--color-cyan-950:oklch(30.2% .056 229.695);--color-sky-50:oklch(97.7% .013 236.62);--color-sky-100:oklch(95.1% .026 236.824);--color-sky-200:oklch(90.1% .058 230.902);--color-sky-300:oklch(82.8% .111 230.318);--color-sky-400:oklch(74.6% .16 232.661);--color-sky-500:oklch(68.5% .169 237.323);--color-sky-600:oklch(58.8% .158 241.966);--color-sky-700:oklch(50% .134 242.749);--color-sky-800:oklch(44.3% .11 240.79);--color-sky-900:oklch(39.1% .09 240.876);--color-sky-950:oklch(29.3% .066 243.157);--color-blue-50:oklch(97% .014 254.604);--color-blue-100:oklch(93.2% .032 255.585);--color-blue-200:oklch(88.2% .059 254.128);--color-blue-300:oklch(80.9% .105 251.813);--color-blue-400:oklch(70.7% .165 254.624);--color-blue-500:oklch(62.3% .214 259.815);--color-blue-600:oklch(54.6% .245 262.881);--color-blue-700:oklch(48.8% .243 264.376);--color-blue-800:oklch(42.4% .199 265.638);--color-blue-900:oklch(37.9% .146 265.522);--color-blue-950:oklch(28.2% .091 267.935);--color-indigo-50:oklch(96.2% .018 272.314);--color-indigo-100:oklch(93% .034 272.788);--color-indigo-200:oklch(87% .065 274.039);--color-indigo-300:oklch(78.5% .115 274.713);--color-indigo-400:oklch(67.3% .182 276.935);--color-indigo-500:oklch(58.5% .233 277.117);--color-indigo-600:oklch(51.1% .262 276.966);--color-indigo-700:oklch(45.7% .24 277.023);--color-indigo-800:oklch(39.8% .195 277.366);--color-indigo-900:oklch(35.9% .144 278.697);--color-indigo-950:oklch(25.7% .09 281.288);--color-violet-50:oklch(96.9% .016 293.756);--color-violet-100:oklch(94.3% .029 294.588);--color-violet-200:oklch(89.4% .057 293.283);--color-violet-300:oklch(81.1% .111 293.571);--color-violet-400:oklch(70.2% .183 293.541);--color-violet-500:oklch(60.6% .25 292.717);--color-violet-600:oklch(54.1% .281 293.009);--color-violet-700:oklch(49.1% .27 292.581);--color-violet-800:oklch(43.2% .232 292.759);--color-violet-900:oklch(38% .189 293.745);--color-violet-950:oklch(28.3% .141 291.089);--color-purple-50:oklch(97.7% .014 308.299);--color-purple-100:oklch(94.6% .033 307.174);--color-purple-200:oklch(90.2% .063 306.703);--color-purple-300:oklch(82.7% .119 306.383);--color-purple-400:oklch(71.4% .203 305.504);--color-purple-500:oklch(62.7% .265 303.9);--color-purple-600:oklch(55.8% .288 302.321);--color-purple-700:oklch(49.6% .265 301.924);--color-purple-800:oklch(43.8% .218 303.724);--color-purple-900:oklch(38.1% .176 304.987);--color-purple-950:oklch(29.1% .149 302.717);--color-fuchsia-50:oklch(97.7% .017 320.058);--color-fuchsia-100:oklch(95.2% .037 318.852);--color-fuchsia-200:oklch(90.3% .076 319.62);--color-fuchsia-300:oklch(83.3% .145 321.434);--color-fuchsia-400:oklch(74% .238 322.16);--color-fuchsia-500:oklch(66.7% .295 322.15);--color-fuchsia-600:oklch(59.1% .293 322.896);--color-fuchsia-700:oklch(51.8% .253 323.949);--color-fuchsia-800:oklch(45.2% .211 324.591);--color-fuchsia-900:oklch(40.1% .17 325.612);--color-fuchsia-950:oklch(29.3% .136 325.661);--color-pink-50:oklch(97.1% .014 343.198);--color-pink-100:oklch(94.8% .028 342.258);--color-pink-200:oklch(89.9% .061 343.231);--color-pink-300:oklch(82.3% .12 346.018);--color-pink-400:oklch(71.8% .202 349.761);--color-pink-500:oklch(65.6% .241 354.308);--color-pink-600:oklch(59.2% .249 .584);--color-pink-700:oklch(52.5% .223 3.958);--color-pink-800:oklch(45.9% .187 3.815);--color-pink-900:oklch(40.8% .153 2.432);--color-pink-950:oklch(28.4% .109 3.907);--color-rose-50:oklch(96.9% .015 12.422);--color-rose-100:oklch(94.1% .03 12.58);--color-rose-200:oklch(89.2% .058 10.001);--color-rose-300:oklch(81% .117 11.638);--color-rose-400:oklch(71.2% .194 13.428);--color-rose-500:oklch(64.5% .246 16.439);--color-rose-600:oklch(58.6% .253 17.585);--color-rose-700:oklch(51.4% .222 16.935);--color-rose-800:oklch(45.5% .188 13.697);--color-rose-900:oklch(41% .159 10.272);--color-rose-950:oklch(27.1% .105 12.094);--color-slate-50:oklch(98.4% .003 247.858);--color-slate-100:oklch(96.8% .007 247.896);--color-slate-200:oklch(92.9% .013 255.508);--color-slate-300:oklch(86.9% .022 252.894);--color-slate-400:oklch(70.4% .04 256.788);--color-slate-500:oklch(55.4% .046 257.417);--color-slate-600:oklch(44.6% .043 257.281);--color-slate-700:oklch(37.2% .044 257.287);--color-slate-800:oklch(27.9% .041 260.031);--color-slate-900:oklch(20.8% .042 265.755);--color-slate-950:oklch(12.9% .042 264.695);--color-gray-50:oklch(98.5% .002 247.839);--color-gray-100:oklch(96.7% .003 264.542);--color-gray-200:oklch(92.8% .006 264.531);--color-gray-300:oklch(87.2% .01 258.338);--color-gray-400:oklch(70.7% .022 261.325);--color-gray-500:oklch(55.1% .027 264.364);--color-gray-600:oklch(44.6% .03 256.802);--color-gray-700:oklch(37.3% .034 259.733);--color-gray-800:oklch(27.8% .033 256.848);--color-gray-900:oklch(21% .034 264.665);--color-gray-950:oklch(13% .028 261.692);--color-zinc-50:oklch(98.5% 0 0);--color-zinc-100:oklch(96.7% .001 286.375);--color-zinc-200:oklch(92% .004 286.32);--color-zinc-300:oklch(87.1% .006 286.286);--color-zinc-400:oklch(70.5% .015 286.067);--color-zinc-500:oklch(55.2% .016 285.938);--color-zinc-600:oklch(44.2% .017 285.786);--color-zinc-700:oklch(37% .013 285.805);--color-zinc-800:oklch(27.4% .006 286.033);--color-zinc-900:oklch(21% .006 285.885);--color-zinc-950:oklch(14.1% .005 285.823);--color-neutral-50:oklch(98.5% 0 0);--color-neutral-100:oklch(97% 0 0);--color-neutral-200:oklch(92.2% 0 0);--color-neutral-300:oklch(87% 0 0);--color-neutral-400:oklch(70.8% 0 0);--color-neutral-500:oklch(55.6% 0 0);--color-neutral-600:oklch(43.9% 0 0);--color-neutral-700:oklch(37.1% 0 0);--color-neutral-800:oklch(26.9% 0 0);--color-neutral-900:oklch(20.5% 0 0);--color-neutral-950:oklch(14.5% 0 0);--color-stone-50:oklch(98.5% .001 106.423);--color-stone-100:oklch(97% .001 106.424);--color-stone-200:oklch(92.3% .003 48.717);--color-stone-300:oklch(86.9% .005 56.366);--color-stone-400:oklch(70.9% .01 56.259);--color-stone-500:oklch(55.3% .013 58.071);--color-stone-600:oklch(44.4% .011 73.639);--color-stone-700:oklch(37.4% .01 67.558);--color-stone-800:oklch(26.8% .007 34.298);--color-stone-900:oklch(21.6% .006 56.043);--color-stone-950:oklch(14.7% .004 49.25);--color-black:#000;--color-white:#fff;--spacing:.25rem;--breakpoint-sm:40rem;--breakpoint-md:48rem;--breakpoint-lg:64rem;--breakpoint-xl:80rem;--breakpoint-2xl:96rem;--container-3xs:16rem;--container-2xs:18rem;--container-xs:20rem;--container-sm:24rem;--container-md:28rem;--container-lg:32rem;--container-xl:36rem;--container-2xl:42rem;--container-3xl:48rem;--container-4xl:56rem;--container-5xl:64rem;--container-6xl:72rem;--container-7xl:80rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height: 1.5 ;--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height: 1.2 ;--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-6xl:3.75rem;--text-6xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--text-9xl:8rem;--text-9xl--line-height:1;--font-weight-thin:100;--font-weight-extralight:200;--font-weight-light:300;--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-extrabold:800;--font-weight-black:900;--tracking-tighter:-.05em;--tracking-tight:-.025em;--tracking-normal:0em;--tracking-wide:.025em;--tracking-wider:.05em;--tracking-widest:.1em;--leading-tight:1.25;--leading-snug:1.375;--leading-normal:1.5;--leading-relaxed:1.625;--leading-loose:2;--radius-xs:.125rem;--radius-sm:.25rem;--radius-md:.375rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--radius-4xl:2rem;--shadow-2xs:0 1px #0000000d;--shadow-xs:0 1px 2px 0 #0000000d;--shadow-sm:0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a;--shadow-md:0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;--shadow-lg:0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;--shadow-xl:0 20px 25px -5px #0000001a, 0 8px 10px -6px #0000001a;--shadow-2xl:0 25px 50px -12px #00000040;--inset-shadow-2xs:inset 0 1px #0000000d;--inset-shadow-xs:inset 0 1px 1px #0000000d;--inset-shadow-sm:inset 0 2px 4px #0000000d;--drop-shadow-xs:0 1px 1px #0000000d;--drop-shadow-sm:0 1px 2px #00000026;--drop-shadow-md:0 3px 3px #0000001f;--drop-shadow-lg:0 4px 4px #00000026;--drop-shadow-xl:0 9px 7px #0000001a;--drop-shadow-2xl:0 25px 25px #00000026;--ease-in:cubic-bezier(.4, 0, 1, 1);--ease-out:cubic-bezier(0, 0, .2, 1);--ease-in-out:cubic-bezier(.4, 0, .2, 1);--animate-spin:spin 1s linear infinite;--animate-ping:ping 1s cubic-bezier(0, 0, .2, 1) infinite;--animate-pulse:pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;--animate-bounce:bounce 1s infinite;--blur-xs:4px;--blur-sm:8px;--blur-md:12px;--blur-lg:16px;--blur-xl:24px;--blur-2xl:40px;--blur-3xl:64px;--perspective-dramatic:100px;--perspective-near:300px;--perspective-normal:500px;--perspective-midrange:800px;--perspective-distant:1200px;--aspect-video:16 / 9;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab,red,red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.static{position:static}.inset-0{inset:calc(var(--spacing) * 0)}.start{inset-inline-start:var(--spacing)}.top-0{top:calc(var(--spacing) * 0)}.right-0{right:calc(var(--spacing) * 0)}.container{width:100%}@media(min-width:40rem){.container{max-width:40rem}}@media(min-width:48rem){.container{max-width:48rem}}@media(min-width:64rem){.container{max-width:64rem}}@media(min-width:80rem){.container{max-width:80rem}}@media(min-width:96rem){.container{max-width:96rem}}.mx-auto{margin-inline:auto}.-mt-\[6\.6rem\]{margin-top:-6.6rem}.-mt-px{margin-top:-1px}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-8{margin-top:calc(var(--spacing) * 8)}.mr-2{margin-right:calc(var(--spacing) * 2)}.-mb-px{margin-bottom:-1px}.mb-1{margin-bottom:calc(var(--spacing) * 1)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-4{margin-bottom:calc(var(--spacing) * 4)}.mb-6{margin-bottom:calc(var(--spacing) * 6)}.-ml-8{margin-left:calc(var(--spacing) * -8)}.-ml-px{margin-left:-1px}.ml-1{margin-left:calc(var(--spacing) * 1)}.ml-2{margin-left:calc(var(--spacing) * 2)}.ml-4{margin-left:calc(var(--spacing) * 4)}.ml-12{margin-left:calc(var(--spacing) * 12)}.contents{display:contents}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.table{display:table}.aspect-\[335\/364\]{aspect-ratio:335/364}.h-1{height:calc(var(--spacing) * 1)}.h-1\.5{height:calc(var(--spacing) * 1.5)}.h-2{height:calc(var(--spacing) * 2)}.h-2\.5{height:calc(var(--spacing) * 2.5)}.h-3{height:calc(var(--spacing) * 3)}.h-3\.5{height:calc(var(--spacing) * 3.5)}.h-5{height:calc(var(--spacing) * 5)}.h-8{height:calc(var(--spacing) * 8)}.h-14{height:calc(var(--spacing) * 14)}.h-14\.5{height:calc(var(--spacing) * 14.5)}.h-16{height:calc(var(--spacing) * 16)}.min-h-screen{min-height:100vh}.w-1{width:calc(var(--spacing) * 1)}.w-1\.5{width:calc(var(--spacing) * 1.5)}.w-2{width:calc(var(--spacing) * 2)}.w-2\.5{width:calc(var(--spacing) * 2.5)}.w-3{width:calc(var(--spacing) * 3)}.w-3\.5{width:calc(var(--spacing) * 3.5)}.w-5{width:calc(var(--spacing) * 5)}.w-8{width:calc(var(--spacing) * 8)}.w-\[438px\]{width:438px}.w-auto{width:auto}.w-full{width:100%}.max-w-6xl{max-width:var(--container-6xl)}.max-w-\[335px\]{max-width:335px}.max-w-none{max-width:none}.max-w-xl{max-width:var(--container-xl)}.flex-1{flex:1}.shrink-0{flex-shrink:0}.translate-y-0{--tw-translate-y:calc(var(--spacing) * 0);translate:var(--tw-translate-x) var(--tw-translate-y)}.transform{transform:var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)}.cursor-default{cursor:default}.cursor-not-allowed{cursor:not-allowed}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-col-reverse{flex-direction:column-reverse}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.justify-items-center{justify-items:center}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}:where(.space-x-1>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing) * 1) * var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-x-reverse)))}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:3.40282e38px}.rounded-md{border-radius:var(--radius-md)}.rounded-sm{border-radius:var(--radius-sm)}.rounded-t-lg{border-top-left-radius:var(--radius-lg);border-top-right-radius:var(--radius-lg)}.rounded-l-md{border-top-left-radius:var(--radius-md);border-bottom-left-radius:var(--radius-md)}.rounded-r-md{border-top-right-radius:var(--radius-md);border-bottom-right-radius:var(--radius-md)}.rounded-br-lg{border-bottom-right-radius:var(--radius-lg)}.rounded-bl-lg{border-bottom-left-radius:var(--radius-lg)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-\[\#19140035\]{border-color:#19140035}.border-\[\#e3e3e0\]{border-color:#e3e3e0}.border-black{border-color:var(--color-black)}.border-gray-200{border-color:var(--color-gray-200)}.border-gray-300{border-color:var(--color-gray-300)}.border-gray-400{border-color:var(--color-gray-400)}.border-transparent{border-color:#0000}.bg-\[\#1b1b18\]{background-color:#1b1b18}.bg-\[\#FDFDFC\]{background-color:#fdfdfc}.bg-\[\#dbdbd7\]{background-color:#dbdbd7}.bg-\[\#fff2f2\]{background-color:#fff2f2}.bg-gray-100{background-color:var(--color-gray-100)}.bg-gray-200{background-color:var(--color-gray-200)}.bg-white{background-color:var(--color-white)}.p-6{padding:calc(var(--spacing) * 6)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-1{padding-block:calc(var(--spacing) * 1)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-4{padding-block:calc(var(--spacing) * 4)}.pt-8{padding-top:calc(var(--spacing) * 8)}.pb-6{padding-bottom:calc(var(--spacing) * 6)}.pb-12{padding-bottom:calc(var(--spacing) * 12)}.text-center{text-align:center}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-\[13px\]{font-size:13px}.leading-5{--tw-leading:calc(var(--spacing) * 5);line-height:calc(var(--spacing) * 5)}.leading-7{--tw-leading:calc(var(--spacing) * 7);line-height:calc(var(--spacing) * 7)}.leading-\[20px\]{--tw-leading:20px;line-height:20px}.leading-normal{--tw-leading:var(--leading-normal);line-height:var(--leading-normal)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-\[\#1B1B18\],.text-\[\#1b1b18\]{color:#1b1b18}.text-\[\#706f6c\]{color:#706f6c}.text-\[\#F3BEC7\]{color:#f3bec7}.text-\[\#F8B803\]{color:#f8b803}.text-\[\#F53003\],.text-\[\#f53003\]{color:#f53003}.text-gray-200{color:var(--color-gray-200)}.text-gray-300{color:var(--color-gray-300)}.text-gray-400{color:var(--color-gray-400)}.text-gray-500{color:var(--color-gray-500)}.text-gray-600{color:var(--color-gray-600)}.text-gray-700{color:var(--color-gray-700)}.text-gray-800{color:var(--color-gray-800)}.text-gray-900{color:var(--color-gray-900)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-100{opacity:1}.mix-blend-color{mix-blend-mode:color}.mix-blend-darken{mix-blend-mode:darken}.mix-blend-hard-light{mix-blend-mode:hard-light}.mix-blend-multiply{mix-blend-mode:multiply}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-\[0px_0px_1px_0px_rgba\(0\,0\,0\,0\.03\)\,0px_1px_2px_0px_rgba\(0\,0\,0\,0\.06\)\]{--tw-shadow:0px 0px 1px 0px var(--tw-shadow-color,#00000008), 0px 1px 2px 0px var(--tw-shadow-color,#0000000f);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-\[inset_0px_0px_0px_1px_rgba\(26\,26\,0\,0\.16\)\]{--tw-shadow:inset 0px 0px 0px 1px var(--tw-shadow-color,#1a1a0029);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring-gray-300{--tw-ring-color:var(--color-gray-300)}.filter{filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-all{transition-property:all;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.delay-200{transition-delay:.2s}.delay-300{transition-delay:.3s}.delay-400{transition-delay:.4s}.duration-150{--tw-duration:.15s;transition-duration:.15s}.duration-750{--tw-duration:.75s;transition-duration:.75s}.ease-in-out{--tw-ease:var(--ease-in-out);transition-timing-function:var(--ease-in-out)}.\[--stroke-color\:\#1B1B18\]{--stroke-color:#1b1b18}.not-has-\[nav\]\:hidden:not(:has(:is(nav))){display:none}.before\:absolute:before{content:var(--tw-content);position:absolute}.before\:top-0:before{content:var(--tw-content);top:calc(var(--spacing) * 0)}.before\:top-1\/2:before{content:var(--tw-content);top:50%}.before\:bottom-0:before{content:var(--tw-content);bottom:calc(var(--spacing) * 0)}.before\:bottom-1\/2:before{content:var(--tw-content);bottom:50%}.before\:left-\[0\.4rem\]:before{content:var(--tw-content);left:.4rem}.before\:border-l:before{content:var(--tw-content);border-left-style:var(--tw-border-style);border-left-width:1px}.before\:border-\[\#e3e3e0\]:before{content:var(--tw-content);border-color:#e3e3e0}@media(hover:hover){.hover\:border-\[\#1915014a\]:hover{border-color:#1915014a}.hover\:border-\[\#19140035\]:hover{border-color:#19140035}.hover\:border-black:hover{border-color:var(--color-black)}.hover\:bg-black:hover{background-color:var(--color-black)}.hover\:bg-gray-100:hover{background-color:var(--color-gray-100)}.hover\:text-gray-400:hover{color:var(--color-gray-400)}.hover\:text-gray-700:hover{color:var(--color-gray-700)}}.focus\:border-blue-300:focus{border-color:var(--color-blue-300)}.focus\:ring:focus{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.focus\:outline-none:focus{--tw-outline-style:none;outline-style:none}.active\:bg-gray-100:active{background-color:var(--color-gray-100)}.active\:text-gray-500:active{color:var(--color-gray-500)}.active\:text-gray-700:active{color:var(--color-gray-700)}.active\:text-gray-800:active{color:var(--color-gray-800)}@media(min-width:40rem){.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:flex-1{flex:1}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:justify-start{justify-content:flex-start}.sm\:gap-2{gap:calc(var(--spacing) * 2)}.sm\:px-6{padding-inline:calc(var(--spacing) * 6)}.sm\:pt-0{padding-top:calc(var(--spacing) * 0)}}@media(min-width:64rem){.lg\:mt-10{margin-top:calc(var(--spacing) * 10)}.lg\:mb-0{margin-bottom:calc(var(--spacing) * 0)}.lg\:mb-6{margin-bottom:calc(var(--spacing) * 6)}.lg\:-ml-px{margin-left:-1px}.lg\:ml-0{margin-left:calc(var(--spacing) * 0)}.lg\:block{display:block}.lg\:aspect-auto{aspect-ratio:auto}.lg\:w-\[438px\]{width:438px}.lg\:max-w-4xl{max-width:var(--container-4xl)}.lg\:grow{flex-grow:1}.lg\:flex-row{flex-direction:row}.lg\:justify-center{justify-content:center}.lg\:rounded-t-none{border-top-left-radius:0;border-top-right-radius:0}.lg\:rounded-tl-lg{border-top-left-radius:var(--radius-lg)}.lg\:rounded-r-lg{border-top-right-radius:var(--radius-lg);border-bottom-right-radius:var(--radius-lg)}.lg\:rounded-br-none{border-bottom-right-radius:0}.lg\:p-8{padding:calc(var(--spacing) * 8)}.lg\:p-20{padding:calc(var(--spacing) * 20)}.lg\:px-8{padding-inline:calc(var(--spacing) * 8)}.lg\:pb-10{padding-bottom:calc(var(--spacing) * 10)}}.rtl\:flex-row-reverse:where(:dir(rtl),[dir=rtl],[dir=rtl] *){flex-direction:row-reverse}@media(prefers-color-scheme:dark){.dark\:border-\[\#3E3E3A\]{border-color:#3e3e3a}.dark\:border-\[\#eeeeec\]{border-color:#eeeeec}.dark\:border-gray-600{border-color:var(--color-gray-600)}.dark\:bg-\[\#0a0a0a\]{background-color:#0a0a0a}.dark\:bg-\[\#1D0002\]{background-color:#1d0002}.dark\:bg-\[\#3E3E3A\]{background-color:#3e3e3a}.dark\:bg-\[\#161615\]{background-color:#161615}.dark\:bg-\[\#eeeeec\]{background-color:#eeeeec}.dark\:bg-gray-700{background-color:var(--color-gray-700)}.dark\:bg-gray-800{background-color:var(--color-gray-800)}.dark\:bg-gray-900{background-color:var(--color-gray-900)}.dark\:text-\[\#1C1C1A\]{color:#1c1c1a}.dark\:text-\[\#4B0600\]{color:#4b0600}.dark\:text-\[\#391800\]{color:#391800}.dark\:text-\[\#733000\]{color:#733000}.dark\:text-\[\#A1A09A\]{color:#a1a09a}.dark\:text-\[\#EDEDEC\]{color:#ededec}.dark\:text-\[\#F61500\]{color:#f61500}.dark\:text-\[\#FF4433\]{color:#f43}.dark\:text-black{color:var(--color-black)}.dark\:text-gray-200{color:var(--color-gray-200)}.dark\:text-gray-300{color:var(--color-gray-300)}.dark\:text-gray-400{color:var(--color-gray-400)}.dark\:text-gray-600{color:var(--color-gray-600)}.dark\:mix-blend-hard-light{mix-blend-mode:hard-light}.dark\:mix-blend-normal{mix-blend-mode:normal}.dark\:shadow-\[inset_0px_0px_0px_1px_\#fffaed2d\]{--tw-shadow:inset 0px 0px 0px 1px var(--tw-shadow-color,#fffaed2d);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.dark\:\[--stroke-color\:\#FF750F\]{--stroke-color:#ff750f}.dark\:before\:border-\[\#3E3E3A\]:before{content:var(--tw-content);border-color:#3e3e3a}@media(hover:hover){.dark\:hover\:border-\[\#3E3E3A\]:hover{border-color:#3e3e3a}.dark\:hover\:border-\[\#62605b\]:hover{border-color:#62605b}.dark\:hover\:border-white:hover{border-color:var(--color-white)}.dark\:hover\:bg-gray-900:hover{background-color:var(--color-gray-900)}.dark\:hover\:bg-white:hover{background-color:var(--color-white)}.dark\:hover\:text-gray-200:hover{color:var(--color-gray-200)}.dark\:hover\:text-gray-300:hover{color:var(--color-gray-300)}}.dark\:focus\:border-blue-700:focus{border-color:var(--color-blue-700)}.dark\:focus\:border-blue-800:focus{border-color:var(--color-blue-800)}.dark\:active\:bg-gray-700:active{background-color:var(--color-gray-700)}.dark\:active\:text-gray-300:active{color:var(--color-gray-300)}}@starting-style{.starting\:opacity-0{opacity:0}}@media(prefers-reduced-motion:no-preference){@starting-style{.motion-safe\:starting\:-translate-x-\[26px\]{--tw-translate-x: -26px ;translate:var(--tw-translate-x) var(--tw-translate-y)}}@starting-style{.motion-safe\:starting\:-translate-x-\[51px\]{--tw-translate-x: -51px ;translate:var(--tw-translate-x) var(--tw-translate-y)}}@starting-style{.motion-safe\:starting\:-translate-x-\[78px\]{--tw-translate-x: -78px ;translate:var(--tw-translate-x) var(--tw-translate-y)}}@starting-style{.motion-safe\:starting\:-translate-x-\[102px\]{--tw-translate-x: -102px ;translate:var(--tw-translate-x) var(--tw-translate-y)}}@starting-style{.motion-safe\:starting\:translate-y-6{--tw-translate-y:calc(var(--spacing) * 6);translate:var(--tw-translate-x) var(--tw-translate-y)}}}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{75%,to{opacity:0;transform:scale(2)}}@keyframes pulse{50%{opacity:.5}}@keyframes bounce{0%,to{animation-timing-function:cubic-bezier(.8,0,1,1);transform:translateY(-25%)}50%{animation-timing-function:cubic-bezier(0,0,.2,1);transform:none}}
-            </style>
-        @endif
-    </head>
-    <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
-        <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
-            @if (Route::has('login'))
-                <nav class="flex items-center justify-end gap-4">
-                    @auth
-                        <a
-                            href="{{ url('/dashboard') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal"
-                        >
-                            Dashboard
-                        </a>
-                    @else
-                        <a
-                            href="{{ route('login') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                        >
-                            Log in
-                        </a>
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-                        @if (Route::has('register'))
-                            <a
-                                href="{{ route('register') }}"
-                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal">
-                                Register
-                            </a>
-                        @endif
-                    @endauth
-                </nav>
-            @endif
-        </header>
-        <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
-            <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
-                <div class="text-[13px] leading-[20px] flex-1 p-6 pb-6 lg:p-20 lg:pb-10 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none">
-                    <h1 class="mb-1 font-medium">Let's get started</h1>
-                    <p class="mb-2 text-[#706f6c] dark:text-[#A1A09A]">With so many options available to you,<br /> we suggest you start with the following:</p>
-                    <ul class="flex flex-col mb-4 lg:mb-6">
-                        <li class="flex items-center gap-4 py-2 relative before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A] before:top-1/2 before:bottom-0 before:left-[0.4rem] before:absolute">
-                            <span class="relative py-1 bg-white dark:bg-[#161615]">
-                                <span class="flex items-center justify-center rounded-full bg-[#FDFDFC] dark:bg-[#161615] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] w-3.5 h-3.5 border dark:border-[#3E3E3A] border-[#e3e3e0]">
-                                    <span class="rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A] w-1.5 h-1.5"></span>
-                                </span>
-                            </span>
-                            <span>
-                                Read the
-                                <a href="https://laravel.com/docs" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                                    <span>Documentation</span>
-                                    <svg
-                                        width="10"
-                                        height="11"
-                                        viewBox="0 0 10 11"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="w-2.5 h-2.5"
-                                    >
-                                        <path
-                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                            stroke="currentColor"
-                                            stroke-linecap="square"
-                                        />
-                                    </svg>
-                                </a>
-                            </span>
-                        </li>
-                        <li class="flex items-center gap-4 py-2 relative before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A] before:bottom-1/2 before:top-0 before:left-[0.4rem] before:absolute">
-                            <span class="relative py-1 bg-white dark:bg-[#161615]">
-                                <span class="flex items-center justify-center rounded-full bg-[#FDFDFC] dark:bg-[#161615] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] w-3.5 h-3.5 border dark:border-[#3E3E3A] border-[#e3e3e0]">
-                                    <span class="rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A] w-1.5 h-1.5"></span>
-                                </span>
-                            </span>
-                            <span>
-                                Watch video tutorials at
-                                <a href="https://laracasts.com" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                                    <span>Laracasts</span>
-                                    <svg
-                                        width="10"
-                                        height="11"
-                                        viewBox="0 0 10 11"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="w-2.5 h-2.5"
-                                    >
-                                        <path
-                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                            stroke="currentColor"
-                                            stroke-linecap="square"
-                                        />
-                                    </svg>
-                                </a>
-                            </span>
-                        </li>
-                    </ul>
-                    <ul class="flex gap-3 text-sm leading-normal">
-                        <li>
-                            <a href="https://cloud.laravel.com" target="_blank" class="inline-block dark:bg-[#eeeeec] dark:border-[#eeeeec] dark:text-[#1C1C1A] dark:hover:bg-white dark:hover:border-white hover:bg-black hover:border-black px-5 py-1.5 bg-[#1b1b18] rounded-sm border border-black text-white text-sm leading-normal">
-                                Deploy now
-                            </a>
-                        </li>
-                    </ul>
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-dark);
+      line-height: 1.25;
+      font-weight: 800;
+    }
 
-                    <p class="mt-6 lg:mt-10 text-[#706f6c] dark:text-[#A1A09A]">
-                        v{{ app()->version() }}
-                        <a href="https://github.com/laravel/framework/blob/13.x/CHANGELOG.md" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                            <span>View changelog</span>
-                            <svg
-                                width="10"
-                                height="11"
-                                viewBox="0 0 10 11"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                                class="w-2.5 h-2.5"
-                            >
-                                <path
-                                    d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                    stroke="currentColor"
-                                    stroke-linecap="square"
-                                />
-                            </svg>
-                        </a>
-                    </p>
-                </div>
-                <div class="bg-[#fff2f2] dark:bg-[#1D0002] relative lg:-ml-px -mb-px lg:mb-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg aspect-[335/364] lg:aspect-auto w-full lg:w-[438px] shrink-0 overflow-hidden">
-                    {{-- Laravel Logo --}}
-                    <svg class="w-full text-[#F53003] dark:text-[#F61500] transition-all translate-y-0 opacity-100 max-w-none duration-750 starting:opacity-0 motion-safe:starting:translate-y-6" viewBox="0 0 438 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.2036 -3H0V102.197H49.5189V86.7187H17.2036V-3Z" fill="currentColor" />
-                        <path d="M110.256 41.6337C108.061 38.1275 104.945 35.3731 100.905 33.3681C96.8667 31.3647 92.8016 30.3618 88.7131 30.3618C83.4247 30.3618 78.5885 31.3389 74.201 33.2923C69.8111 35.2456 66.0474 37.928 62.9059 41.3333C59.7643 44.7401 57.3198 48.6726 55.5754 53.1293C53.8287 57.589 52.9572 62.274 52.9572 67.1813C52.9572 72.1925 53.8287 76.8995 55.5754 81.3069C57.3191 85.7173 59.7636 89.6241 62.9059 93.0293C66.0474 96.4361 69.8119 99.1155 74.201 101.069C78.5885 103.022 83.4247 103.999 88.7131 103.999C92.8016 103.999 96.8667 102.997 100.905 100.994C104.945 98.9911 108.061 96.2359 110.256 92.7282V102.195H126.563V32.1642H110.256V41.6337ZM108.76 75.7472C107.762 78.4531 106.366 80.8078 104.572 82.8112C102.776 84.8161 100.606 86.4183 98.0637 87.6206C95.5202 88.823 92.7004 89.4238 89.6103 89.4238C86.5178 89.4238 83.7252 88.823 81.2324 87.6206C78.7388 86.4183 76.5949 84.8161 74.7998 82.8112C73.004 80.8078 71.6319 78.4531 70.6856 75.7472C69.7356 73.0421 69.2644 70.1868 69.2644 67.1821C69.2644 64.1758 69.7356 61.3205 70.6856 58.6154C71.6319 55.9102 73.004 53.5571 74.7998 51.5522C76.5949 49.5495 78.738 47.9451 81.2324 46.7427C83.7252 45.5404 86.5178 44.9396 89.6103 44.9396C92.7012 44.9396 95.5202 45.5404 98.0637 46.7427C100.606 47.9451 102.776 49.5487 104.572 51.5522C106.367 53.5571 107.762 55.9102 108.76 58.6154C109.756 61.3205 110.256 64.1758 110.256 67.1821C110.256 70.1868 109.756 73.0421 108.76 75.7472Z" fill="currentColor" />
-                        <path d="M242.805 41.6337C240.611 38.1275 237.494 35.3731 233.455 33.3681C229.416 31.3647 225.351 30.3618 221.262 30.3618C215.974 30.3618 211.138 31.3389 206.75 33.2923C202.36 35.2456 198.597 37.928 195.455 41.3333C192.314 44.7401 189.869 48.6726 188.125 53.1293C186.378 57.589 185.507 62.274 185.507 67.1813C185.507 72.1925 186.378 76.8995 188.125 81.3069C189.868 85.7173 192.313 89.6241 195.455 93.0293C198.597 96.4361 202.361 99.1155 206.75 101.069C211.138 103.022 215.974 103.999 221.262 103.999C225.351 103.999 229.416 102.997 233.455 100.994C237.494 98.9911 240.611 96.2359 242.805 92.7282V102.195H259.112V32.1642H242.805V41.6337ZM241.31 75.7472C240.312 78.4531 238.916 80.8078 237.122 82.8112C235.326 84.8161 233.156 86.4183 230.614 87.6206C228.07 88.823 225.251 89.4238 222.16 89.4238C219.068 89.4238 216.275 88.823 213.782 87.6206C211.289 86.4183 209.145 84.8161 207.35 82.8112C205.554 80.8078 204.182 78.4531 203.236 75.7472C202.286 73.0421 201.814 70.1868 201.814 67.1821C201.814 64.1758 202.286 61.3205 203.236 58.6154C204.182 55.9102 205.554 53.5571 207.35 51.5522C209.145 49.5495 211.288 47.9451 213.782 46.7427C216.275 45.5404 219.068 44.9396 222.16 44.9396C225.251 44.9396 228.07 45.5404 230.614 46.7427C233.156 47.9451 235.326 49.5487 237.122 51.5522C238.917 53.5571 240.312 55.9102 241.31 58.6154C242.306 61.3205 242.806 64.1758 242.806 67.1821C242.805 70.1868 242.305 73.0421 241.31 75.7472Z" fill="currentColor" />
-                        <path d="M438 -3H421.694V102.197H438V-3Z" fill="currentColor" />
-                        <path d="M139.43 102.197H155.735V48.2834H183.712V32.1665H139.43V102.197Z" fill="currentColor" />
-                        <path d="M324.49 32.1665L303.995 85.794L283.498 32.1665H266.983L293.748 102.197H314.242L341.006 32.1665H324.49Z" fill="currentColor" />
-                        <path d="M376.571 30.3656C356.603 30.3656 340.797 46.8497 340.797 67.1828C340.797 89.6597 356.094 104 378.661 104C391.29 104 399.354 99.1488 409.206 88.5848L398.189 80.0226C398.183 80.031 389.874 90.9895 377.468 90.9895C363.048 90.9895 356.977 79.3111 356.977 73.269H411.075C413.917 50.1328 398.775 30.3656 376.571 30.3656ZM357.02 61.0967C357.145 59.7487 359.023 43.3761 376.442 43.3761C393.861 43.3761 395.978 59.7464 396.099 61.0967H357.02Z" fill="currentColor" />
-                    </svg>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-                    {{-- 13 --}}
-                    <svg class="w-[438px] max-w-none relative -mt-[6.6rem] -ml-8 lg:ml-0 [--stroke-color:#1B1B18] dark:[--stroke-color:#FF750F]" viewBox="0 0 440 392" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g class="mix-blend-darken dark:mix-blend-normal transition-all delay-300 opacity-100 duration-750 starting:opacity-0 text-[#1B1B18] dark:text-black">
-                            <mask id="path-1-mask" maskUnits="userSpaceOnUse" x="-0.328613" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="-0.328613" y="103" width="338" height="299"/>
-                                <path d="M234.936 400.8C204.136 400.8 178.936 392.4 159.336 375.6C140.136 358.8 130.536 337 130.536 310.2H200.736C200.736 318.2 203.736 324.8 209.736 330C215.736 335.2 223.736 337.8 233.736 337.8C243.336 337.8 251.136 335 257.136 329.4C263.536 323.8 266.736 316.6 266.736 307.8C266.736 299.8 263.936 293.2 258.336 288C252.736 282.8 245.536 280.2 236.736 280.2H199.536V218.4H236.736C243.536 218.4 249.336 216 254.136 211.2C258.936 206.4 261.336 200.4 261.336 193.2C261.336 184.8 258.736 178.2 253.536 173.4C248.336 168.6 241.736 166.2 233.736 166.2C226.536 166.2 220.336 168.4 215.136 172.8C210.336 177.2 207.936 182.8 207.936 189.6H141.336C141.336 164.8 150.136 144.6 167.736 129C185.336 113 207.936 105 235.536 105C263.136 105 285.536 112.2 302.736 126.6C320.336 141 329.136 160 329.136 183.6C329.136 200.8 324.536 214.8 315.336 225.6C306.136 236 294.336 243.2 279.936 247.2C297.136 252 310.736 260.2 320.736 271.8C331.136 283.4 336.336 298 336.336 315.6C336.336 340.4 326.936 360.8 308.136 376.8C289.336 392.8 264.936 400.8 234.936 400.8Z"/>
-                                <path d="M26.8714 167.6H1.67139V105.2H94.6714V400.2H26.8714V167.6Z"/>
-                            </mask>
-                            <path d="M234.936 400.8C204.136 400.8 178.936 392.4 159.336 375.6C140.136 358.8 130.536 337 130.536 310.2H200.736C200.736 318.2 203.736 324.8 209.736 330C215.736 335.2 223.736 337.8 233.736 337.8C243.336 337.8 251.136 335 257.136 329.4C263.536 323.8 266.736 316.6 266.736 307.8C266.736 299.8 263.936 293.2 258.336 288C252.736 282.8 245.536 280.2 236.736 280.2H199.536V218.4H236.736C243.536 218.4 249.336 216 254.136 211.2C258.936 206.4 261.336 200.4 261.336 193.2C261.336 184.8 258.736 178.2 253.536 173.4C248.336 168.6 241.736 166.2 233.736 166.2C226.536 166.2 220.336 168.4 215.136 172.8C210.336 177.2 207.936 182.8 207.936 189.6H141.336C141.336 164.8 150.136 144.6 167.736 129C185.336 113 207.936 105 235.536 105C263.136 105 285.536 112.2 302.736 126.6C320.336 141 329.136 160 329.136 183.6C329.136 200.8 324.536 214.8 315.336 225.6C306.136 236 294.336 243.2 279.936 247.2C297.136 252 310.736 260.2 320.736 271.8C331.136 283.4 336.336 298 336.336 315.6C336.336 340.4 326.936 360.8 308.136 376.8C289.336 392.8 264.936 400.8 234.936 400.8Z" fill="currentColor"/>
-                            <path d="M26.8714 167.6H1.67139V105.2H94.6714V400.2H26.8714V167.6Z" fill="currentColor"/>
-                            <path d="M234.936 400.8C204.136 400.8 178.936 392.4 159.336 375.6C140.136 358.8 130.536 337 130.536 310.2H200.736C200.736 318.2 203.736 324.8 209.736 330C215.736 335.2 223.736 337.8 233.736 337.8C243.336 337.8 251.136 335 257.136 329.4C263.536 323.8 266.736 316.6 266.736 307.8C266.736 299.8 263.936 293.2 258.336 288C252.736 282.8 245.536 280.2 236.736 280.2H199.536V218.4H236.736C243.536 218.4 249.336 216 254.136 211.2C258.936 206.4 261.336 200.4 261.336 193.2C261.336 184.8 258.736 178.2 253.536 173.4C248.336 168.6 241.736 166.2 233.736 166.2C226.536 166.2 220.336 168.4 215.136 172.8C210.336 177.2 207.936 182.8 207.936 189.6H141.336C141.336 164.8 150.136 144.6 167.736 129C185.336 113 207.936 105 235.536 105C263.136 105 285.536 112.2 302.736 126.6C320.336 141 329.136 160 329.136 183.6C329.136 200.8 324.536 214.8 315.336 225.6C306.136 236 294.336 243.2 279.936 247.2C297.136 252 310.736 260.2 320.736 271.8C331.136 283.4 336.336 298 336.336 315.6C336.336 340.4 326.936 360.8 308.136 376.8C289.336 392.8 264.936 400.8 234.936 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-1-mask)"/>
-                            <path d="M26.8714 167.6H1.67139V105.2H94.6714V400.2H26.8714V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-1-mask)"/>
-                        </g>
+    button {
+      font-family: var(--font-body);
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
 
-                        <g class="transition-all delay-400 opacity-100 duration-750 starting:opacity-0 motion-safe:starting:-translate-x-[26px] text-[#F3BEC7] dark:text-[#4B0600]">
-                            <mask id="path-2-mask" maskUnits="userSpaceOnUse" x="25.3357" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="25.3357" y="103" width="338" height="299"/>
-                                <path d="M260.6 400.8C229.8 400.8 204.6 392.4 185 375.6C165.8 358.8 156.2 337 156.2 310.2H226.4C226.4 318.2 229.4 324.8 235.4 330C241.4 335.2 249.4 337.8 259.4 337.8C269 337.8 276.8 335 282.8 329.4C289.2 323.8 292.4 316.6 292.4 307.8C292.4 299.8 289.6 293.2 284 288C278.4 282.8 271.2 280.2 262.4 280.2H225.2V218.4H262.4C269.2 218.4 275 216 279.8 211.2C284.6 206.4 287 200.4 287 193.2C287 184.8 284.4 178.2 279.2 173.4C274 168.6 267.4 166.2 259.4 166.2C252.2 166.2 246 168.4 240.8 172.8C236 177.2 233.6 182.8 233.6 189.6H167C167 164.8 175.8 144.6 193.4 129C211 113 233.6 105 261.2 105C288.8 105 311.2 112.2 328.4 126.6C346 141 354.8 160 354.8 183.6C354.8 200.8 350.2 214.8 341 225.6C331.8 236 320 243.2 305.6 247.2C322.8 252 336.4 260.2 346.4 271.8C356.8 283.4 362 298 362 315.6C362 340.4 352.6 360.8 333.8 376.8C315 392.8 290.6 400.8 260.6 400.8Z"/>
-                                <path d="M52.5357 167.6H27.3357V105.2H120.336V400.2H52.5357V167.6Z"/>
-                            </mask>
-                            <path d="M260.6 400.8C229.8 400.8 204.6 392.4 185 375.6C165.8 358.8 156.2 337 156.2 310.2H226.4C226.4 318.2 229.4 324.8 235.4 330C241.4 335.2 249.4 337.8 259.4 337.8C269 337.8 276.8 335 282.8 329.4C289.2 323.8 292.4 316.6 292.4 307.8C292.4 299.8 289.6 293.2 284 288C278.4 282.8 271.2 280.2 262.4 280.2H225.2V218.4H262.4C269.2 218.4 275 216 279.8 211.2C284.6 206.4 287 200.4 287 193.2C287 184.8 284.4 178.2 279.2 173.4C274 168.6 267.4 166.2 259.4 166.2C252.2 166.2 246 168.4 240.8 172.8C236 177.2 233.6 182.8 233.6 189.6H167C167 164.8 175.8 144.6 193.4 129C211 113 233.6 105 261.2 105C288.8 105 311.2 112.2 328.4 126.6C346 141 354.8 160 354.8 183.6C354.8 200.8 350.2 214.8 341 225.6C331.8 236 320 243.2 305.6 247.2C322.8 252 336.4 260.2 346.4 271.8C356.8 283.4 362 298 362 315.6C362 340.4 352.6 360.8 333.8 376.8C315 392.8 290.6 400.8 260.6 400.8Z" fill="currentColor"/>
-                            <path d="M52.5357 167.6H27.3357V105.2H120.336V400.2H52.5357V167.6Z" fill="currentColor"/>
-                            <path d="M260.6 400.8C229.8 400.8 204.6 392.4 185 375.6C165.8 358.8 156.2 337 156.2 310.2H226.4C226.4 318.2 229.4 324.8 235.4 330C241.4 335.2 249.4 337.8 259.4 337.8C269 337.8 276.8 335 282.8 329.4C289.2 323.8 292.4 316.6 292.4 307.8C292.4 299.8 289.6 293.2 284 288C278.4 282.8 271.2 280.2 262.4 280.2H225.2V218.4H262.4C269.2 218.4 275 216 279.8 211.2C284.6 206.4 287 200.4 287 193.2C287 184.8 284.4 178.2 279.2 173.4C274 168.6 267.4 166.2 259.4 166.2C252.2 166.2 246 168.4 240.8 172.8C236 177.2 233.6 182.8 233.6 189.6H167C167 164.8 175.8 144.6 193.4 129C211 113 233.6 105 261.2 105C288.8 105 311.2 112.2 328.4 126.6C346 141 354.8 160 354.8 183.6C354.8 200.8 350.2 214.8 341 225.6C331.8 236 320 243.2 305.6 247.2C322.8 252 336.4 260.2 346.4 271.8C356.8 283.4 362 298 362 315.6C362 340.4 352.6 360.8 333.8 376.8C315 392.8 290.6 400.8 260.6 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-2-mask)"/>
-                            <path d="M52.5357 167.6H27.3357V105.2H120.336V400.2H52.5357V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-2-mask)"/>
-                        </g>
-                        
-                        <g class="mix-blend-color dark:mix-blend-hard-light transition-all delay-400 opacity-100 duration-750 starting:opacity-0 motion-safe:starting:-translate-x-[51px] text-[#F8B803] dark:text-[#391800]">
-                            <mask id="path-3-mask" maskUnits="userSpaceOnUse" x="51" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="51" y="103" width="338" height="299"/>
-                                <path d="M286.264 400.8C255.464 400.8 230.264 392.4 210.664 375.6C191.464 358.8 181.864 337 181.864 310.2H252.064C252.064 318.2 255.064 324.8 261.064 330C267.064 335.2 275.064 337.8 285.064 337.8C294.664 337.8 302.464 335 308.464 329.4C314.864 323.8 318.064 316.6 318.064 307.8C318.064 299.8 315.264 293.2 309.664 288C304.064 282.8 296.864 280.2 288.064 280.2H250.864V218.4H288.064C294.864 218.4 300.664 216 305.464 211.2C310.264 206.4 312.664 200.4 312.664 193.2C312.664 184.8 310.064 178.2 304.864 173.4C299.664 168.6 293.064 166.2 285.064 166.2C277.864 166.2 271.664 168.4 266.464 172.8C261.664 177.2 259.264 182.8 259.264 189.6H192.664C192.664 164.8 201.464 144.6 219.064 129C236.664 113 259.264 105 286.864 105C314.464 105 336.864 112.2 354.064 126.6C371.664 141 380.464 160 380.464 183.6C380.464 200.8 375.864 214.8 366.664 225.6C357.464 236 345.664 243.2 331.264 247.2C348.464 252 362.064 260.2 372.064 271.8C382.464 283.4 387.664 298 387.664 315.6C387.664 340.4 378.264 360.8 359.464 376.8C340.664 392.8 316.264 400.8 286.264 400.8Z"/>
-                                <path d="M78.2 167.6H53V105.2H146V400.2H78.2V167.6Z"/>
-                            </mask>
-                            <path d="M286.264 400.8C255.464 400.8 230.264 392.4 210.664 375.6C191.464 358.8 181.864 337 181.864 310.2H252.064C252.064 318.2 255.064 324.8 261.064 330C267.064 335.2 275.064 337.8 285.064 337.8C294.664 337.8 302.464 335 308.464 329.4C314.864 323.8 318.064 316.6 318.064 307.8C318.064 299.8 315.264 293.2 309.664 288C304.064 282.8 296.864 280.2 288.064 280.2H250.864V218.4H288.064C294.864 218.4 300.664 216 305.464 211.2C310.264 206.4 312.664 200.4 312.664 193.2C312.664 184.8 310.064 178.2 304.864 173.4C299.664 168.6 293.064 166.2 285.064 166.2C277.864 166.2 271.664 168.4 266.464 172.8C261.664 177.2 259.264 182.8 259.264 189.6H192.664C192.664 164.8 201.464 144.6 219.064 129C236.664 113 259.264 105 286.864 105C314.464 105 336.864 112.2 354.064 126.6C371.664 141 380.464 160 380.464 183.6C380.464 200.8 375.864 214.8 366.664 225.6C357.464 236 345.664 243.2 331.264 247.2C348.464 252 362.064 260.2 372.064 271.8C382.464 283.4 387.664 298 387.664 315.6C387.664 340.4 378.264 360.8 359.464 376.8C340.664 392.8 316.264 400.8 286.264 400.8Z" fill="currentColor"/>
-                            <path d="M78.2 167.6H53V105.2H146V400.2H78.2V167.6Z" fill="currentColor"/>
-                            <path d="M286.264 400.8C255.464 400.8 230.264 392.4 210.664 375.6C191.464 358.8 181.864 337 181.864 310.2H252.064C252.064 318.2 255.064 324.8 261.064 330C267.064 335.2 275.064 337.8 285.064 337.8C294.664 337.8 302.464 335 308.464 329.4C314.864 323.8 318.064 316.6 318.064 307.8C318.064 299.8 315.264 293.2 309.664 288C304.064 282.8 296.864 280.2 288.064 280.2H250.864V218.4H288.064C294.864 218.4 300.664 216 305.464 211.2C310.264 206.4 312.664 200.4 312.664 193.2C312.664 184.8 310.064 178.2 304.864 173.4C299.664 168.6 293.064 166.2 285.064 166.2C277.864 166.2 271.664 168.4 266.464 172.8C261.664 177.2 259.264 182.8 259.264 189.6H192.664C192.664 164.8 201.464 144.6 219.064 129C236.664 113 259.264 105 286.864 105C314.464 105 336.864 112.2 354.064 126.6C371.664 141 380.464 160 380.464 183.6C380.464 200.8 375.864 214.8 366.664 225.6C357.464 236 345.664 243.2 331.264 247.2C348.464 252 362.064 260.2 372.064 271.8C382.464 283.4 387.664 298 387.664 315.6C387.664 340.4 378.264 360.8 359.464 376.8C340.664 392.8 316.264 400.8 286.264 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-3-mask)"/>
-                            <path d="M78.2 167.6H53V105.2H146V400.2H78.2V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-3-mask)"/>
-                        </g>
-                        
-                        <g class="mix-blend-multiply dark:mix-blend-normal transition-all delay-400 opacity-100 duration-750 starting:opacity-0 motion-safe:starting:-translate-x-[78px] text-[#F3BEC7] dark:text-[#733000]">
-                            <mask id="path-4-mask" maskUnits="userSpaceOnUse" x="76.6643" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="76.6643" y="103" width="338" height="299"/>
-                                <path d="M311.929 400.8C281.129 400.8 255.929 392.4 236.329 375.6C217.129 358.8 207.529 337 207.529 310.2H277.729C277.729 318.2 280.729 324.8 286.729 330C292.729 335.2 300.729 337.8 310.729 337.8C320.329 337.8 328.129 335 334.129 329.4C340.529 323.8 343.729 316.6 343.729 307.8C343.729 299.8 340.929 293.2 335.329 288C329.729 282.8 322.529 280.2 313.729 280.2H276.529V218.4H313.729C320.529 218.4 326.329 216 331.129 211.2C335.929 206.4 338.329 200.4 338.329 193.2C338.329 184.8 335.729 178.2 330.529 173.4C325.329 168.6 318.729 166.2 310.729 166.2C303.529 166.2 297.329 168.4 292.129 172.8C287.329 177.2 284.929 182.8 284.929 189.6H218.329C218.329 164.8 227.129 144.6 244.729 129C262.329 113 284.929 105 312.529 105C340.129 105 362.529 112.2 379.729 126.6C397.329 141 406.129 160 406.129 183.6C406.129 200.8 401.529 214.8 392.329 225.6C383.129 236 371.329 243.2 356.929 247.2C374.129 252 387.729 260.2 397.729 271.8C408.129 283.4 413.329 298 413.329 315.6C413.329 340.4 403.929 360.8 385.129 376.8C366.329 392.8 341.929 400.8 311.929 400.8Z"/>
-                                <path d="M103.864 167.6H78.6643V105.2H171.664V400.2H103.864V167.6Z"/>
-                            </mask>
-                            <path d="M311.929 400.8C281.129 400.8 255.929 392.4 236.329 375.6C217.129 358.8 207.529 337 207.529 310.2H277.729C277.729 318.2 280.729 324.8 286.729 330C292.729 335.2 300.729 337.8 310.729 337.8C320.329 337.8 328.129 335 334.129 329.4C340.529 323.8 343.729 316.6 343.729 307.8C343.729 299.8 340.929 293.2 335.329 288C329.729 282.8 322.529 280.2 313.729 280.2H276.529V218.4H313.729C320.529 218.4 326.329 216 331.129 211.2C335.929 206.4 338.329 200.4 338.329 193.2C338.329 184.8 335.729 178.2 330.529 173.4C325.329 168.6 318.729 166.2 310.729 166.2C303.529 166.2 297.329 168.4 292.129 172.8C287.329 177.2 284.929 182.8 284.929 189.6H218.329C218.329 164.8 227.129 144.6 244.729 129C262.329 113 284.929 105 312.529 105C340.129 105 362.529 112.2 379.729 126.6C397.329 141 406.129 160 406.129 183.6C406.129 200.8 401.529 214.8 392.329 225.6C383.129 236 371.329 243.2 356.929 247.2C374.129 252 387.729 260.2 397.729 271.8C408.129 283.4 413.329 298 413.329 315.6C413.329 340.4 403.929 360.8 385.129 376.8C366.329 392.8 341.929 400.8 311.929 400.8Z" fill="currentColor"/>
-                            <path d="M103.864 167.6H78.6643V105.2H171.664V400.2H103.864V167.6Z" fill="currentColor"/>
-                            <path d="M311.929 400.8C281.129 400.8 255.929 392.4 236.329 375.6C217.129 358.8 207.529 337 207.529 310.2H277.729C277.729 318.2 280.729 324.8 286.729 330C292.729 335.2 300.729 337.8 310.729 337.8C320.329 337.8 328.129 335 334.129 329.4C340.529 323.8 343.729 316.6 343.729 307.8C343.729 299.8 340.929 293.2 335.329 288C329.729 282.8 322.529 280.2 313.729 280.2H276.529V218.4H313.729C320.529 218.4 326.329 216 331.129 211.2C335.929 206.4 338.329 200.4 338.329 193.2C338.329 184.8 335.729 178.2 330.529 173.4C325.329 168.6 318.729 166.2 310.729 166.2C303.529 166.2 297.329 168.4 292.129 172.8C287.329 177.2 284.929 182.8 284.929 189.6H218.329C218.329 164.8 227.129 144.6 244.729 129C262.329 113 284.929 105 312.529 105C340.129 105 362.529 112.2 379.729 126.6C397.329 141 406.129 160 406.129 183.6C406.129 200.8 401.529 214.8 392.329 225.6C383.129 236 371.329 243.2 356.929 247.2C374.129 252 387.729 260.2 397.729 271.8C408.129 283.4 413.329 298 413.329 315.6C413.329 340.4 403.929 360.8 385.129 376.8C366.329 392.8 341.929 400.8 311.929 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-4-mask)"/>
-                            <path d="M103.864 167.6H78.6643V105.2H171.664V400.2H103.864V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-4-mask)"/>
-                        </g>
-                        
-                        <g class="mix-blend-hard-light transition-all delay-400 opacity-100 duration-750 starting:opacity-0 motion-safe:starting:-translate-x-[102px] text-[#F3BEC7] dark:text-[#4B0600]">
-                            <mask id="path-5-mask" maskUnits="userSpaceOnUse" x="102.329" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="102.329" y="103" width="338" height="299"/>
-                                <path d="M337.593 400.8C306.793 400.8 281.593 392.4 261.993 375.6C242.793 358.8 233.193 337 233.193 310.2H303.393C303.393 318.2 306.393 324.8 312.393 330C318.393 335.2 326.393 337.8 336.393 337.8C345.993 337.8 353.793 335 359.793 329.4C366.193 323.8 369.393 316.6 369.393 307.8C369.393 299.8 366.593 293.2 360.993 288C355.393 282.8 348.193 280.2 339.393 280.2H302.193V218.4H339.393C346.193 218.4 351.993 216 356.793 211.2C361.593 206.4 363.993 200.4 363.993 193.2C363.993 184.8 361.393 178.2 356.193 173.4C350.993 168.6 344.393 166.2 336.393 166.2C329.193 166.2 322.993 168.4 317.793 172.8C312.993 177.2 310.593 182.8 310.593 189.6H243.993C243.993 164.8 252.793 144.6 270.393 129C287.993 113 310.593 105 338.193 105C365.793 105 388.193 112.2 405.393 126.6C422.993 141 431.793 160 431.793 183.6C431.793 200.8 427.193 214.8 417.993 225.6C408.793 236 396.993 243.2 382.593 247.2C399.793 252 413.393 260.2 423.393 271.8C433.793 283.4 438.993 298 438.993 315.6C438.993 340.4 429.593 360.8 410.793 376.8C391.993 392.8 367.593 400.8 337.593 400.8Z"/>
-                                <path d="M129.529 167.6H104.329V105.2H197.329V400.2H129.529V167.6Z"/>
-                            </mask>
-                            <path d="M337.593 400.8C306.793 400.8 281.593 392.4 261.993 375.6C242.793 358.8 233.193 337 233.193 310.2H303.393C303.393 318.2 306.393 324.8 312.393 330C318.393 335.2 326.393 337.8 336.393 337.8C345.993 337.8 353.793 335 359.793 329.4C366.193 323.8 369.393 316.6 369.393 307.8C369.393 299.8 366.593 293.2 360.993 288C355.393 282.8 348.193 280.2 339.393 280.2H302.193V218.4H339.393C346.193 218.4 351.993 216 356.793 211.2C361.593 206.4 363.993 200.4 363.993 193.2C363.993 184.8 361.393 178.2 356.193 173.4C350.993 168.6 344.393 166.2 336.393 166.2C329.193 166.2 322.993 168.4 317.793 172.8C312.993 177.2 310.593 182.8 310.593 189.6H243.993C243.993 164.8 252.793 144.6 270.393 129C287.993 113 310.593 105 338.193 105C365.793 105 388.193 112.2 405.393 126.6C422.993 141 431.793 160 431.793 183.6C431.793 200.8 427.193 214.8 417.993 225.6C408.793 236 396.993 243.2 382.593 247.2C399.793 252 413.393 260.2 423.393 271.8C433.793 283.4 438.993 298 438.993 315.6C438.993 340.4 429.593 360.8 410.793 376.8C391.993 392.8 367.593 400.8 337.593 400.8Z" fill="currentColor"/>
-                            <path d="M129.529 167.6H104.329V105.2H197.329V400.2H129.529V167.6Z" fill="currentColor"/>
-                            <path d="M337.593 400.8C306.793 400.8 281.593 392.4 261.993 375.6C242.793 358.8 233.193 337 233.193 310.2H303.393C303.393 318.2 306.393 324.8 312.393 330C318.393 335.2 326.393 337.8 336.393 337.8C345.993 337.8 353.793 335 359.793 329.4C366.193 323.8 369.393 316.6 369.393 307.8C369.393 299.8 366.593 293.2 360.993 288C355.393 282.8 348.193 280.2 339.393 280.2H302.193V218.4H339.393C346.193 218.4 351.993 216 356.793 211.2C361.593 206.4 363.993 200.4 363.993 193.2C363.993 184.8 361.393 178.2 356.193 173.4C350.993 168.6 344.393 166.2 336.393 166.2C329.193 166.2 322.993 168.4 317.793 172.8C312.993 177.2 310.593 182.8 310.593 189.6H243.993C243.993 164.8 252.793 144.6 270.393 129C287.993 113 310.593 105 338.193 105C365.793 105 388.193 112.2 405.393 126.6C422.993 141 431.793 160 431.793 183.6C431.793 200.8 427.193 214.8 417.993 225.6C408.793 236 396.993 243.2 382.593 247.2C399.793 252 413.393 260.2 423.393 271.8C433.793 283.4 438.993 298 438.993 315.6C438.993 340.4 429.593 360.8 410.793 376.8C391.993 392.8 367.593 400.8 337.593 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-5-mask)"/>
-                            <path d="M129.529 167.6H104.329V105.2H197.329V400.2H129.529V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-5-mask)"/>
-                        </g>
-                    </svg>
-                    <div class="absolute inset-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]"></div>
-                </div>
-            </main>
-        </div>
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
 
-        @if (Route::has('login'))
-            <div class="h-14.5 hidden lg:block"></div>
-        @endif
-    </body>
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Utilitas Tombol */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--radius-full);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-lime {
+      background-color: var(--accent);
+      color: var(--primary);
+      box-shadow: 0 4px 14px rgba(151, 222, 46, 0.4);
+    }
+    .btn-lime:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(151, 222, 46, 0.55);
+      background-color: #a4eb39;
+    }
+
+    .btn-outline-white {
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline-white:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #022a7e;
+      transform: translateY(-2px);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .badge-lime {
+      background: rgba(151, 222, 46, 0.2);
+      color: #2b5403;
+      border: 1px solid rgba(151, 222, 46, 0.5);
+    }
+    .badge-lime-on-dark {
+      background: rgba(151, 222, 46, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(151, 222, 46, 0.35);
+    }
+
+    /* Animasi Scroll Fade-In */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       SECTION 1: NAVBAR
+       ========================================================================== */
+    .navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(3, 53, 154, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+    .navbar-wrapper.scrolled {
+      box-shadow: 0 4px 20px rgba(3, 53, 154, 0.08);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+
+    /* LOGO KOMPONEN
+       Ganti SVG/div di bawah dengan file logo asli jika sudah tersedia
+       Contoh: <img src="assets/logo.png" alt="JagoKita Logo" class="brand-logo-img">
+    */
+    .logo-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--primary);
+    }
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      background: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(3, 53, 154, 0.25);
+    }
+    .logo-box span {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .logo-brand .brand-text {
+      letter-spacing: -0.5px;
+    }
+    .logo-brand .brand-text span {
+      color: var(--secondary-green);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-menu a {
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-dark);
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+      border-radius: 2px;
+    }
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .mobile-toggle span {
+      width: 24px;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    /* Mobile Nav Overlay */
+    .mobile-menu-drawer {
+      display: none;
+      position: fixed;
+      top: 78px;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      padding: 24px;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+      flex-direction: column;
+      gap: 18px;
+      border-bottom: 2px solid var(--border-light);
+    }
+    .mobile-menu-drawer.active {
+      display: flex;
+    }
+    .mobile-menu-drawer a {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-dark);
+      padding: 8px 0;
+    }
+
+    /* ==========================================================================
+       SECTION 2: HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      background: linear-gradient(135deg, #022368 0%, #03359a 50%, #0f4bbd 100%);
+      color: #ffffff;
+      padding: 84px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Latar belakang elemen matematika dekoratif */
+    .math-bg-symbol {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      font-family: var(--font-heading);
+      color: rgba(255, 255, 255, 0.05);
+      font-weight: 900;
+      z-index: 1;
+    }
+    .symbol-1 { top: 12%; left: 4%; font-size: 120px; transform: rotate(-15deg); }
+    .symbol-2 { bottom: 15%; left: 8%; font-size: 140px; transform: rotate(10deg); }
+    .symbol-3 { top: 18%; right: 42%; font-size: 90px; color: rgba(151, 222, 46, 0.08); }
+    .symbol-4 { bottom: 8%; right: 12%; font-size: 160px; transform: rotate(18deg); }
+    .symbol-5 { top: 48%; left: 46%; font-size: 80px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content h1 {
+      color: #ffffff;
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin: 18px 0 20px;
+      line-height: 1.15;
+    }
+    .hero-content h1 .highlight-lime {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-content p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 34px;
+      font-weight: 400;
+      max-width: 560px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-card-visual {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+    .hero-badge-tag {
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      display: inline-block;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .visual-calc-header {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    .visual-metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .metric-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .metric-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .metric-text strong {
+      display: block;
+      font-size: 14px;
+      color: #ffffff;
+    }
+    .metric-text span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ==========================================================================
+       SECTION 3: TENTANG JAGOKITA
+       ========================================================================== */
+    .about-section {
+      padding: 80px 0;
+      background: #ffffff;
+    }
+    .section-header-center {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--secondary-green);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .about-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 40px;
+    }
+    .stat-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 36px 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(3, 53, 154, 0.2);
+    }
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .stat-number span.accent-dot {
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .stat-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SECTION 4: PROGRAM KAMI
+       ========================================================================== */
+    .programs-section {
+      padding: 90px 0;
+      background: var(--bg-page);
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .program-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    .program-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(3, 53, 154, 0.25);
+    }
+    .program-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 12px 30px rgba(3, 53, 154, 0.12);
+    }
+    .program-card.featured::before {
+      content: 'PILIHAN UTAMA';
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: var(--primary);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.5px;
+    }
+    .program-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+    .status-open {
+      background: #eefad8;
+      color: #2b5403;
+      border: 1px solid #c7f27c;
+    }
+    .status-warning {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .status-soon {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .program-title {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+    .program-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .program-features {
+      list-style: none;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px dashed var(--border-light);
+      padding-top: 20px;
+    }
+    .program-features li {
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-body);
+    }
+    .feature-check {
+      color: var(--secondary-green);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       SECTION 5: CARA BELAJAR (TIMELINE 90 MENIT & KURIKULUM)
+       ========================================================================== */
+    .how-it-works-section {
+      padding: 90px 0;
+      background: #ffffff;
+    }
+    .timeline-split-box {
+      background: var(--bg-page);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      padding: 40px;
+      margin-top: 40px;
+    }
+    .timeline-flow-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 24px;
+    }
+    .timeline-pill {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .session-breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .session-step-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+    .session-step-card.step-1 {
+      border-left: 6px solid var(--primary);
+    }
+    .session-step-card.step-2 {
+      border-left: 6px solid var(--accent);
+    }
+    .step-time-badge {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .step-time-badge span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .step-card-title {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .key-metrics-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .metric-pill-item {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .metric-pill-item h4 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .metric-pill-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SECTION 6: KEUNGGULAN
+       ========================================================================== */
+    .benefits-section {
+      padding: 90px 0;
+      background: var(--bg-page);
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+    .benefit-item {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 30px 24px;
+      transition: all 0.3s ease;
+    }
+    .benefit-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--secondary-green);
+    }
+    .benefit-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(151, 222, 46, 0.18);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .benefit-item h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+    .benefit-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       SECTION 7: JADWAL & HARGA (4 BATCH CARDS)
+       ========================================================================== */
+    .pricing-section {
+      padding: 90px 0;
+      background: #ffffff;
+    }
+    .batch-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .batch-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .batch-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .batch-card.active-batch {
+      border: 2px solid var(--primary);
+      background: #ffffff;
+      position: relative;
+    }
+    .batch-status-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .tag-open {
+      background: #eefad8;
+      color: #2b5403;
+    }
+    .tag-upcoming {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .batch-title {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .batch-date-box {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(3, 53, 154, 0.06);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin: 10px 0 16px;
+    }
+    .batch-price {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .batch-period {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .payment-options-banner {
+      background: linear-gradient(135deg, rgba(3, 53, 154, 0.05) 0%, rgba(151, 222, 46, 0.1) 100%);
+      border: 1px dashed var(--secondary-green);
+      border-radius: var(--radius-md);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .payment-info h4 {
+      font-size: 17px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .payment-info p {
+      font-size: 14px;
+      color: var(--text-body);
+    }
+
+    /* ==========================================================================
+       SECTION 8: CARA DAFTAR (STEPPER)
+       ========================================================================== */
+    .steps-section {
+      padding: 90px 0;
+      background: var(--bg-page);
+    }
+    .stepper-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      position: relative;
+      margin-top: 40px;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px 18px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .step-bubble {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--accent);
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 4px 12px rgba(3, 53, 154, 0.2);
+    }
+    .step-card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+    .step-card p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       SECTION 9: TESTIMONI / SOCIAL PROOF
+       ========================================================================== */
+    .testimonials-section {
+      padding: 90px 0;
+      background: #ffffff;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .testimonial-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .quote-mark {
+      font-family: var(--font-quote);
+      font-size: 60px;
+      color: var(--secondary-green);
+      line-height: 0.6;
+      opacity: 0.3;
+      margin-bottom: 12px;
+    }
+    .quote-text {
+      font-family: var(--font-quote);
+      font-size: 16px;
+      font-style: italic;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 18px;
+    }
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(3, 53, 154, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .user-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .user-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SECTION 10: FAQ (ACCORDION)
+       ========================================================================== */
+    .faq-section {
+      padding: 90px 0;
+      background: var(--bg-page);
+    }
+    .faq-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .faq-item.active {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-header {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .faq-icon-cross {
+      width: 20px;
+      height: 20px;
+      position: relative;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .faq-icon-cross::before, .faq-icon-cross::after {
+      content: '';
+      position: absolute;
+      background-color: var(--primary);
+      border-radius: 2px;
+    }
+    .faq-icon-cross::before {
+      top: 9px;
+      left: 2px;
+      right: 2px;
+      height: 2px;
+    }
+    .faq-icon-cross::after {
+      left: 9px;
+      top: 2px;
+      bottom: 2px;
+      width: 2px;
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-icon-cross::after {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+    .faq-item.active .faq-icon-cross {
+      transform: rotate(180deg);
+    }
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-body);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+    .faq-item.active .faq-body {
+      padding: 0 24px 22px;
+      max-height: 300px;
+    }
+
+    /* ==========================================================================
+       SECTION 11: CTA PENUTUP
+       ========================================================================== */
+    .cta-banner-section {
+      padding: 80px 0;
+      background: #ffffff;
+    }
+    .cta-banner-box {
+      background: linear-gradient(135deg, #022670 0%, #03359a 100%);
+      border-radius: var(--radius-lg);
+      padding: 64px 40px;
+      text-align: center;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(3, 53, 154, 0.25);
+    }
+    .cta-banner-box h2 {
+      color: #ffffff;
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+    .cta-banner-box p {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 620px;
+      margin: 0 auto 34px;
+    }
+
+    /* ==========================================================================
+       SECTION 12: FOOTER
+       ========================================================================== */
+    .footer-section {
+      background: var(--secondary);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 70px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 16px;
+      max-width: 320px;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.75);
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    .social-pills {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+    .social-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 26px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE-FIRST BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-cta-group {
+        justify-content: center;
+      }
+      .programs-grid, .about-stats-grid, .benefits-grid, .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .batch-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stepper-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .key-metrics-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu, .nav-actions .btn {
+        display: none;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+      .hero-content h1 {
+        font-size: 34px;
+      }
+      .section-title {
+        font-size: 28px;
+      }
+      .programs-grid, .about-stats-grid, .benefits-grid, .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      .session-breakdown-grid {
+        grid-template-columns: 1fr;
+      }
+      .batch-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .stepper-container {
+        grid-template-columns: 1fr;
+      }
+      .key-metrics-pills {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-banner-box {
+        padding: 40px 20px;
+      }
+      .cta-banner-box h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- ==========================================================================
+       1. NAVBAR STICKY
+       ========================================================================== -->
+<header class="navbar-wrapper" id="navbar">
+<div class="container nav-container">
+<!-- LOGO JAGOKITA
+           Tempat ganti logo: Ganti .logo-brand di bawah dengan <img src="URL_LOGO" alt="JagoKita">
+      -->
+<a aria-label="JagoKita Beranda" class="logo-brand" href="#hero">
+<div class="logo-box">
+<span>K</span>
+</div>
+<div class="brand-text">Jago<span>Kita</span></div>
+</a>
+<!-- Desktop Navigation Menu -->
+<nav aria-label="Navigasi Utama">
+<ul class="nav-menu">
+<li><a href="#program">Program</a></li>
+<li><a href="#keunggulan">Keunggulan</a></li>
+<li><a href="#cara-belajar">Cara Belajar</a></li>
+<li><a href="#jadwal">Jadwal</a></li>
+<li><a href="#cara-daftar">Cara Daftar</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</nav>
+<!-- CTA Tombol Navbar -->
+<div class="nav-actions">
+<!-- LINK WHATSAPP PLACEHOLDER: Ganti [NOMOR_ADMIN] dengan nomor WhatsApp asli -->
+<a class="btn btn-lime" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20mendaftar%20program%20belajar!" rel="noopener noreferrer" target="_blank">
+          Daftar Sekarang
+        </a>
+<button aria-label="Buka Menu" class="mobile-toggle" id="mobileToggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer Menu -->
+<div class="mobile-menu-drawer" id="mobileDrawer">
+<a class="mobile-nav-link" href="#program">Program Belajar</a>
+<a class="mobile-nav-link" href="#keunggulan">Keunggulan</a>
+<a class="mobile-nav-link" href="#cara-belajar">Cara Belajar</a>
+<a class="mobile-nav-link" href="#jadwal">Jadwal &amp; Biaya</a>
+<a class="mobile-nav-link" href="#cara-daftar">Cara Daftar</a>
+<a class="mobile-nav-link" href="#faq">FAQ</a>
+<a class="btn btn-lime" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20mendaftar!" rel="noopener noreferrer" style="margin-top: 10px; width: 100%;" target="_blank">
+        Daftar Sekarang via WhatsApp
+      </a>
+</div>
+</header>
+<main>
+<!-- ==========================================================================
+         2. HERO SECTION
+         ========================================================================== -->
+<section class="hero-section" id="hero">
+<!-- Ornamen Dekoratif Matematika Background -->
+<div class="math-bg-symbol symbol-1">+</div>
+<div class="math-bg-symbol symbol-2">×</div>
+<div class="math-bg-symbol symbol-3">π</div>
+<div class="math-bg-symbol symbol-4">÷</div>
+<div class="math-bg-symbol symbol-5">√</div>
+<div class="container hero-grid">
+<div class="hero-content fade-up"><div class="badge badge-lime-on-dark">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Kuota Terbatas: 50 Peserta per Batch
+          </div>
+<h1>
+            Belajar sampai <span class="highlight-lime">benar-benar jago.</span>
+</h1>
+<p>
+            Kelas pertama kami Matematika dan Numerasi. Kelas lain seperti IT &amp; Robotik segera menyusul. Dampingi proses belajarmu dengan tutor berpengalaman dan kurikulum terstruktur.
+          </p>
+<div class="hero-cta-group">
+<a class="btn btn-lime" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20daftar%20kelas%20Matematika!" rel="noopener noreferrer" target="_blank">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="18"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Daftar Kelas Matematika
+            </a>
+<a class="btn btn-outline-white" href="#program">
+              Lihat Kelas
+            </a>
+</div></div>
+<div class="hero-visual fade-up">
+<div class="hero-card-visual">
+<span class="hero-badge-tag">JagoKita Live Experience</span>
+<div class="visual-calc-header">Ruang Belajar Numerasi Modern</div>
+<div class="visual-metric-list">
+<div class="metric-row">
+<div class="metric-icon">∑</div>
+<div class="metric-text">
+<strong>Fondasi Konsep Kuat</strong>
+<span>Bukan sekadar hafalan rumus cepat</span>
+</div>
+</div>
+<div class="metric-row">
+<div class="metric-icon">90'</div>
+<div class="metric-text">
+<strong>Sesi Live Terfokus</strong>
+<span>60 mnt pendalaman materi + 30 mnt latihan</span>
+</div>
+</div>
+<div class="metric-row">
+<div class="metric-icon">🎯</div>
+<div class="metric-text">
+<strong>Evaluasi Real-time</strong>
+<span>Kuis interaktif langsung dinilai tutor</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================================================
+         3. TENTANG JAGOKITA
+         ========================================================================== -->
+<section class="about-section" id="tentang">
+<div class="container">
+<div class="section-header-center fade-up"><span class="section-eyebrow">Mengenal JagoKita</span>
+<h2 class="section-title">Tempat Belajar Terstruktur yang Terus Berkembang</h2>
+<p class="section-desc">
+            JagoKita adalah platform belajar yang mengutamakan pemahaman konsep mendalam dan keterampilan aplikatif. Kami memulai langkah pertama dari fondasi terpenting: Matematika &amp; Literasi Numerasi.
+          </p></div>
+<div class="about-stats-grid"><div class="stat-card fade-up">
+<div class="stat-number">
+<span style="font-size:36px;">🧭</span>
+</div>
+<div class="stat-label">Belajar Terarah</div>
+<div class="stat-sub">Kurikulum sistematis per jenjang, dari fondasi konsep hingga penyelesaian soal tingkat lanjut.</div>
+</div>
+<div class="stat-card fade-up">
+<div class="stat-number">
+<span style="font-size:36px;">📊</span>
+</div>
+<div class="stat-label">Ada Evaluasi</div>
+<div class="stat-sub">Kuis berkala dan umpan balik langsung di setiap sesi agar pemahaman benar-benar terukur.</div>
+</div>
+<div class="stat-card fade-up">
+<div class="stat-number">
+<span style="font-size:36px;">👥</span>
+</div>
+<div class="stat-label">Komunitas Peserta</div>
+<div class="stat-sub">Grup diskusi interaktif bersama sesama siswa dan tutor untuk tanya jawab di luar jam kelas.</div>
+</div></div>
+</div>
+</section>
+<!-- ==========================================================================
+         4. PROGRAM KAMI (3 KARTU)
+         ========================================================================== -->
+<section class="programs-section" id="program">
+<div class="container"><div class="section-header-center fade-up">
+<span class="section-eyebrow">Katalog Kelas</span>
+<h2 class="section-title">Pilihan Kelas di JagoKita</h2>
+<p class="section-desc">
+            Fokus menguasai satu bidang sampai tuntas dengan kurikulum terarah dan mentor terdedikasi.
+          </p>
+</div>
+<!-- 1. Katalog Kelas Preview: Kelas Matematika & Teaser Kelas Baru -->
+<div class="programs-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 56px;">
+<!-- Kelas 1: Matematika & Numerasi (Flagship) -->
+<div class="program-card featured fade-up">
+<div>
+<span class="program-badge status-open">● Buka Pendaftaran — Kelas Utama</span>
+<h3 class="program-title" style="font-size: 26px;">Matematika &amp; Numerasi</h3>
+<p class="program-desc">
+                Program perdana JagoKita. Menumbuhkan logika berpikir angka, penalaran analitis, dan kepercayaan diri tanpa rumus hafalan buta.
+              </p>
+<ul class="program-features">
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<strong>Format:</strong> Webinar Live, Private Class (Februari), Offline Course (Januari)
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<strong>Durasi:</strong> Program 4 bulan komprehensif
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<strong>Metode:</strong> 90 menit per sesi (60 mnt materi + 30 mnt kuis &amp; evaluasi)
+                </li>
+</ul>
+</div>
+<a class="btn btn-lime" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20daftar%20kelas%20Matematika!" rel="noopener noreferrer" style="width: 100%;" target="_blank">
+              Daftar Kelas Matematika
+            </a>
+</div>
+<!-- Kelas Mendatang: Teaser IT & Robotik -->
+<div class="program-card fade-up" style="border-style: dashed; background: #fafcff;">
+<div>
+<span class="program-badge status-soon">● Segera Hadir</span>
+<h3 class="program-title" style="font-size: 26px; color: var(--secondary);">Kelas Baru Segera Hadir</h3>
+<p class="program-desc">
+                JagoKita terus berinovasi menyiapkan bidang kompetensi masa depan yang paling diminati generasi muda.
+              </p>
+<ul class="program-features">
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<strong>IT &amp; Pemrograman Dasar:</strong> Logika algoritma &amp; web development
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<strong>Robotik &amp; Otomasi:</strong> Kreativitas logika rekayasa perangkat keras
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Dapatkan notifikasi prioritas saat kuota angkatan pertama dibuka
+                </li>
+</ul>
+</div>
+<a class="btn" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20kabari%20saya%20jika%20kelas%20baru%20sudah%20buka!" rel="noopener noreferrer" style="background:#e2e8f0; color:#475569; width: 100%;" target="_blank">
+              Kabari Saya via WhatsApp
+            </a>
+</div>
+</div>
+<!-- 2. Tiga Format Belajar Matematika -->
+<div class="section-header-center fade-up" style="margin-bottom: 36px;">
+<span class="section-eyebrow">Pilihan Format</span>
+<h3 class="section-title" style="font-size: 28px;">3 Pilihan Format Belajar</h3>
+<p class="section-desc">Pilih cara belajar Matematika &amp; Numerasi yang paling sesuai dengan gaya belajarmu.</p>
+</div>
+<div class="programs-grid">
+<!-- Format 1: Webinar Live -->
+<div class="program-card featured fade-up">
+<div>
+<span class="program-badge status-open">● Buka Pendaftaran</span>
+<h3 class="program-title">Webinar Live Interaktif</h3>
+<p class="program-desc">
+                Sesi tatap maya interaktif via Google Meet/Zoom [platform belum final]. Belajar bersama teman seangkatan dengan diskusi hidup.
+              </p>
+<ul class="program-features">
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  2x pertemuan live per minggu [belum final]
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Akses rekaman sesi beresolusi HD seumur hidup
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Grup komunitas diskusi tanya jawab WhatsApp
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Kuota ketat maksimal 50 peserta per batch
+                </li>
+</ul>
+</div>
+<a class="btn btn-lime" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20daftar%20Webinar%20Matematika!" rel="noopener noreferrer" style="width: 100%;" target="_blank">
+              Daftar Webinar
+            </a>
+</div>
+<!-- Format 2: Private Class -->
+<div class="program-card fade-up">
+<div>
+<span class="program-badge status-warning">● Mulai Februari</span>
+<h3 class="program-title">Private Class Intensif</h3>
+<p class="program-desc">
+                Bimbingan 1-on-1 atau kelompok sangat kecil. Kecepatan dan materi disesuaikan sepenuhnya dengan kurikulum atau kesulitan siswa.
+              </p>
+<ul class="program-features">
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Jadwal fleksibel disepakati bersama tutor
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Sistem absensi &amp; monitoring kehadiran resmi
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Laporan berkala hasil perkembangan belajar
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Fasilitas konsultasi tugas &amp; PR sekolah
+                </li>
+</ul>
+</div>
+<a class="btn btn-primary" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20saya%20mau%20booking%20Private%20Class!" rel="noopener noreferrer" style="width: 100%;" target="_blank">
+              Booking Private
+            </a>
+</div>
+<!-- Format 3: Offline Course -->
+<div class="program-card fade-up">
+<div>
+<span class="program-badge status-soon">● Rencana Buka Januari</span>
+<h3 class="program-title">Offline Course (Tatap Muka)</h3>
+<p class="program-desc">
+                Kelas tatap muka langsung dengan kelompok kecil 5-10 murid. Pilihan program jangka panjang 6 dan 12 bulan.
+              </p>
+<ul class="program-features">
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Program 6 &amp; 12 bulan pilihan fleksibel
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Kelas privat mini 5-10 murid per kelas
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Free konsultasi mingguan di luar jam tatap muka
+                </li>
+<li>
+<svg class="feature-check" fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Modul &amp; worksheet cetak fisik eksklusif
+                </li>
+</ul>
+</div>
+<a class="btn" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20info%20Offline%20Course!" rel="noopener noreferrer" style="background:#e2e8f0; color:#475569; width: 100%;" target="_blank">
+              Join Waiting List
+            </a>
+</div>
+</div></div>
+</section>
+<!-- ==========================================================================
+         5. CARA BELAJAR (TIMELINE 90 MENIT)
+         ========================================================================== */ -->
+<section class="how-it-works-section" id="cara-belajar">
+<div class="container">
+<div class="section-header-center fade-up"><span class="section-eyebrow">Cara Belajar Matematika</span>
+<h2 class="section-title">Metode Belajar 90 Menit per Pertemuan</h2>
+<p class="section-desc">
+            Struktur pertemuan yang dirancang khusus oleh pengajar JagoKita agar konsentrasi tetap tinggi dan pemahaman langsung teruji.
+          </p></div>
+<div class="timeline-split-box fade-up">
+<div class="timeline-flow-header">
+<div>
+<h3 style="font-size: 20px; color: var(--text-dark); margin-bottom: 4px;">Alur Sesi Belajar Interaktif</h3>
+<p style="font-size: 14px; color: var(--text-muted);">Setiap pertemuan berlangsung selama 90 menit tanpa rasa bosan</p>
+</div>
+<div class="timeline-pill">2x Pertemuan / Minggu [jadwal belum final]</div>
+</div>
+<div class="session-breakdown-grid">
+<div class="session-step-card step-1">
+<div class="step-time-badge">60 <span>MENIT PERTAMA</span></div>
+<h4 class="step-card-title">Pemaparan Materi &amp; Konsep Kunci</h4>
+<p style="font-size: 14px; color: var(--text-body);">
+                Tutor menjelaskan logika berpikir matematika dengan visualisasi sederhana, analogi dunia nyata, dan studi kasus praktis tanpa rumus hafalan buta.
+              </p>
+</div>
+<div class="session-step-card step-2">
+<div class="step-time-badge">30 <span>MENIT KEDUA</span></div>
+<h4 class="step-card-title">Kuis Live &amp; Evaluasi Langsung</h4>
+<p style="font-size: 14px; color: var(--text-body);">
+                Latihan soal interaktif di tempat, pembacaan hasil kilat, pembahasan soal-soal tersulit, dan sesi tanya jawab langsung sampai tuntas.
+              </p>
+</div>
+</div>
+<div class="key-metrics-pills"><div class="metric-pill-item">
+<h4>Durasi 4 Bulan</h4>
+<p>Kurikulum komprehensif berkesinambungan</p>
+</div>
+<div class="metric-pill-item">
+<h4>2x Sesi / Minggu</h4>
+<p>Total intensif [jumlah pertemuan belum final]</p>
+</div>
+<div class="metric-pill-item">
+<h4>Rekaman Sesi HD</h4>
+<p>Akses seumur hidup jika berhalangan hadir</p>
+</div>
+<div class="metric-pill-item">
+<h4>Kuis Tiap Sesi</h4>
+<p>Umpan balik langsung 30 menit kedua</p>
+</div></div>
+</div>
+</div>
+</section>
+<!-- ==========================================================================
+         6. KEUNGGULAN
+         ========================================================================== -->
+<section class="benefits-section" id="keunggulan">
+<div class="container">
+<div class="section-header-center fade-up">
+<span class="section-eyebrow">Kenapa Memilih Kami</span>
+<h2 class="section-title">Keunggulan Utama Belajar di JagoKita</h2>
+<p class="section-desc">
+            Komitmen kami memberikan ekosistem belajar yang ramah, jelas arah tujuannya, dan berorientasi hasil nyata.
+          </p>
+</div>
+<div class="benefits-grid"><!-- 1 -->
+<div class="benefit-item fade-up">
+<div class="benefit-icon-box">
+<svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+</div>
+<h3>Kuota Kelas Kecil</h3>
+<p>Maksimal 50 peserta per batch, menjamin setiap peserta dapat berinteraksi langsung dan pertanyaan dibahas oleh tutor.</p>
+</div>
+<!-- 2 -->
+<div class="benefit-item fade-up">
+<div class="benefit-icon-box">
+<svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+</div>
+<h3>Kurikulum Terstruktur</h3>
+<p>Materi 4 bulan disusun bertahap dari pemahaman konsep dasar, logika analitis, hingga pemecahan variasi soal numerasi.</p>
+</div>
+<!-- 3 -->
+<div class="benefit-item fade-up">
+<div class="benefit-icon-box">
+<svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+</div>
+<h3>Kuis &amp; Evaluasi Rutin</h3>
+<p>Setiap pertemuan disertai 30 menit kuis interaktif dengan pembahasan tuntas agar penguasaan materi dapat diverifikasi langsung.</p>
+</div>
+<!-- 4 -->
+<div class="benefit-item fade-up">
+<div class="benefit-icon-box">
+<svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect height="14" rx="2" ry="2" width="15" x="1" y="5"></rect></svg>
+</div>
+<h3>Rekaman Sesi Tersedia</h3>
+<p>Seluruh rekaman video live tersimpan rapi dan dapat diakses seumur hidup, memudahkan pengulangan materi kapan saja dibutuhkan.</p>
+</div>
+<!-- 5 -->
+<div class="benefit-item fade-up">
+<div class="benefit-icon-box">
+<svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+</div>
+<h3>Komunitas WhatsApp Aktif</h3>
+<p>Wadah berdiskusi soal, tanya PR sekolah, dan berbagi tips belajar bersama teman seangkatan dan tim pengajar.</p>
+</div>
+<!-- 6 -->
+<div class="benefit-item fade-up">
+<div class="benefit-icon-box">
+<svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="16" rx="2" ry="2" width="22" x="1" y="4"></rect><line x1="1" x2="23" y1="10" y2="10"></line></svg>
+</div>
+<h3>Pilihan Bayar Fleksibel</h3>
+<p>Tersedia opsi bayar lunas 4 bulan dengan diskon khusus atau skema pembayaran bulanan tanpa bunga yang memberatkan.</p>
+</div></div>
+</div>
+</section>
+<!-- ==========================================================================
+         7. JADWAL & HARGA (4 BATCH)
+         ========================================================================== -->
+<section class="pricing-section" id="jadwal">
+<div class="container">
+<div class="section-header-center fade-up">
+<span class="section-eyebrow">Investasi &amp; Periode</span>
+<h2 class="section-title">Pilihan Jadwal Batch &amp; Biaya</h2>
+<p class="section-desc">
+            Pilih waktu mulai yang paling cocok dengan agendamu. Kuota setiap batch dikunci tepat 50 peserta.
+          </p>
+</div>
+<div class="batch-cards-grid"><!-- Batch 1 -->
+<div class="batch-card active-batch fade-up">
+<div>
+<span class="batch-status-tag tag-open">Buka Pendaftaran</span>
+<h3 class="batch-title">Batch 1</h3>
+<div class="batch-date-box">[TANGGAL BATCH 1]</div>
+<div class="batch-price">[HARGA BATCH 1]</div>
+<div class="batch-period">per program / opsi bulanan</div>
+</div>
+<a class="btn btn-lime" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin,%20saya%20mau%20daftar%20Batch%201!" rel="noopener noreferrer" style="width: 100%;" target="_blank">
+              Pilih Batch 1
+            </a>
+</div>
+<!-- Batch 2 -->
+<div class="batch-card fade-up">
+<div>
+<span class="batch-status-tag tag-upcoming">Segera Dibuka</span>
+<h3 class="batch-title">Batch 2</h3>
+<div class="batch-date-box">[TANGGAL BATCH 2]</div>
+<div class="batch-price">[HARGA BATCH 2]</div>
+<div class="batch-period">per program / opsi bulanan</div>
+</div>
+<a class="btn btn-primary" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin,%20saya%20mau%20booking%20Batch%202!" rel="noopener noreferrer" style="width: 100%;" target="_blank">
+              Pilih Batch 2
+            </a>
+</div>
+<!-- Batch 3 -->
+<div class="batch-card fade-up">
+<div>
+<span class="batch-status-tag tag-upcoming">Segera Dibuka</span>
+<h3 class="batch-title">Batch 3</h3>
+<div class="batch-date-box">[TANGGAL BATCH 3]</div>
+<div class="batch-price">[HARGA BATCH 3]</div>
+<div class="batch-period">per program / opsi bulanan</div>
+</div>
+<a class="btn" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin,%20saya%20tertarik%20Batch%203!" rel="noopener noreferrer" style="background:#e2e8f0; color:#475569; width: 100%;" target="_blank">
+              Pilih Batch 3
+            </a>
+</div>
+<!-- Batch 4 -->
+<div class="batch-card fade-up">
+<div>
+<span class="batch-status-tag tag-upcoming">Segera Dibuka</span>
+<h3 class="batch-title">Batch 4</h3>
+<div class="batch-date-box">[TANGGAL BATCH 4]</div>
+<div class="batch-price">[HARGA BATCH 4]</div>
+<div class="batch-period">per program / opsi bulanan</div>
+</div>
+<a class="btn" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin,%20saya%20tertarik%20Batch%204!" rel="noopener noreferrer" style="background:#e2e8f0; color:#475569; width: 100%;" target="_blank">
+              Pilih Batch 4
+            </a>
+</div></div>
+<div class="payment-options-banner fade-up">
+<div class="payment-info">
+<h4>💡 Fleksibilitas Pembayaran</h4>
+<p>Pilih bayar lunas langsung untuk program 4 bulan dengan potongan spesial, atau bayar secara bulanan tanpa beban bunga tambahan.</p>
+</div>
+<a class="btn btn-primary" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin,%20boleh%20tanya%20skema%20pembayaran%20bulanan?" rel="noopener noreferrer" style="padding: 10px 20px; font-size: 14px;" target="_blank">
+            Tanya Skema Bayar
+          </a>
+</div>
+</div>
+</section>
+<!-- ==========================================================================
+         8. CARA DAFTAR (STEPPER)
+         ========================================================================== -->
+<section class="steps-section" id="cara-daftar">
+<div class="container">
+<div class="section-header-center fade-up">
+<span class="section-eyebrow">Langkah Mudah</span>
+<h2 class="section-title">Alur Pendaftaran Peserta</h2>
+<p class="section-desc">
+            Ikuti 5 langkah sederhana berikut untuk mendapatkan kursi belajarmu di batch terdekat.
+          </p>
+</div>
+<div class="stepper-container"><!-- Step 1 -->
+<div class="step-card fade-up">
+<div class="step-bubble">1</div>
+<h3>Bagikan Info</h3>
+<p>Bagikan info program ini ke 3 grup WhatsApp / 5 teman, ATAU tag 5 temanmu di kolom komentar postingan Instagram JagoKita.</p>
+</div>
+<!-- Step 2 -->
+<div class="step-card fade-up">
+<div class="step-bubble">2</div>
+<h3>Screenshot Bukti</h3>
+<p>Ambil tangkapan layar (screenshot) sebagai bukti bahwa kamu telah membagikan info atau menandai teman.</p>
+</div>
+<!-- Step 3 -->
+<div class="step-card fade-up">
+<div class="step-bubble">3</div>
+<h3>Kirim ke Admin</h3>
+<p>Kirimkan screenshot tersebut ke admin via chat WhatsApp resmi kami untuk verifikasi pendaftaran.</p>
+</div>
+<!-- Step 4 -->
+<div class="step-card fade-up">
+<div class="step-bubble">4</div>
+<h3>Terima Link Bayar</h3>
+<p>Dapatkan link pembayaran resmi dan selesaikan pembayaran sesuai opsi pilihanmu (lunas atau bulanan).</p>
+</div>
+<!-- Step 5 -->
+<div class="step-card fade-up">
+<div class="step-bubble">5</div>
+<h3>Gabung Komunitas</h3>
+<p>Kamu akan langsung dimasukkan ke grup WhatsApp peserta dan menerima tautan kelas untuk mulai belajar!</p>
+</div></div>
+</div>
+</section>
+<!-- ==========================================================================
+         9. TESTIMONI / SOCIAL PROOF
+         ========================================================================== -->
+<section class="testimonials-section" id="testimoni">
+<div class="container">
+<div class="section-header-center fade-up">
+<span class="section-eyebrow">Apa Kata Mereka</span>
+<h2 class="section-title">Cerita Sukses Peserta JagoKita</h2>
+<p class="section-desc">
+            Pengalaman nyata teman-teman yang telah merasakan kemudahan belajar logika matematika bersama kami.
+          </p>
+</div>
+<div class="testimonials-grid">
+<!-- Kartu Testimoni 1 -->
+<div class="testimonial-card fade-up">
+<div>
+<div class="quote-mark">“</div>
+<p class="quote-text">
+                "[TESTIMONI: Dulu aku selalu cemas kalau lihat soal pecahan dan aljabar. Setelah 2 bulan ikut JagoKita, cara jelasinnya santai banget dan akhirnya dapet nilai 95 di ujian numerasi!]"
+              </p>
+</div>
+<div class="user-profile">
+<div class="avatar-circle">A</div>
+<div class="user-info">
+<h4>[NAMA PESERTA 1]</h4>
+<span>[KELAS / ASAL SEKOLAH 1]</span>
+</div>
+</div>
+</div>
+<!-- Kartu Testimoni 2 -->
+<div class="testimonial-card fade-up">
+<div>
+<div class="quote-mark">“</div>
+<p class="quote-text">
+                "[TESTIMONI: Sebagai orang tua, saya senang sekali melihat anak saya kini antusias tiap sesi webinar. Kuis evaluasinya objektif dan rekamannya membantu sekali pas dia mau review.]"
+              </p>
+</div>
+<div class="user-profile">
+<div class="avatar-circle">O</div>
+<div class="user-info">
+<h4>[NAMA ORANG TUA / PESERTA 2]</h4>
+<span>[ORANG TUA MURID BATCH 1]</span>
+</div>
+</div>
+</div>
+<!-- Kartu Testimoni 3 -->
+<div class="testimonial-card fade-up">
+<div>
+<div class="quote-mark">“</div>
+<p class="quote-text">
+                "[TESTIMONI: Kuotanya beneran dibatesin 50, jadi tutor bener-bener notice pertanyaan kita. Private class-nya juga super fleksibel pas jadwal les bentrok.]"
+              </p>
+</div>
+<div class="user-profile">
+<div class="avatar-circle">R</div>
+<div class="user-info">
+<h4>[NAMA PESERTA 3]</h4>
+<span>[ALUMNI PROGRAM PRIVATE CLASS]</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================================================
+         10. FAQ (ACCORDION)
+         ========================================================================== -->
+<section class="faq-section" id="faq">
+<div class="container">
+<div class="section-header-center fade-up">
+<span class="section-eyebrow">Pertanyaan Populer</span>
+<h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+<p class="section-desc">
+            Masih ada hal yang ingin kamu ketahui? Berikut rangkuman jawaban seputar program belajar JagoKita.
+          </p>
+</div>
+<div class="faq-wrapper"><!-- FAQ 1 -->
+<div class="faq-item fade-up">
+<button aria-expanded="false" class="faq-header" type="button">
+<span>Mengapa kelas pertama JagoKita adalah Matematika &amp; Numerasi?</span>
+<div class="faq-icon-cross"></div>
+</button>
+<div class="faq-body">
+              Matematika dan numerasi adalah fondasi berpikir logis yang paling mendasar untuk semua disiplin ilmu lainnya, termasuk pemecahan masalah (problem solving), sains data, dan teknologi komputer. Kami ingin memastikan fondasi utama ini kokoh terlebih dahulu.
+            </div>
+</div>
+<!-- FAQ 2 -->
+<div class="faq-item fade-up">
+<button aria-expanded="false" class="faq-header" type="button">
+<span>Kapan kelas lain seperti IT atau Robotik akan dibuka?</span>
+<div class="faq-icon-cross"></div>
+</button>
+<div class="faq-body">
+              Kelas berikutnya (seperti Logika Pemrograman/IT dan Robotika) saat ini sedang dalam tahap perancangan kurikulum dan uji coba materi. Kamu bisa mendaftar ke daftar tunggu (waiting list) via WhatsApp agar menjadi yang pertama menerima informasi peluncuran.
+            </div>
+</div>
+<!-- FAQ 3 -->
+<div class="faq-item fade-up">
+<button aria-expanded="false" class="faq-header" type="button">
+<span>Platform apa yang digunakan untuk sesi webinar online?</span>
+<div class="faq-icon-cross"></div>
+</button>
+<div class="faq-body">
+              Saat ini direncanakan menggunakan Google Meet atau Zoom [platform belum final]. Tautan ruang kelas interaktif akan dibagikan di grup WhatsApp peserta sebelum setiap sesi dimulai.
+            </div>
+</div>
+<!-- FAQ 4 -->
+<div class="faq-item fade-up">
+<button aria-expanded="false" class="faq-header" type="button">
+<span>Apakah ada rekaman jika saya berhalangan hadir pada sesi live?</span>
+<div class="faq-icon-cross"></div>
+</button>
+<div class="faq-body">
+              Ya, setiap sesi live direkam dengan kualitas definisi tinggi (HD) dan dapat diakses seumur hidup melalui folder arsip kelas sehingga peserta tidak akan ketinggalan materi.
+            </div>
+</div>
+<!-- FAQ 5 -->
+<div class="faq-item fade-up">
+<button aria-expanded="false" class="faq-header" type="button">
+<span>Bagaimana skema pembayaran lunas vs bulanan?</span>
+<div class="faq-icon-cross"></div>
+</button>
+<div class="faq-body">
+              Peserta dapat memilih pembayaran penuh 4 bulan sekaligus untuk mendapatkan potongan harga spesial, atau mencicil per bulan tanpa biaya tersembunyi.
+            </div>
+</div>
+<!-- FAQ 6 -->
+<div class="faq-item fade-up">
+<button aria-expanded="false" class="faq-header" type="button">
+<span>Kenapa kuota peserta dibatasi hanya 50 orang per batch?</span>
+<div class="faq-icon-cross"></div>
+</button>
+<div class="faq-body">
+              Kami membatasi jumlah peserta agar interaksi dua arah tetap hidup dan efektif. Tutor dapat merespons pertanyaan di chat/mikrofon serta memantau hasil kuis interaktif 30 menit setiap siswa dengan saksama.
+            </div>
+</div></div>
+</div>
+</section>
+<!-- ==========================================================================
+         11. CTA PENUTUP
+         ========================================================================== -->
+<section class="cta-banner-section">
+<div class="container">
+<div class="cta-banner-box fade-up"><div class="badge badge-lime" style="margin-bottom: 20px;">Jangan Sampai Kehabisan Kuota!</div>
+<h2>Amankan Kursimu Sekarang</h2>
+<p>
+            Mulai perjalanan belajarmu dari fondasi Matematika &amp; Numerasi yang kuat bersama tutor berpengalaman. Kuota terbatas 50 peserta per batch.
+          </p>
+<a class="btn btn-lime" href="https://wa.me/[NOMOR_ADMIN]?text=Halo%20Admin%20JagoKita,%20saya%20siap%20amankan%20kursi%20sekarang!" rel="noopener noreferrer" style="padding: 16px 36px; font-size: 17px;" target="_blank">
+            Amankan Kursimu Sekarang
+          </a></div>
+</div>
+</section>
+</main>
+<!-- ==========================================================================
+       12. FOOTER
+       ========================================================================== -->
+<footer class="footer-section">
+<div class="container">
+<div class="footer-grid"><!-- Kolom Brand -->
+<div class="footer-brand">
+<div class="logo-brand">
+<div class="logo-box">
+<span>K</span>
+</div>
+<div class="brand-text" style="color: #ffffff;">Jago<span style="color: var(--accent);">Kita</span></div>
+</div>
+<p>
+            Platform belajar terstruktur yang terus berkembang. Belajar sampai benar-benar jago, dimulai dari Matematika &amp; Numerasi.
+          </p>
+<div class="social-pills">
+<!-- Instagram -->
+<a aria-label="Instagram" class="social-btn" href="https://instagram.com/[INSTAGRAM_ACCOUNT]" rel="noopener noreferrer" target="_blank">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<!-- TikTok -->
+<a aria-label="TikTok" class="social-btn" href="https://tiktok.com/@[TIKTOK_ACCOUNT]" rel="noopener noreferrer" target="_blank">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+</a>
+<!-- WhatsApp -->
+<a aria-label="WhatsApp" class="social-btn" href="https://wa.me/[NOMOR_ADMIN]" rel="noopener noreferrer" target="_blank">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+</a>
+</div>
+</div>
+<!-- Kolom Navigasi Kelas -->
+<div class="footer-col">
+<h4>Katalog Kelas</h4>
+<ul class="footer-links">
+<li><a href="#program">Matematika &amp; Numerasi</a></li>
+<li><a href="#program">IT &amp; Pemrograman (Segera)</a></li>
+<li><a href="#program">Robotik &amp; Otomasi (Segera)</a></li>
+<li><a href="#cara-belajar">Metode 90 Menit</a></li>
+</ul>
+</div>
+<!-- Kolom Informasi -->
+<div class="footer-col">
+<h4>Informasi</h4>
+<ul class="footer-links">
+<li><a href="#tentang">Mengenal JagoKita</a></li>
+<li><a href="#keunggulan">Keunggulan Kami</a></li>
+<li><a href="#jadwal">Jadwal &amp; Biaya Batch</a></li>
+<li><a href="#cara-daftar">Alur Pendaftaran</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</div>
+<!-- Kolom Kontak / WhatsApp -->
+<div class="footer-col">
+<h4>Kontak Admin</h4>
+<p style="font-size: 13.5px; color: rgba(255,255,255,0.7); margin-bottom: 12px;">
+            Ada pertanyaan atau ingin konsultasi materi kelas? Chat admin kami sekarang.
+          </p>
+<a class="btn btn-lime" href="https://wa.me/[NOMOR_ADMIN]" rel="noopener noreferrer" style="padding: 10px 18px; font-size: 13.5px;" target="_blank">
+            Hubungi WhatsApp
+          </a>
+</div></div>
+<div class="footer-bottom">
+<p>© 2025 JagoKita. Seluruh hak cipta dilindungi. Program Belajar Matematika &amp; Numerasi Terpercaya.</p>
+</div>
+</div>
+</footer>
+<!-- ==========================================================================
+       JAVASCRIPT FUNGSIONALITAS
+       - Mobile Menu Hamburger Toggle
+       - Accordion FAQ
+       - Scroll Header Effect
+       - Intersection Observer Fade-in Animation
+       ========================================================================== -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Menu Toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          mobileDrawer.classList.toggle('active');
+        });
+
+        // Tutup mobile drawer saat link diklik
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.remove('active');
+          });
+        });
+      }
+
+      // 2. FAQ Accordion Sederhana
+      const faqHeaders = document.querySelectorAll('.faq-header');
+      faqHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const item = header.parentElement;
+          const isActive = item.classList.contains('active');
+
+          // Tutup item FAQ lain agar rapi
+          document.querySelectorAll('.faq-item').forEach(otherItem => {
+            otherItem.classList.remove('active');
+            const otherHeader = otherItem.querySelector('.faq-header');
+            if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
+          });
+
+          // Toggle klik item saat ini
+          if (!isActive) {
+            item.classList.add('active');
+            header.setAttribute('aria-expanded', 'true');
+          } else {
+            item.classList.remove('active');
+            header.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      // 3. Navbar Scrolled Shadow Effect
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // 4. Scroll Reveal Animation (Fade-up)
+      const fadeElements = document.querySelectorAll('.fade-up');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        fadeElements.forEach(el => observer.observe(el));
+      } else {
+        // Fallback jika browser lawas
+        fadeElements.forEach(el => el.classList.add('visible'));
+      }
+    });
+  </script>
+</body>
 </html>
