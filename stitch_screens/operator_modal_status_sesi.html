@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'on-tertiary-fixed-variant': '#1f4970', 'on-surface-variant': '#444652', 'surface-container': '#eceef0', 'outline-variant': '#c4c5d5', 'secondary': '#426900', 'surface-dim': '#d8dadc', 'surface-container-low': '#f2f4f6', 'tertiary-fixed-dim': '#a3caf8', 'jk-lime-20': 'rgba(151, 222, 46, 0.20)', 'jk-blue-08': 'rgba(3, 53, 154, 0.08)', 'surface-container-high': '#e6e8ea', 'on-primary-container': '#8ca6ff', 'tertiary': '#002b4b', 'error': '#ba1a1a', 'on-error-container': '#93000a', 'secondary-fixed': '#aef747', 'on-secondary-fixed-variant': '#314f00', 'primary-fixed-dim': '#b5c4ff', 'jk-blue': '#03359a', 'surface-bright': '#f7f9fb', 'on-secondary-fixed': '#112000', 'surface-container-lowest': '#ffffff', 'error-container': '#ffdad6', 'on-background': '#191c1e', 'inverse-primary': '#b5c4ff', 'jk-navy': '#1b466d', 'on-surface': '#191c1e', 'surface': '#f7f9fb', 'on-primary': '#ffffff', 'on-secondary': '#ffffff', 'jk-white': '#ffffff', 'inverse-surface': '#2d3133', 'background': '#f7f9fb', 'on-primary-fixed': '#00164e', 'secondary-fixed-dim': '#94da2a', 'jk-green': '#5d9a65', 'on-tertiary-fixed': '#001d35', 'primary-fixed': '#dce1ff', 'on-tertiary-container': '#87adda', 'surface-container-highest': '#e0e3e5', 'outline': '#747684', 'on-error': '#ffffff', 'on-primary-fixed-variant': '#153ea2', 'primary-container': '#03359a', 'tertiary-container': '#144168', 'jk-lime': '#97de2e', 'on-tertiary': '#ffffff', 'surface-variant': '#e0e3e5', 'on-secondary-container': '#456e00', 'inverse-on-surface': '#eff1f3', 'jk-bg': '#f9fbfd', 'jk-line': 'rgba(27, 70, 109, 0.14)', 'surface-tint': '#3557bb', 'tertiary-fixed': '#d1e4ff', 'secondary-container': '#acf545', 'primary': '#00226b' }, 'borderRadius': { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, 'spacing': { 'space-lg': '1.5rem', 'space-sm': '0.5rem', 'gutter': '1.5rem', 'space-xs': '0.25rem', 'margin': '1rem', 'space-xl': '2rem', 'space-md': '1rem', 'margin-desktop': '2rem' }, 'fontFamily': { 'headline-lg-mobile': ['Montserrat'], 'display-lg': ['Montserrat'], 'title-md': ['Montserrat'], 'headline-md': ['Montserrat'], 'body-md': ['Outfit'], 'label-sm': ['Outfit'], 'headline-lg': ['Montserrat'], 'body-sm': ['Outfit'], 'headline-sm': ['Montserrat'], 'display-lg-mobile': ['Montserrat'], 'body-lg': ['Outfit'], 'label-md': ['Outfit'], 'label-lg': ['Outfit'] }, 'fontSize': { 'headline-lg-mobile': ['28px', { 'lineHeight': '36px', 'fontWeight': '700' }], 'display-lg': ['48px', { 'lineHeight': '56px', 'fontWeight': '800' }], 'title-md': ['18px', { 'lineHeight': '26px', 'fontWeight': '700' }], 'headline-md': ['28px', { 'lineHeight': '36px', 'fontWeight': '700' }], 'body-md': ['16px', { 'lineHeight': '24px', 'fontWeight': '400' }], 'label-sm': ['12px', { 'lineHeight': '16px', 'fontWeight': '500' }], 'headline-lg': ['36px', { 'lineHeight': '44px', 'fontWeight': '700' }], 'body-sm': ['14px', { 'lineHeight': '20px', 'fontWeight': '400' }], 'headline-sm': ['22px', { 'lineHeight': '30px', 'fontWeight': '700' }], 'display-lg-mobile': ['32px', { 'lineHeight': '40px', 'fontWeight': '800' }], 'body-lg': ['18px', { 'lineHeight': '28px', 'fontWeight': '400' }], 'label-md': ['14px', { 'lineHeight': '20px', 'fontWeight': '500' }], 'label-lg': ['16px', { 'lineHeight': '24px', 'fontWeight': '600' }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest z-40 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-6 flex items-center gap-3 bg-surface-container-lowest"><div class="w-10 h-10 rounded-xl bg-jk-blue flex items-center justify-center relative flex-shrink-0 shadow-sm"><span class="font-headline-md text-headline-sm text-jk-lime select-none font-bold">K</span><span class="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-jk-white"></span></div><div class="flex flex-col"><span class="font-title-md text-body-md font-bold text-jk-navy tracking-tight leading-tight">Kitajago</span><span class="font-label-sm text-label-sm text-outline tracking-wide uppercase font-semibold">Operator Portal</span></div></div><div class="px-4 py-3"><div class="px-3 py-1.5 rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm text-outline uppercase font-semibold tracking-wider">Navigasi Utama</span><span class="material-symbols-outlined text-[16px] text-outline">keyboard_command_key</span></div></div><nav class="flex flex-col gap-1 px-4" data-active-classes="bg-jk-blue text-on-primary font-semibold shadow-sm"><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="dashboard" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="batch-ditugaskan" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">assignment</span><span>Batch Ditugaskan</span></div></a><a aria-current="page" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-colors bg-jk-blue text-on-primary font-semibold shadow-sm" data-path="sesi-&amp;-jadwal" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>Sesi &amp; Jadwal</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="review-materi" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Review Materi</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">4</span></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="kehadiran" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">fact_check</span><span>Kehadiran</span></div></a></nav></div><div class="p-4"><div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm font-semibold text-jk-navy">Status Sistem</span><div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-jk-lime-20"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm font-bold text-jk-navy">Online</span></div></div><div class="flex items-center gap-2 text-outline font-label-sm text-label-sm"><span class="material-symbols-outlined text-[15px]">speed</span><span>Latency: 24ms • Region JKT</span></div></div></div></aside><div class="pl-72 min-h-screen flex flex-col"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-30 px-8 flex items-center justify-between"><div class="flex items-center gap-4"><div class="flex items-center gap-2 text-outline font-label-md text-label-md"><span class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Beranda</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="font-semibold text-jk-navy">Sesi &amp; Jadwal</span></div><div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px] text-jk-navy">calendar_today</span><span>Rabu, 26 Februari 2025</span><span class="text-outline">•</span><span class="font-semibold text-primary">Shift Pagi</span></div></div><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span><input class="w-64 lg:w-80 h-10 pl-9 pr-12 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Cari batch, murid, atau sesi..." type="text"/><kbd class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container text-outline font-label-sm text-label-sm uppercase">⌘K</kbd></div><button aria-label="Notifications" class="relative w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-3 pl-2"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-md text-label-md font-bold text-jk-navy leading-tight">Sari Handayani</span><span class="font-label-sm text-label-sm text-outline">Operator Operasional</span></div></div></div></header><main class="w-full pt-16 flex-1 bg-surface relative"><div class="flex flex-col w-full relative min-h-full">
+<!-- BACKGROUND BEHIND SCRIM: Operator Portal "Sesi & Jadwal" View -->
+<div aria-hidden="true" class="w-full px-8 py-6 flex flex-col gap-6 select-none opacity-40 pointer-events-none filter blur-[5px]">
+<!-- Top Stats & Controls row -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-jk-navy">Sesi &amp; Jadwal Aktif</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Monitoring pelaksanaan kelas interaktif, status ruang Zoom, dan kesiapan pengajar.</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-jk-navy text-[20px]">tune</span>
+<span class="font-label-md text-label-md text-on-surface">Filter Jadwal</span>
+</div>
+<div class="bg-primary text-on-primary font-label-md text-label-md px-5 py-2.5 rounded-xl shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Tambah Sesi Manual</span>
+</div>
+</div>
+</div>
+<!-- Background Mocked Session Table Card -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="font-title-md text-title-md text-jk-navy">Daftar Sesi Hari Ini (26 Feb 2025)</span>
+<span class="bg-jk-blue-08 text-jk-blue font-label-sm text-label-sm px-3 py-1 rounded-full font-bold">14 Sesi Terjadwal</span>
+</div>
+<span class="text-outline font-label-sm text-label-sm">Diperbarui: 16:42 WIB</span>
+</div>
+<!-- Table Skeleton / Mock Items -->
+<div class="flex flex-col gap-3">
+<!-- Row 1: Sesi 5 -->
+<div class="bg-jk-blue-08/40 p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-jk-blue text-on-primary flex items-center justify-center font-bold">05</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-md font-bold text-jk-navy">Sesi 5: Responsive Web Layout dengan CSS Grid &amp; Flexbox</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Web Dev Dasar — Batch 3 • Budi Santoso, M.Kom</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">Berlangsung</span>
+<span class="font-body-sm text-body-sm text-outline">16:00 - 17:30</span>
+</div>
+</div>
+<!-- Row 2: Sesi 3 -->
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest text-outline flex items-center justify-center font-bold">03</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-md font-bold text-jk-navy">Sesi 3: Sistem Persamaan Linear &amp; Matriks Elementer</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Matematika &amp; Logika — Batch 8 • Dr. Siti Sarah</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 rounded-full bg-surface-container text-outline font-label-sm text-label-sm font-bold">Dijadwalkan</span>
+<span class="font-body-sm text-body-sm text-outline">18:30 - 20:00</span>
+</div>
+</div>
+<!-- Row 3: Sesi 4 -->
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest text-outline flex items-center justify-center font-bold">04</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-md font-bold text-jk-navy">Sesi 4: Microcontroller ESP32 &amp; IoT Sensor Calibration</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Robotika Pemula — Batch 2 • Irfan Pratama, S.T</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 rounded-full bg-jk-lime-20 text-jk-navy font-label-sm text-label-sm font-bold">Selesai</span>
+<span class="font-body-sm text-body-sm text-outline">13:30 - 15:00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SCRIM OVERLAY (Dark translucent + backdrop blur) -->
+<div class="fixed inset-0 z-50 bg-[#0f172a]/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto transition-opacity duration-200" id="modalOverlay">
+<!-- MODAL CONTAINER (Centered, ~660px, rounded-3xl, crisp elevation) -->
+<div aria-labelledby="modalTitle" aria-modal="true" class="relative w-full max-w-[670px] bg-surface-container-lowest rounded-[24px] shadow-[0_24px_50px_rgba(3,53,154,0.22)] my-auto overflow-hidden flex flex-col" role="dialog">
+<!-- Top Decorative Color Stripe (Deep Academic Blue to Electric Lime) -->
+<div class="h-1.5 w-full bg-gradient-to-r from-jk-blue via-jk-navy to-jk-lime"></div>
+<!-- MODAL HEADER -->
+<div class="px-7 pt-6 pb-4 flex items-start justify-between bg-surface-container-lowest">
+<div class="flex flex-col gap-1.5 pr-4">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-jk-blue-08 text-jk-blue">
+<span class="material-symbols-outlined text-[14px]">videocam</span>
+<span class="font-label-sm text-label-sm font-bold tracking-wider uppercase">Operasional Webinar • Kontrol Status</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-jk-blue tracking-tight" id="modalTitle">Update Status Sesi</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Perbarui status pelaksanaan webinar sesuai kondisi sesi riil saat ini.</p>
+</div>
+<!-- Close Button with ESC badge hint -->
+<button aria-label="Tutup dialog (Esc)" class="group flex items-center gap-1.5 p-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-jk-navy transition-all" id="closeModalBtn" type="button">
+<kbd class="hidden sm:inline-block font-label-sm text-[11px] px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline font-semibold">ESC</kbd>
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:rotate-90">close</span>
+</button>
+</div>
+<!-- SCROLLABLE BODY CONTENT -->
+<div class="px-7 py-3 flex flex-col gap-5 max-h-[737px] overflow-y-auto">
+<!-- 2. RINGKASAN SESI (SESSION SUMMARY CARD) -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm font-bold text-jk-navy uppercase tracking-wider bg-jk-blue-08 px-2.5 py-0.5 rounded-md">
+              Web Development Dasar — Batch 3 (Reguler Sore)
+            </span>
+<div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-xs">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>Berlangsung Saat Ini</span>
+</div>
+</div>
+<div class="font-title-md text-body-lg font-bold text-jk-blue">
+            Sesi 5: Responsive Web Layout dengan CSS Grid &amp; Flexbox
+          </div>
+<!-- Key Details Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+<div class="flex items-center gap-2.5 bg-surface-container-lowest p-2.5 rounded-xl">
+<div class="w-8 h-8 rounded-lg bg-jk-blue-08 flex items-center justify-center flex-shrink-0 text-jk-blue">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-outline uppercase font-semibold">Waktu &amp; Jam</span>
+<span class="font-label-md text-label-md font-bold text-jk-navy truncate">16:00 - 17:30 WIB</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 bg-surface-container-lowest p-2.5 rounded-xl">
+<div class="w-8 h-8 rounded-lg bg-jk-blue-08 flex items-center justify-center flex-shrink-0 text-jk-blue">
+<span class="material-symbols-outlined text-[18px]">school</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-outline uppercase font-semibold">Guru Pengampu</span>
+<span class="font-label-md text-label-md font-bold text-jk-navy truncate">Budi Santoso, M.Kom</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 bg-surface-container-lowest p-2.5 rounded-xl">
+<div class="w-8 h-8 rounded-lg bg-jk-blue-08 flex items-center justify-center flex-shrink-0 text-jk-blue">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-outline uppercase font-semibold">Ruang &amp; Zoom ID</span>
+<span class="font-label-md text-label-md font-bold text-jk-navy truncate">Main Hall A • 882-1920</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. STEPPER STATUS BERTAHAP (3 TAHAPAN STATUS) -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-jk-navy uppercase tracking-wider">Tahapan Status Pelaksanaan</span>
+<span class="font-label-sm text-label-sm text-outline">Alur Sequential Terkunci</span>
+</div>
+<!-- Stepper Visualizer Bar -->
+<div class="grid grid-cols-3 gap-2 relative">
+<!-- Step 1: Dijadwalkan (Past) -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5 opacity-70">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-jk-navy text-on-primary flex items-center justify-center text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-sm text-[11px] text-outline font-semibold">Selesai Lewat</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-jk-navy">1. Dijadwalkan</span>
+<span class="font-label-sm text-[12px] text-outline line-clamp-1">Jadwal dibuka sistem</span>
+</div>
+<!-- Step 2: Berlangsung (Current active) -->
+<div class="p-3 rounded-xl bg-jk-blue-08 ring-2 ring-jk-blue flex flex-col gap-1.5 relative shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-jk-blue text-on-primary flex items-center justify-center text-[12px] font-bold">2</span>
+<span class="font-label-sm text-[11px] text-jk-blue font-bold uppercase tracking-wider">Status Riil</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-jk-blue">2. Berlangsung</span>
+<span class="font-label-sm text-[12px] text-on-surface-variant line-clamp-1">Room aktif • Live</span>
+</div>
+<!-- Step 3: Selesai (Next Valid Target) -->
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5 bg-gradient-to-br from-jk-lime-20/40 to-transparent">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-[12px] font-bold">3</span>
+<span class="font-label-sm text-[11px] text-secondary font-bold uppercase tracking-wider">Target Baru</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-jk-navy">3. Selesai</span>
+<span class="font-label-sm text-[12px] text-on-surface-variant line-clamp-1">Kunci &amp; arsip kelas</span>
+</div>
+</div>
+<!-- Interactive Selectable Card for "Selesai" -->
+<div class="mt-1 p-4 rounded-2xl bg-surface-container-lowest bg-jk-lime-20/15 shadow-sm flex items-start justify-between gap-4 cursor-pointer hover:bg-jk-lime-20/30 transition-all group" id="targetStateCard">
+<div class="flex items-start gap-3.5">
+<div class="mt-0.5 w-6 h-6 rounded-full bg-jk-blue text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-body-md font-bold text-jk-blue">Tandai Sesi Ini sebagai Selesai</span>
+<span class="px-2 py-0.5 rounded-full bg-jk-lime text-jk-blue font-label-sm text-[11px] font-bold">Valid • Siap Simpan</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                  Sesi webinar telah rampung secara operasional, interaksi murid tuntas, dan rekaman cloud Zoom akan diproses secara otomatis oleh sistem Kitajago.
+                </p>
+</div>
+</div>
+<div class="flex-shrink-0 self-center hidden sm:block">
+<span class="material-symbols-outlined text-jk-blue text-[24px]">radio_button_checked</span>
+</div>
+</div>
+<!-- Non-sequential state explanation cue -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Status tidak dapat dikembalikan ke <strong>Dijadwalkan</strong> atau dilewati secara sepihak tanpa tiket approval supervisor.</span>
+</div>
+</div>
+<!-- 4. SHORT NOTE / PENGINGAT SOP ABSENSI -->
+<div class="p-3.5 rounded-xl bg-jk-blue-08 flex items-start gap-3">
+<span class="material-symbols-outlined text-jk-blue text-[22px] flex-shrink-0 mt-0.5">info</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-jk-blue">Catatan Penting SOP Absensi Murid</span>
+<p class="font-body-sm text-body-sm text-jk-navy leading-snug mt-0.5">
+              Absensi siswa diisi secara mandiri oleh guru setelah sesi dimulai. Operator hanya memverifikasi kelancaran teknis koneksi dan kesesuaian status kelas di portal.
+            </p>
+</div>
+</div>
+<!-- 5. CATATAN INTERNAL / OPSIONAL (OPTIONAL NOTES) -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-bold text-jk-navy" for="sessionNotes">
+              Catatan Sesi Operasional <span class="font-normal text-outline">(Opsional)</span>
+</label>
+<span class="font-label-sm text-label-sm text-outline">Maks. 250 karakter</span>
+</div>
+<div class="relative">
+<textarea class="w-full p-3.5 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-jk-blue/20 transition-all resize-none" id="sessionNotes" placeholder="Contoh: Sesi sempat mundur 10 menit karena kendala audio, selesai pukul 17:40 WIB tanpa isu lainnya..." rows="2"></textarea>
+</div>
+<span class="font-label-sm text-[12px] text-outline">Tuliskan catatan jika terjadi kendala bandwidth, device pengajar, delay durasi, atau pertanyaan komplain kelas.</span>
+</div>
+<!-- 6. CONFIRMATION CALLOUT / STATE (WHEN MARKING AS SELESAI) -->
+<div class="p-4 rounded-2xl bg-amber-500/10 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-amber-900">
+<span class="material-symbols-outlined text-[20px] text-amber-700">fact_check</span>
+<span class="font-label-md text-label-md font-bold text-amber-950 uppercase tracking-wide">Konfirmasi Penyelesaian Sesi</span>
+</div>
+<!-- Checklist items -->
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-jk-blue focus:ring-0 accent-jk-blue" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Zoom meeting room telah ditutup oleh Host / Co-host</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-jk-blue focus:ring-0 accent-jk-blue" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Guru telah menyelesaikan seluruh materi pemaparan</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-jk-blue focus:ring-0 accent-jk-blue" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Guru diingatkan untuk melengkapi form verifikasi absensi murid</span>
+</label>
+</div>
+<!-- Alert Note -->
+<div class="pt-2 flex items-start gap-2 text-outline">
+<span class="material-symbols-outlined text-[16px] text-error flex-shrink-0 mt-0.5">warning</span>
+<span class="font-label-sm text-[12px] leading-tight text-on-surface-variant">
+              Status <strong>"Selesai"</strong> akan mengunci jadwal dan memicu konversi rekaman cloud ke arsip batch. Tindakan ini tidak dapat dibatalkan otomatis oleh operator.
+            </span>
+</div>
+</div>
+</div>
+<!-- 7. MODAL FOOTER ACTIONS -->
+<div class="px-7 py-4 bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="hidden sm:flex items-center gap-2 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Operator ID: OP-JKT-8821</span>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="w-1/2 sm:w-auto px-6 py-3 rounded-xl bg-surface-container-lowest text-jk-navy font-label-lg text-label-lg font-semibold hover:bg-surface-container transition-all active:scale-[0.98]" id="cancelBtn" type="button">
+            Batal
+          </button>
+<button class="w-1/2 sm:w-auto px-7 py-3 rounded-xl bg-jk-lime text-jk-blue font-headline-sm text-label-lg font-bold shadow-[0_4px_16px_rgba(151,222,46,0.35)] hover:shadow-[0_6px_20px_rgba(151,222,46,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2" id="confirmBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+<span>Konfirmasi &amp; Update Status</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initModalInteraction() {
+    const overlay = document.getElementById('modalOverlay');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const confirmBtn = document.getElementById('confirmBtn');
+
+    function closeModal() {
+      if (!overlay) return;
+      overlay.classList.add('opacity-0');
+      overlay.classList.add('pointer-events-none');
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 200);
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+    // Keyboard ESC to close modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.style.display !== 'none') {
+        closeModal();
+      }
+    });
+
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', () => {
+        confirmBtn.innerHTML = `
+          <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-jk-blue" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span>Menyimpan...</span>
+        `;
+        confirmBtn.disabled = true;
+        setTimeout(() => {
+          confirmBtn.innerHTML = `
+            <span class="material-symbols-outlined text-[18px]">done_all</span>
+            <span>Status Berhasil Diperbarui</span>
+          `;
+          setTimeout(closeModal, 600);
+        }, 800);
+      });
+    }
+  })();
+</script></main></div></body></html>
