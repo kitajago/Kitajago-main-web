@@ -144,7 +144,7 @@
         <!-- Header -->
         <header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-xl flex items-center justify-between">
             <div class="flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md">
-                <a href="{{ route('teacher.dashboard') }}" wire:navigate class="hover:text-jk-blue cursor-pointer transition-colors">Portal Guru</a>
+                <a href="{{ route('teacher.dashboard') }}" class="hover:text-jk-blue cursor-pointer transition-colors">Portal Guru</a>
                 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
                 <span class="text-on-surface font-semibold">{{ $headerTitle ?? 'Dashboard Guru' }}</span>
             </div>
@@ -160,15 +160,7 @@
                         <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
                     </button>
                 </div>
-                <div class="flex items-center gap-space-md pl-space-sm">
-                    <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                        <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
-                    </div>
-                    <div class="hidden sm:flex flex-col text-left">
-                        <span class="font-label-lg text-label-lg leading-tight text-on-surface font-semibold">Budi Santoso, M.Kom</span>
-                        <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Guru Eksternal / Guru</span>
-                    </div>
-                </div>
+                <x-profile-dropdown />
             </div>
         </header>
 

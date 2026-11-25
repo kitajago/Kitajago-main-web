@@ -109,7 +109,7 @@
   <!-- ==========================================================================
        1. NAVBAR STICKY
        ========================================================================== -->
-  <header class="sticky top-0 z-[1000] bg-white/95 backdrop-blur-[12px] border-b border-primary/[0.08] transition-shadow duration-300" id="navbar">
+  <header class="sticky top-0 z-[1000] bg-white/95 backdrop-blur-[12px] border-b border-primary/[0.08] transition-shadow duration-300" id="navbar" x-data="{ confirmLogout: false }" x-on:keydown.escape.window="confirmLogout = false">
     <div class="w-full max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[78px]">
       <!-- LOGO JAGOKITA -->
       <a aria-label="JagoKita Beranda" class="flex items-center gap-3 font-extrabold text-[22px] text-primary no-underline" href="{{ route('landing') }}#hero">
@@ -131,9 +131,25 @@
 
       <!-- CTA Tombol Navbar -->
       <div class="flex items-center gap-4">
-        <a class="hidden md:inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="{{ route('register') }}" wire:navigate>
-          Daftar Sekarang
-        </a>
+        @auth
+          <div class="hidden md:flex items-center gap-3">
+            <a class="inline-flex items-center justify-center gap-2 px-6 py-3 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="{{ route(auth()->user()->dashboardRoute()) }}">
+              Dashboard
+            </a>
+            <button type="button" x-on:click="confirmLogout = true" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center border-2 border-primary/20 text-primary bg-white hover:bg-red-50 hover:text-red-600 hover:border-red-200">
+              Keluar
+            </button>
+          </div>
+        @else
+          <div class="hidden md:flex items-center gap-3">
+            <a class="inline-flex items-center justify-center gap-2 px-6 py-3 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center border-2 border-primary/20 text-primary bg-white hover:bg-primary/5 hover:border-primary/40" href="{{ route('login') }}">
+              Masuk
+            </a>
+            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="{{ route('register') }}">
+              Daftar Sekarang
+            </a>
+          </div>
+        @endauth
         <button aria-label="Buka Menu" class="flex md:hidden flex-col gap-[5px] cursor-pointer p-1.5" id="mobileToggle">
           <span class="w-6 h-[3px] bg-primary rounded-[3px] transition-all duration-300"></span>
           <span class="w-6 h-[3px] bg-primary rounded-[3px] transition-all duration-300"></span>
@@ -150,10 +166,74 @@
       <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#jadwal">Jadwal &amp; Biaya</a>
       <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#cara-daftar">Cara Daftar</a>
       <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#faq">FAQ</a>
-      <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39] mt-2.5 w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20mendaftar!" rel="noopener noreferrer" target="_blank">
-        Daftar Sekarang via WhatsApp
-      </a>
+      @auth
+        <div class="flex flex-col gap-3 mt-2.5">
+          <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39] w-full" href="{{ route(auth()->user()->dashboardRoute()) }}">
+            Dashboard
+          </a>
+          <button type="button" x-on:click="confirmLogout = true" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center border-2 border-primary/20 text-primary bg-white hover:bg-red-50 hover:text-red-600 hover:border-red-200 w-full">
+            Keluar
+          </button>
+        </div>
+      @else
+        <div class="flex flex-col gap-3 mt-2.5">
+          <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center border-2 border-primary/20 text-primary bg-white hover:bg-primary/5 hover:border-primary/40 w-full" href="{{ route('login') }}">
+            Masuk
+          </a>
+          <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39] w-full" href="{{ route('register') }}">
+            Daftar Sekarang
+          </a>
+        </div>
+      @endauth
     </div>
+
+    @auth
+      <template x-teleport="body">
+        <div
+          x-show="confirmLogout"
+          style="display: none;"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="public-logout-modal-title"
+          class="fixed inset-0 z-[1100] bg-primary/30 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            x-on:click.outside="confirmLogout = false"
+            class="bg-white rounded-2xl shadow-custom-lg border border-border-light max-w-sm w-full p-6 flex flex-col gap-5"
+          >
+            <div class="flex flex-col items-center text-center gap-2">
+              <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
+                <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              </div>
+              <h3 id="public-logout-modal-title" class="font-heading text-[18px] font-extrabold text-text-dark">
+                Konfirmasi Keluar
+              </h3>
+              <p class="text-[14px] text-text-body">
+                Apakah kamu yakin ingin keluar dari akun <span class="font-semibold text-text-dark">{{ auth()->user()->name }}</span>?
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                x-on:click="confirmLogout = false"
+                class="flex-1 h-11 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-text-dark text-[14px] font-bold transition-colors cursor-pointer"
+              >
+                Tidak
+              </button>
+              <form method="POST" action="{{ route('logout') }}" class="flex-1">
+                @csrf
+                <button
+                  type="submit"
+                  class="w-full h-11 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-[14px] font-bold transition-colors cursor-pointer"
+                >
+                  Ya, Keluar
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </template>
+    @endauth
   </header>
 
   {{ $slot }}

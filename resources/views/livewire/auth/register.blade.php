@@ -9,7 +9,7 @@
         </p>
     </div>
     <!-- Form Area -->
-    <form class="flex flex-col gap-space-md" id="registerForm" onsubmit="event.preventDefault();">
+    <form class="flex flex-col gap-space-md" wire:submit="register">
         <!-- Nama Lengkap -->
         <div class="flex flex-col gap-space-xs">
             <label class="font-label-md text-label-md text-jk-navy font-semibold flex items-center justify-between" for="name">
@@ -19,11 +19,13 @@
             <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">person</span>
                 <input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline/70 shadow-sm focus:outline-none focus:bg-jk-white transition-all font-body-md text-body-md"
-                    id="name" name="name" type="text" autocomplete="name" placeholder="Masukkan nama lengkap" required
+                    id="name" name="name" type="text" autocomplete="name" placeholder="Masukkan nama lengkap"
+                    wire:model="name"
                     onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
                     onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
                     style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" />
             </div>
+            @error('name') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Email -->
         <div class="flex flex-col gap-space-xs">
@@ -34,26 +36,30 @@
             <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">alternate_email</span>
                 <input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline/70 shadow-sm focus:outline-none focus:bg-jk-white transition-all font-body-md text-body-md"
-                    id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required
+                    id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com"
+                    wire:model="email"
                     onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
                     onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
                     style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" />
             </div>
+            @error('email') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Nomor WhatsApp -->
         <div class="flex flex-col gap-space-xs">
-            <label class="font-label-md text-label-md text-jk-navy font-semibold flex items-center justify-between" for="phone">
+            <label class="font-label-md text-label-md text-jk-navy font-semibold flex items-center justify-between" for="phone_number">
                 <span>Nomor WhatsApp</span>
-                <span class="text-[11px] font-label-sm text-outline font-normal">Wajib diisi</span>
+                <span class="text-[11px] font-label-sm text-outline font-normal">Opsional</span>
             </label>
             <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">call</span>
                 <input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline/70 shadow-sm focus:outline-none focus:bg-jk-white transition-all font-body-md text-body-md"
-                    id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0812xxxxxxxx" required
+                    id="phone_number" name="phone_number" type="tel" autocomplete="tel" placeholder="0812xxxxxxxx"
+                    wire:model="phone_number"
                     onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
                     onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
                     style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" />
             </div>
+            @error('phone_number') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Password Input -->
         <div class="flex flex-col gap-space-xs">
@@ -68,9 +74,11 @@
                     class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">lock</span>
                 <input
                     class="w-full h-12 pl-11 pr-12 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline/70 shadow-sm focus:outline-none focus:bg-jk-white transition-all font-body-md text-body-md"
-                    id="password" name="password" onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
+                    id="password" name="password"
+                    wire:model="password"
+                    onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
                     onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
-                    placeholder="Buat kata sandi" minlength="8" autocomplete="new-password" required=""
+                    placeholder="Buat kata sandi" minlength="8" autocomplete="new-password"
                     style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" type="password" />
                 <button aria-label="Lihat kata sandi"
                     class="absolute right-3.5 p-1 text-outline hover:text-jk-blue focus:outline-none rounded transition-colors flex items-center justify-center"
@@ -78,6 +86,7 @@
                     <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility_off</span>
                 </button>
             </div>
+            @error('password') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Konfirmasi Kata Sandi -->
         <div class="flex flex-col gap-space-xs">
@@ -85,7 +94,8 @@
             <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">lock_reset</span>
                 <input class="w-full h-12 pl-11 pr-12 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline/70 shadow-sm focus:outline-none focus:bg-jk-white transition-all font-body-md text-body-md"
-                    id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" placeholder="Ulangi kata sandi" required
+                    id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" placeholder="Ulangi kata sandi"
+                    wire:model="password_confirmation"
                     onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
                     onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
                     style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" />
@@ -95,11 +105,13 @@
             </div>
         </div>
         <!-- Persetujuan -->
-        <div class="flex items-center justify-between pt-1">
+        <div class="flex flex-col gap-space-xs pt-1">
             <label class="flex items-start gap-space-xs cursor-pointer select-none">
-                <input class="w-4 h-4 mt-0.5 rounded text-jk-blue bg-surface-container-lowest focus:ring-jk-blue accent-jk-blue cursor-pointer" id="terms" name="terms" type="checkbox" required />
+                <input class="w-4 h-4 mt-0.5 rounded text-jk-blue bg-surface-container-lowest focus:ring-jk-blue accent-jk-blue cursor-pointer" id="terms" name="terms" type="checkbox"
+                    wire:model="terms" />
                 <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi yang berlaku.</span>
             </label>
+            @error('terms') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Tombol CTA Daftar Utama -->
         <button
@@ -141,8 +153,7 @@
         <p class="font-body-md text-body-md text-on-surface-variant">
             Sudah punya akun?
             <a class="font-label-md text-jk-blue font-bold hover:underline transition-colors ml-1"
-                href="{{ route('login') }}"
-                wire:navigate>
+                href="{{ route('login') }}">
                 Masuk Sekarang
             </a>
         </p>

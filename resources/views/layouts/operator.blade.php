@@ -144,7 +144,7 @@
         <!-- Header -->
         <header class="fixed top-0 left-72 right-0 h-20 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
             <div class="flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md">
-                <a href="{{ route('operator.dashboard') }}" wire:navigate class="hover:text-jk-blue cursor-pointer transition-colors">Portal Operator</a>
+                <a wire:navigate href="{{ route('operator.dashboard') }}" class="hover:text-jk-blue cursor-pointer transition-colors">Portal Operator</a>
                 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
                 <span class="text-on-surface font-semibold">{{ $headerTitle ?? 'Dashboard Operator' }}</span>
             </div>
@@ -158,28 +158,7 @@
                     <span class="material-symbols-outlined text-on-surface-variant text-[20px]">notifications</span>
                     <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
                 </button>
-                <div class="relative group">
-                    <button class="flex items-center gap-3 p-1.5 pr-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container transition-colors" type="button">
-                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                            <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
-                        </div>
-                        <div class="hidden md:flex flex-col text-left">
-                            <span class="font-label-md text-on-surface font-semibold leading-tight">Sari Handayani</span>
-                            <span class="font-label-sm text-on-surface-variant text-[11px] leading-tight">Operator Operasional</span>
-                        </div>
-                        <span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
-                    </button>
-                    <div class="absolute right-0 top-full mt-2 w-56 p-2 rounded-xl bg-surface-container-lowest shadow-[0_12px_32px_rgba(3,53,154,0.08)] hidden group-hover:block z-50">
-                        <div class="px-3 py-2 border-b border-surface-container-high mb-1">
-                            <p class="font-label-md text-on-surface font-semibold">Sari Handayani</p>
-                            <p class="font-body-sm text-on-surface-variant text-[12px]">sari.h@kitajago.id</p>
-                        </div>
-                        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg font-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">account_circle</span>Profil</a>
-                        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg font-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">settings</span>Pengaturan</a>
-                        <div class="h-px bg-surface-container-high my-1"></div>
-                        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg font-label-md text-error hover:bg-error-container hover:text-on-error-container transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">logout</span>Keluar / Logout</a>
-                    </div>
-                </div>
+                <x-profile-dropdown />
             </div>
         </header>
 

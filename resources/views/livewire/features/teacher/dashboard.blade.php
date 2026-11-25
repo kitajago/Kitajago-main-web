@@ -21,11 +21,11 @@
         </p>
 </div>
 <div class="flex items-center gap-3">
-<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium shadow-sm transition-all" href="{{ route('teacher.attendance.index') }}" wire:navigate>
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium shadow-sm transition-all" href="{{ route('teacher.attendance.index') }}">
 <span class="material-symbols-outlined text-[18px] text-jk-blue">schedule</span>
           Sinkronisasi Kalender
         </a>
-<a href="{{ route('teacher.material.create') }}" wire:navigate  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-jk-blue hover:bg-primary-container text-jk-white font-label-md text-label-md font-semibold shadow-sm transition-all"><span class="material-symbols-outlined text-[18px]">add_circle</span> Unggah Modul</a>
+<a href="{{ route('teacher.material.create') }}"  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-jk-blue hover:bg-primary-container text-jk-white font-label-md text-label-md font-semibold shadow-sm transition-all"><span class="material-symbols-outlined text-[18px]">add_circle</span> Unggah Modul</a>
 </div>
 </section>
 <!-- 2. HIGHLIGHT HERO CARD (SESI MENGAJAR BERIKUTNYA) -->
@@ -361,7 +361,7 @@
 <span class="font-label-sm text-label-sm text-on-surface-variant">Batas akhir: 27 Feb 2025, 23.59 WIB</span>
 </div>
 </div>
-<a class="font-label-sm text-label-sm text-jk-blue font-bold hover:underline shrink-0" href="{{ route('teacher.attendance.index') }}" wire:navigate>
+<a class="font-label-sm text-label-sm text-jk-blue font-bold hover:underline shrink-0" href="{{ route('teacher.attendance.index') }}">
                 Periksa →
               </a>
 </div>
@@ -705,7 +705,7 @@
 <!-- Footer Table -->
 <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-on-surface-variant font-label-sm text-label-sm">
 <span>Menampilkan 4 dari 14 materi terunggah</span>
-<a class="inline-flex items-center gap-1 text-jk-blue font-bold hover:underline" href="{{ route('teacher.material.index') }}" wire:navigate>
+<a class="inline-flex items-center gap-1 text-jk-blue font-bold hover:underline" href="{{ route('teacher.material.index') }}">
           Lihat Semua Materi (14 Modul)
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>

@@ -205,7 +205,7 @@
 <span>Lanjut Bayar</span>
 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </button>
-<a href="{{ route('participant.order.show', 'KJ-2025-0892') }}" wire:navigate class="p-2 rounded-xl text-jk-navy hover:bg-surface-container-high transition-colors" title="Lihat Rincian">
+<a href="{{ route('participant.order.show', 'KJ-2025-0892') }}" class="p-2 rounded-xl text-jk-navy hover:bg-surface-container-high transition-colors" title="Lihat Rincian">
 <span class="material-symbols-outlined text-[20px]">info</span>
 </button>
 </div>
@@ -263,7 +263,7 @@
 </td>
 <td class="py-5 px-6 align-top text-right">
 <div class="flex items-center justify-end gap-1.5">
-<a href="{{ route('participant.order.show', 'KJ-2025-0641') }}" wire:navigate class="px-3 py-1.5 rounded-xl bg-jk-blue text-on-primary hover:bg-primary font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1">
+<a href="{{ route('participant.order.show', 'KJ-2025-0641') }}" class="px-3 py-1.5 rounded-xl bg-jk-blue text-on-primary hover:bg-primary font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1">
 <span>Lihat Detail</span>
 <span class="material-symbols-outlined text-[16px]">visibility</span>
 </a>
@@ -325,7 +325,7 @@
 </td>
 <td class="py-5 px-6 align-top text-right">
 <div class="flex items-center justify-end gap-1.5">
-<a href="{{ route('participant.order.show', 'KJ-2025-0420') }}" wire:navigate class="px-3 py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-jk-navy font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1">
+<a href="{{ route('participant.order.show', 'KJ-2025-0420') }}" class="px-3 py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-jk-navy font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1">
 <span>Lihat Detail</span>
 <span class="material-symbols-outlined text-[16px]">visibility</span>
 </a>
@@ -387,7 +387,7 @@
 </td>
 <td class="py-5 px-6 align-top text-right">
 <div class="flex items-center justify-end gap-1.5">
-<a href="{{ route('participant.order.show', 'KJ-2025-0112') }}" wire:navigate class="px-3 py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-jk-navy font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1">
+<a href="{{ route('participant.order.show', 'KJ-2025-0112') }}" class="px-3 py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-jk-navy font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1">
 <span>Lihat Detail</span>
 <span class="material-symbols-outlined text-[16px]">visibility</span>
 </a>
@@ -453,7 +453,7 @@
 <span class="material-symbols-outlined text-[16px]">replay</span>
 <span>Order Ulang</span>
 </button>
-<a href="{{ route('participant.order.show', 'KJ-2024-0995') }}" wire:navigate class="p-2 rounded-xl text-outline hover:bg-surface-container-high transition-colors" title="Lihat Riwayat">
+<a href="{{ route('participant.order.show', 'KJ-2024-0995') }}" class="p-2 rounded-xl text-outline hover:bg-surface-container-high transition-colors" title="Lihat Riwayat">
 <span class="material-symbols-outlined text-[20px]">info</span>
 </button>
 </div>

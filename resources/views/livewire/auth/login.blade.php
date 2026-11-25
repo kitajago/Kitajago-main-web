@@ -9,11 +9,11 @@
             </p>
         </div>
         <!-- Form Area -->
-        <form class="flex flex-col gap-space-md" id="loginForm" onsubmit="event.preventDefault();">
+        <form class="flex flex-col gap-space-md" wire:submit="login">
             <!-- Email / WhatsApp Input -->
             <div class="flex flex-col gap-space-xs">
                 <label class="font-label-md text-label-md text-jk-navy font-semibold flex items-center justify-between"
-                    for="identifier">
+                    for="email">
                     <span>Email atau Nomor WhatsApp</span>
                     <span class="text-[11px] font-label-sm text-outline font-normal">Wajib
                         diisi</span>
@@ -23,11 +23,14 @@
                         class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">alternate_email</span>
                     <input
                         class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline/70 shadow-sm focus:outline-none focus:bg-jk-white transition-all font-body-md text-body-md"
-                        id="identifier" name="identifier" onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
+                        id="email" name="email"
+                        wire:model="email"
+                        onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
                         onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
-                        placeholder="nama@email.com atau 0812xxxx" required=""
+                        placeholder="nama@email.com atau 0812xxxx"
                         style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" type="text" />
                 </div>
+                @error('email') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
             </div>
             <!-- Password Input -->
             <div class="flex flex-col gap-space-xs">
@@ -45,9 +48,11 @@
                         class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">lock</span>
                     <input
                         class="w-full h-12 pl-11 pr-12 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline/70 shadow-sm focus:outline-none focus:bg-jk-white transition-all font-body-md text-body-md"
-                        id="password" name="password" onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
+                        id="password" name="password"
+                        wire:model="password"
+                        onblur="this.style.boxShadow='0 0 0 1px rgba(27, 70, 109, 0.14)';"
                         onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
-                        placeholder="Masukkan kata sandi akun" required=""
+                        placeholder="Masukkan kata sandi akun"
                         style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" type="password" />
                     <button aria-label="Lihat kata sandi"
                         class="absolute right-3.5 p-1 text-outline hover:text-jk-blue focus:outline-none rounded transition-colors flex items-center justify-center"
@@ -61,7 +66,8 @@
                 <label class="flex items-center gap-space-xs cursor-pointer select-none">
                     <input
                         class="w-4 h-4 rounded text-jk-blue bg-surface-container-lowest focus:ring-jk-blue accent-jk-blue cursor-pointer"
-                        id="remember" type="checkbox" />
+                        id="remember" type="checkbox"
+                        wire:model="remember" />
                     <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Ingat
                         Saya di perangkat ini</span>
                 </label>
@@ -106,8 +112,7 @@
             <p class="font-body-md text-body-md text-on-surface-variant">
                 Belum punya akun?
                 <a class="font-label-md text-jk-blue font-bold hover:underline transition-colors ml-1"
-                    href="{{ route('register') }}"
-                    wire:navigate>
+                    href="{{ route('register') }}">
                     Daftar Sekarang
                 </a>
             </p>

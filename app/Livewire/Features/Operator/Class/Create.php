@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Livewire\Features\Operator\Class;
+
+use App\Models\Course;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\View\View;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\Validate;
+use Livewire\Component;
+
+class Create extends Component
+{
+    #[Validate('required|string|max:255')]
+    public string $name = '';
+
+    #[Validate('required|string|max:100')]
+    public string $category = '';
+
+    #[Validate('nullable|string|max:2000')]
+    public string $description = '';
+
+    #[Validate('nullable|exists:users,id')]
+    public ?int $teacherId = null;
+
+    #[Validate('required|integer|min:1|max:200')]
+    public int $quota = 30;
+
+    #[Validate('required|integer|min:0')]
+    public int $price = 0;
+
+    #[Validate('required|in:draft,active,completed')]
+    public string $status = 'draft';
+
+    #[Computed]
+    public function teachers(): Collection
+    {
+        return User::where('role', 'teacher')->orderBy('name')->get(['id', 'name']);
+    }
+
+    public function save(): void
+    {
+        $this->validate();
+
+        Course::create([
+            'name' => $this->name,
+            'category' => $this->category,
+            'description' => $this->description ?: null,
+            'teacher_id' => $this->teacherId,
+            'created_by' => auth()->id(),
+            'quota' => $this->quota,
+            'price' => $this->price,
+            'status' => $this->status,
+        ]);
+
+        session()->flash('success', 'Kelas baru berhasil ditambahkan.');
+
+        $this->redirect(route('operator.class.index'), navigate: true);
+    }
+
+    public function render(): View
+    {
+        return view('livewire.features.operator.class.create')
+            ->layout('layouts.operator', [
+                'title' => 'Tambah Kelas Baru | Kitajago',
+                'headerTitle' => 'Tambah Kelas',
+            ]);
+    }
+}

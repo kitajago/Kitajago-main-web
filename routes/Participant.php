@@ -3,7 +3,7 @@
 use App\Livewire\Features\Participant;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('participant')->name('participant.')->group(function () {
+Route::middleware(['auth', 'role:participant'])->prefix('participant')->name('participant.')->group(function () {
     Route::livewire('/dashboard', Participant\Dashboard::class)->name('dashboard');
     Route::livewire('/my-class', Participant\MyClass\Index::class)->name('my-class.index');
     Route::livewire('/order', Participant\Order\Index::class)->name('order.index');

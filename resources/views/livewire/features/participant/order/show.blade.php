@@ -2,12 +2,12 @@
     <!-- Breadcrumb & Page Header -->
     <div class="flex flex-col gap-2">
         <nav class="flex items-center gap-2 font-label-sm text-label-sm text-jk-navy/70">
-            <a class="hover:text-jk-blue transition-colors flex items-center gap-1" href="{{ route('participant.dashboard') }}" wire:navigate>
+            <a class="hover:text-jk-blue transition-colors flex items-center gap-1" href="{{ route('participant.dashboard') }}">
                 <span class="material-symbols-outlined text-[16px]">home</span>
                 <span>Beranda</span>
             </a>
             <span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
-            <a class="hover:text-jk-blue transition-colors" href="{{ route('participant.order.index') }}" wire:navigate>
+            <a class="hover:text-jk-blue transition-colors" href="{{ route('participant.order.index') }}">
                 Riwayat Order
             </a>
             <span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
@@ -31,7 +31,7 @@
             </div>
 
             <div class="flex items-center gap-3">
-                <a href="{{ route('participant.order.index') }}" wire:navigate
+                <a href="{{ route('participant.order.index') }}"
                    class="px-4 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-jk-navy font-label-md text-label-md font-semibold transition-colors flex items-center gap-2">
                     <span class="material-symbols-outlined text-[18px]">arrow_back</span>
                     <span>Kembali ke Riwayat</span>
@@ -121,12 +121,12 @@
 
                 <!-- CTA Masuk Kelas -->
                 <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                    <a href="{{ route('participant.my-class.index') }}" wire:navigate
+                    <a href="{{ route('participant.my-class.index') }}"
                        class="flex-1 py-3 px-space-md rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold text-center hover:bg-primary-container transition-all flex items-center justify-center gap-2 shadow-sm">
                         <span class="material-symbols-outlined text-[20px]">play_circle</span>
                         <span>Mulai Belajar di Kelas Saya</span>
                     </a>
-                    <a href="{{ route('participant.class-detail.index') }}" wire:navigate
+                    <a href="{{ route('participant.class-detail.index') }}"
                        class="py-3 px-5 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-navy font-label-md text-label-md font-semibold text-center transition-colors flex items-center justify-center gap-1.5">
                         <span class="material-symbols-outlined text-[18px]">info</span>
                         <span>Silabus Kelas</span>

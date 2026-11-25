@@ -1,949 +1,706 @@
 <div>
-<div class="flex flex-col w-full">
-<!-- Top Context Header Card -->
-<div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm mb-space-lg relative overflow-hidden">
-<div class="absolute -right-16 -top-16 w-64 h-64 bg-jk-blue-08 rounded-full pointer-events-none blur-2xl"></div>
-<div class="absolute right-48 -bottom-20 w-44 h-44 bg-jk-lime-20 rounded-full pointer-events-none blur-xl"></div>
-<div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-space-lg relative z-10">
-<!-- Title & Badges -->
-<div class="flex flex-col max-w-2xl min-w-0">
-<div class="flex flex-wrap items-center gap-space-sm mb-space-xs">
-<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-jk-blue-08 text-jk-blue font-label-sm text-label-sm font-semibold tracking-wide">
-            Batch 3 — Reguler Sore
-          </span>
-<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">
-<span class="w-2 h-2 rounded-full bg-jk-green animate-pulse"></span>
-            Sedang Berjalan
-          </span>
-<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px] text-outline">verified</span>
-            ID: B3-WEB-2025
-          </span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-jk-blue tracking-tight leading-tight">
-          Web Development Dasar
-        </h1>
-<p class="font-body-md text-body-md text-on-surface-variant mt-1">
-          Fondasi esensial HTML5 semantik, CSS Modern, Layouting responsif Flexbox/Grid, hingga pengenalan komponen interaktif untuk siswa pra-kejuruan.
-        </p>
-<!-- Metadata Strip -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mt-space-md pt-space-md bg-surface-container-low/70 rounded-xl p-space-md">
-<div class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[20px] text-jk-navy mt-0.5">calendar_month</span>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Periode Pelaksanaan</span>
-<span class="font-label-md text-label-md text-on-surface font-semibold">10 Feb – 30 Mar 2025</span>
-</div>
-</div>
-<div class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[20px] text-jk-navy mt-0.5">schedule</span>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Jadwal Rutin</span>
-<span class="font-label-md text-label-md text-on-surface font-semibold">Selasa &amp; Kamis (16.00 WIB)</span>
-</div>
-</div>
-<div class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[20px] text-jk-navy mt-0.5">group</span>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Total Peserta</span>
-<span class="font-label-md text-label-md text-on-surface font-semibold">48 Siswa Terdaftar</span>
-</div>
-</div>
-<div class="flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-[20px] text-jk-green mt-0.5">support_agent</span>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">PIC Akademik</span>
-<a class="font-label-md text-label-md text-jk-blue hover:underline font-semibold flex items-center gap-1" href="#">
-                Kak Dinda (Ops)
-                <span class="material-symbols-outlined text-[14px]">chat</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-<!-- Action Buttons & Next Room Alert -->
-<div class="flex flex-col sm:items-end gap-space-sm shrink-0">
-<div class="flex flex-col items-end">
-<a class="w-full sm:w-auto inline-flex items-center justify-center gap-space-sm px-space-lg py-3 rounded-xl bg-jk-lime text-primary font-headline-sm text-title-md hover:bg-secondary-fixed transition-all shadow-md group" href="#">
-<span class="material-symbols-outlined text-[22px] text-primary group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">videocam</span>
-<span>Masuk Zoom Mengajar</span>
-</a>
-<span class="font-label-sm text-label-sm text-on-surface-variant mt-1.5 flex items-center gap-1">
-<span class="w-1.5 h-1.5 rounded-full bg-jk-green"></span>
-            Sesi 5 dibuka otomatis 15.45 WIB
-          </span>
-</div>
-<div class="flex items-center gap-space-xs w-full sm:w-auto">
-<a class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-jk-navy font-label-md text-label-md font-semibold transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]">forum</span>
-            Grup WhatsApp Siswa
-          </a>
-<button class="p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-jk-blue transition-colors" onclick="navigator.clipboard.writeText('https://kitajago.id/live/b3-webdev'); alert('Link Zoom berhasil disalin!');" title="Salin Tautan Ruang Virtual">
-<span class="material-symbols-outlined text-[18px]">content_copy</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<!-- Interactive Navigation Tabs -->
-<div class="flex items-center gap-space-xs bg-surface-container-lowest p-1.5 rounded-xl shadow-sm mb-space-lg overflow-x-auto">
-<button class="tab-btn px-space-md py-2 rounded-lg font-label-md text-label-md font-semibold bg-jk-blue text-jk-white transition-all whitespace-nowrap flex items-center gap-space-xs" onclick="switchTab('tab-ringkasan', this)">
-<span class="material-symbols-outlined text-[18px]">dashboard</span>
-      Ringkasan
-    </button>
-<button class="tab-btn px-space-md py-2 rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:bg-surface-container-high transition-all whitespace-nowrap flex items-center gap-space-xs" onclick="switchTab('tab-peserta', this)">
-<span class="material-symbols-outlined text-[18px]">school</span>
-      Peserta <span class="text-label-sm px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface">48</span>
-</button>
-<button class="tab-btn px-space-md py-2 rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:bg-surface-container-high transition-all whitespace-nowrap flex items-center gap-space-xs" onclick="switchTab('tab-jadwal', this)">
-<span class="material-symbols-outlined text-[18px]">event_note</span>
-      Jadwal &amp; Sesi <span class="text-label-sm px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface">8</span>
-</button>
-<button class="tab-btn px-space-md py-2 rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:bg-surface-container-high transition-all whitespace-nowrap flex items-center gap-space-xs" onclick="switchTab('tab-materi', this)">
-<span class="material-symbols-outlined text-[18px]">menu_book</span>
-      Materi &amp; Modul <span class="text-label-sm px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface">5</span>
-</button>
-</div>
-<!-- TAB 1: RINGKASAN CONTENT -->
-<div class="tab-pane flex flex-col gap-space-lg" id="tab-ringkasan">
-<!-- Urgent Presensi Alert Banner -->
-<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md bg-gradient-to-r from-surface-container-lowest via-surface-container-low to-secondary-container/20">
-<div class="flex items-center gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-jk-lime-20 text-on-secondary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[24px]">assignment_late</span>
-</div>
-<div class="flex flex-col">
-<div class="flex items-center gap-space-xs">
-<span class="font-title-md text-title-md text-jk-blue font-bold">Presensi Sesi 4 Belum Lengkap</span>
-<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">Tenggat 23.59 WIB</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Sesi "Praktik Navigasi Flexbox" (19 Feb) belum difinalisasi. Konfirmasi kehadiran peserta untuk validasi laporan absensi mingguan.
-          </p>
-</div>
-</div>
-<button class="inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-xl bg-jk-blue hover:bg-primary text-jk-white font-label-md text-label-md font-semibold transition-all shrink-0" onclick="switchTab('tab-jadwal', document.querySelectorAll('.tab-btn')[2])">
-<span>Isi Presensi Sesi 4</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</button>
-</div>
-<!-- Stat Metric Cards -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
-<!-- Stat 1 -->
-<div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">Jumlah Peserta</span>
-<div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-jk-blue">
-<span class="material-symbols-outlined text-[20px]">people</span>
-</div>
-</div>
-<div class="mt-space-md">
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-lg text-headline-lg font-bold text-on-surface">48</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">/ 48 Siswa</span>
-</div>
-<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-space-xs overflow-hidden">
-<div class="bg-jk-blue h-full rounded-full" style="width: 100%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold mt-1.5 inline-block">100% Kuota Maksimal Terisi</span>
-</div>
-</div>
-<!-- Stat 2 -->
-<div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">Progres Sesi</span>
-<div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-jk-navy">
-<span class="material-symbols-outlined text-[20px]">view_timeline</span>
-</div>
-</div>
-<div class="mt-space-md">
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-lg text-headline-lg font-bold text-on-surface">4</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">/ 8 Sesi Tuntas</span>
-</div>
-<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-space-xs overflow-hidden">
-<div class="bg-jk-lime h-full rounded-full" style="width: 50%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant font-medium mt-1.5 inline-block">50% Materi Kurikulum Terlaksana</span>
-</div>
-</div>
-<!-- Stat 3 -->
-<div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">Modul Pembelajaran</span>
-<div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-jk-blue">
-<span class="material-symbols-outlined text-[20px]">library_books</span>
-</div>
-</div>
-<div class="mt-space-md">
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-lg text-headline-lg font-bold text-on-surface">4</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Published</span>
-</div>
-<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-space-xs overflow-hidden">
-<div class="bg-jk-blue h-full rounded-full" style="width: 80%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-outline font-medium mt-1.5 inline-block">1 Modul Menunggu Review Kurator</span>
-</div>
-</div>
-<!-- Stat 4 -->
-<div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">Rata-rata Kehadiran</span>
-<div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-jk-green">
-<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
-</div>
-</div>
-<div class="mt-space-md">
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-lg text-headline-lg font-bold text-jk-blue">95.8%</span>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold">Tinggi</span>
-</div>
-<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-space-xs overflow-hidden">
-<div class="bg-jk-green h-full rounded-full" style="width: 95.8%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant font-medium mt-1.5 inline-block">Siswa aktif &amp; responsif</span>
-</div>
-</div>
-</div>
-<!-- Spotlight: Next Session & Class Dynamics Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-<!-- Next Upcoming Live Session Hero (8 Cols) -->
-<div class="lg:col-span-8 bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
-<div class="absolute right-0 bottom-0 opacity-5 pointer-events-none">
-<span class="material-symbols-outlined text-[240px] text-jk-blue">code_blocks</span>
-</div>
-<div>
-<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-sm">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-bold uppercase tracking-wider">
-<span class="w-2 h-2 rounded-full bg-secondary"></span>
-              Sesi Mengajar Hari Ini
-            </span>
-<span class="font-label-sm text-label-sm text-jk-blue font-semibold flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">timer</span>
-              Mulai dalam 1 jam 15 menit
-            </span>
-</div>
-<div class="flex flex-col gap-space-xs mt-space-sm">
-<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Sesi 5 dari 8 • 25 Februari 2025 (16.00 - 17.30 WIB)</span>
-<h2 class="font-headline-md text-headline-md text-on-surface font-bold">
-              Pengenalan Responsive Layout dengan CSS Grid &amp; Flexbox
-            </h2>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mt-1">
-              Fokus pembelajaran: Memahami perbedaan mendasar 1-dimensional Flexbox dan 2-dimensional CSS Grid, implementasi Media Queries standar, dan penyusunan kartu portofolio responsif.
-            </p>
-</div>
-<!-- Quick Session Checklist -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm mt-space-lg pt-space-md border-t border-jk-line">
-<div class="flex items-center gap-space-xs text-on-surface font-label-md text-label-md">
-<span class="material-symbols-outlined text-jk-green text-[18px]">check_circle</span>
-              Slide Presentasi Sesi 5 siap ditayangkan
+    <div class="flex flex-col w-full">
+        <!-- Toast Feedback Notifikasi -->
+        <div x-data="{ show: false, message: '' }"
+             x-on:show-toast.window="message = $event.detail.message; show = true; setTimeout(() => show = false, 3500)"
+             x-init="@if($feedbackMessage) message = '{{ addslashes($feedbackMessage) }}'; show = true; setTimeout(() => show = false, 3500); @endif"
+             x-show="show"
+             x-transition
+             class="fixed bottom-8 right-8 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-primary text-on-primary shadow-xl"
+             style="display: none;">
+            <span class="material-symbols-outlined text-[20px] text-jk-lime">check_circle</span>
+            <span class="font-label-md text-on-primary" x-text="message"></span>
+        </div>
+
+        <!-- Back Navigation & Breadcrumb -->
+        <div class="flex items-center justify-between pb-5">
+            <div class="flex items-center gap-3">
+                <a wire:navigate href="{{ route('teacher.batch.index') }}" class="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors no-underline flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                </a>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm uppercase tracking-wider text-[11px] font-bold">Portal Guru</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                        <span class="font-label-sm text-on-surface-variant text-[12px]">Detail Penugasan Batch</span>
+                    </div>
+                    <h2 class="font-headline-sm text-primary font-bold tracking-tight">
+                        {{ $batch->name }}
+                    </h2>
+                </div>
             </div>
-<div class="flex items-center gap-space-xs text-on-surface font-label-md text-label-md">
-<span class="material-symbols-outlined text-jk-green text-[18px]">check_circle</span>
-              Starter code CodePen telah dibagikan
-            </div>
-<div class="flex items-center gap-space-xs text-on-surface font-label-md text-label-md">
-<span class="material-symbols-outlined text-jk-blue text-[18px]">link</span>
-              Room ID: 892-4110-3920 (Password: jagoan)
-            </div>
-<div class="flex items-center gap-space-xs text-on-surface font-label-md text-label-md">
-<span class="material-symbols-outlined text-jk-navy text-[18px]">record_voice_over</span>
-              Co-host: Kak Dinda (Standby)
-            </div>
-</div>
-</div>
-<div class="flex flex-wrap items-center gap-space-md mt-space-lg pt-space-sm">
-<a class="inline-flex items-center justify-center gap-space-sm px-space-lg py-3 rounded-xl bg-jk-blue hover:bg-primary text-jk-white font-label-lg text-label-lg font-semibold transition-all shadow-md" href="#">
-<span class="material-symbols-outlined text-[20px]">login</span>
-            Masuk Zoom Sekarang
-          </a>
-<button class="inline-flex items-center justify-center gap-space-sm px-space-md py-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-jk-navy font-label-md text-label-md font-semibold transition-colors" onclick="switchTab('tab-materi', document.querySelectorAll('.tab-btn')[3])">
-<span class="material-symbols-outlined text-[18px]">description</span>
-            Buka Lembar Kerja &amp; Silabus
-          </button>
-</div>
-</div>
-<!-- Quick Side Panel / Teacher Notes & Feed (4 Cols) -->
-<div class="lg:col-span-4 flex flex-col gap-space-md">
-<!-- Live Teacher Checklist Card -->
-<div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col">
-<div class="flex items-center justify-between mb-space-sm">
-<h3 class="font-title-md text-title-md text-on-surface font-bold">Catatan Pengajaran</h3>
-<span class="material-symbols-outlined text-jk-blue text-[20px]">sticky_note_2</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
-            Instruksi operasional untuk pengajar pada Sesi 5:
-          </p>
-<div class="flex flex-col gap-space-sm">
-<div class="p-space-sm rounded-xl bg-surface-container-low flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-jk-blue text-[18px] mt-0.5">info</span>
-<p class="font-body-sm text-body-sm text-on-surface">
-                Siswa <strong>Rizky Aditya</strong> izin terlambat 15 menit karena kegiatan OSIS.
-              </p>
-</div>
-<div class="p-space-sm rounded-xl bg-surface-container-low flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">lightbulb</span>
-<p class="font-body-sm text-body-sm text-on-surface">
-                Alokasikan 20 menit terakhir untuk live coding navigasi mobile.
-              </p>
-</div>
-<div class="p-space-sm rounded-xl bg-surface-container-low flex items-start gap-space-xs">
-<span class="material-symbols-outlined text-outline text-[18px] mt-0.5">assignment_turned_in</span>
-<p class="font-body-sm text-body-sm text-on-surface">
-                Kuis evaluasi formatif akan otomatis tayang di portal siswa pukul 17.20 WIB.
-              </p>
-</div>
-</div>
-</div>
-<!-- Attendance mini distribution preview -->
-<div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col">
-<div class="flex items-center justify-between mb-space-xs">
-<h3 class="font-title-md text-title-md text-on-surface font-bold">Distribusi Hadir</h3>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold">4 Sesi Lampau</span>
-</div>
-<div class="flex items-center justify-between py-space-xs">
-<span class="font-label-md text-label-md text-on-surface-variant">Siswa 100% Hadir</span>
-<span class="font-label-md text-label-md text-jk-blue font-bold">42 Siswa</span>
-</div>
-<div class="flex items-center justify-between py-space-xs">
-<span class="font-label-md text-label-md text-on-surface-variant">Pernah Izin (1 Sesi)</span>
-<span class="font-label-md text-label-md text-on-surface font-medium">5 Siswa</span>
-</div>
-<div class="flex items-center justify-between py-space-xs">
-<span class="font-label-md text-label-md text-on-surface-variant">Alpha / Tanpa Kabar</span>
-<span class="font-label-md text-label-md text-jk-green font-bold">0 Siswa</span>
-</div>
-<button class="mt-space-sm text-center font-label-md text-label-md text-jk-blue hover:text-primary font-semibold py-1" onclick="switchTab('tab-peserta', document.querySelectorAll('.tab-btn')[1])">
-            Lihat Rekap Peserta Lengkap →
-          </button>
-</div>
-</div>
-</div>
-</div>
-<!-- TAB 2: PESERTA (READ-ONLY TABLE) -->
-<div class="tab-pane hidden flex flex-col gap-space-md" id="tab-peserta">
-<div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-md">
-<div>
-<h2 class="font-headline-sm text-headline-sm text-jk-blue font-bold">Daftar Peserta Terdaftar</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Data siswa sinkron dengan database akademik operasional Kitajago.
-          </p>
-</div>
-<div class="flex flex-wrap items-center gap-space-sm">
-<div class="relative">
-<span class="material-symbols-outlined absolute left-3 top-3 text-[18px] text-outline">search</span>
-<input class="pl-9 pr-space-md py-2 text-body-sm font-body-sm bg-surface-container-low rounded-xl outline-none text-on-surface w-64 focus:ring-2 focus:ring-jk-blue/20" placeholder="Cari nama atau email siswa..." type="text"/>
-</div>
-<select class="px-space-md py-2 text-label-md font-label-md bg-surface-container-low rounded-xl text-on-surface outline-none cursor-pointer">
-<option>Semua Peserta (48)</option>
-<option>Kehadiran 100%</option>
-<option>Pernah Izin / Sakit</option>
-</select>
-</div>
-</div>
-<!-- Table Wrapper -->
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
-<th class="py-3 px-space-md rounded-l-xl">No &amp; Nama Siswa</th>
-<th class="py-3 px-space-md">Email</th>
-<th class="py-3 px-space-md">Jenjang / Asal Sekolah</th>
-<th class="py-3 px-space-md">Tingkat Hadir</th>
-<th class="py-3 px-space-md">Status</th>
-<th class="py-3 px-space-md rounded-r-xl">Presensi Sesi 4</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-surface-container font-body-md text-body-md">
-<!-- Row 1 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-sm">
-<div class="w-9 h-9 rounded-full bg-jk-blue text-jk-white flex items-center justify-center font-title-md text-label-sm font-bold">RP</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">Rina Pratama</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">NIS: KJ-2025-091</span>
-</div>
-</div>
-</td>
-<td class="py-3.5 px-space-md font-body-sm text-body-sm text-on-surface-variant">rina.pratama@gmail.com</td>
-<td class="py-3.5 px-space-md font-label-md text-label-md text-on-surface">SMP Taruna Bangsa (Kls 8)</td>
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-xs">
-<div class="w-16 bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-jk-green h-full rounded-full" style="width: 100%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold">100% (4/4)</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Aktif</span>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-jk-green font-medium">
-<span class="material-symbols-outlined text-[16px]">check</span> Hadir
-                </span>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-sm">
-<div class="w-9 h-9 rounded-full bg-jk-navy text-jk-white flex items-center justify-center font-title-md text-label-sm font-bold">RA</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">Rizky Aditya</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">NIS: KJ-2025-094</span>
-</div>
-</div>
-</td>
-<td class="py-3.5 px-space-md font-body-sm text-body-sm text-on-surface-variant">aditya.rizky12@yahoo.com</td>
-<td class="py-3.5 px-space-md font-label-md text-label-md text-on-surface">SMA Negeri 3 Bandung (Kls 10)</td>
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-xs">
-<div class="w-16 bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-jk-blue h-full rounded-full" style="width: 75%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-jk-blue font-semibold">75% (3/4)</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Aktif</span>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant font-medium">
-<span class="material-symbols-outlined text-[16px]">hourglass_empty</span> Izin (Lomba)
-                </span>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-sm">
-<div class="w-9 h-9 rounded-full bg-primary-container text-jk-white flex items-center justify-center font-title-md text-label-sm font-bold">SN</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">Siti Nurhaliza</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">NIS: KJ-2025-102</span>
-</div>
-</div>
-</td>
-<td class="py-3.5 px-space-md font-body-sm text-body-sm text-on-surface-variant">sitinur.h@gmail.com</td>
-<td class="py-3.5 px-space-md font-label-md text-label-md text-on-surface">SMP Al-Azhar 9 (Kls 8)</td>
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-xs">
-<div class="w-16 bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-jk-green h-full rounded-full" style="width: 100%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold">100% (4/4)</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Aktif</span>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-jk-green font-medium">
-<span class="material-symbols-outlined text-[16px]">check</span> Hadir
-                </span>
-</td>
-</tr>
-<!-- Row 4 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-sm">
-<div class="w-9 h-9 rounded-full bg-tertiary-container text-jk-white flex items-center justify-center font-title-md text-label-sm font-bold">BA</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">Bima Arya</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">NIS: KJ-2025-115</span>
-</div>
-</div>
-</td>
-<td class="py-3.5 px-space-md font-body-sm text-body-sm text-on-surface-variant">bima.arya@gmail.com</td>
-<td class="py-3.5 px-space-md font-label-md text-label-md text-on-surface">SMP Negeri 1 Cimahi (Kls 9)</td>
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-xs">
-<div class="w-16 bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-jk-green h-full rounded-full" style="width: 100%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold">100% (4/4)</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Aktif</span>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-jk-green font-medium">
-<span class="material-symbols-outlined text-[16px]">check</span> Hadir
-                </span>
-</td>
-</tr>
-<!-- Row 5 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-sm">
-<div class="w-9 h-9 rounded-full bg-jk-navy text-jk-white flex items-center justify-center font-title-md text-label-sm font-bold">DL</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">Dewi Lestari</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">NIS: KJ-2025-121</span>
-</div>
-</div>
-</td>
-<td class="py-3.5 px-space-md font-body-sm text-body-sm text-on-surface-variant">dewi.lestari@student.sch.id</td>
-<td class="py-3.5 px-space-md font-label-md text-label-md text-on-surface">SMK Telkom (Kls 10)</td>
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-xs">
-<div class="w-16 bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-jk-green h-full rounded-full" style="width: 100%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold">100% (4/4)</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Aktif</span>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-jk-green font-medium">
-<span class="material-symbols-outlined text-[16px]">check</span> Hadir
-                </span>
-</td>
-</tr>
-<!-- Row 6 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-sm">
-<div class="w-9 h-9 rounded-full bg-jk-blue text-jk-white flex items-center justify-center font-title-md text-label-sm font-bold">FR</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">Farhan Ramadhan</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">NIS: KJ-2025-132</span>
-</div>
-</div>
-</td>
-<td class="py-3.5 px-space-md font-body-sm text-body-sm text-on-surface-variant">farhan.ramadh@gmail.com</td>
-<td class="py-3.5 px-space-md font-label-md text-label-md text-on-surface">SMP Labschool UPI (Kls 7)</td>
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-xs">
-<div class="w-16 bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-jk-green h-full rounded-full" style="width: 100%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold">100% (4/4)</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Aktif</span>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-jk-green font-medium">
-<span class="material-symbols-outlined text-[16px]">check</span> Hadir
-                </span>
-</td>
-</tr>
-<!-- Row 7 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-sm">
-<div class="w-9 h-9 rounded-full bg-primary text-jk-white flex items-center justify-center font-title-md text-label-sm font-bold">KS</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">Kevin Sanjaya</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">NIS: KJ-2025-144</span>
-</div>
-</div>
-</td>
-<td class="py-3.5 px-space-md font-body-sm text-body-sm text-on-surface-variant">sanjaya.kevin@gmail.com</td>
-<td class="py-3.5 px-space-md font-label-md text-label-md text-on-surface">SMP Santa Maria (Kls 8)</td>
-<td class="py-3.5 px-space-md">
-<div class="flex items-center gap-space-xs">
-<div class="w-16 bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-jk-green h-full rounded-full" style="width: 100%"></div>
-</div>
-<span class="font-label-sm text-label-sm text-jk-green font-semibold">100% (4/4)</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Aktif</span>
-</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-jk-green font-medium">
-<span class="material-symbols-outlined text-[16px]">check</span> Hadir
-                </span>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- Table Footer -->
-<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm mt-space-md pt-space-md border-t border-jk-line font-label-sm text-label-sm text-on-surface-variant">
-<span>Menampilkan 7 dari 48 siswa terdaftar (Hanya-Baca / Terverifikasi PIC Operasional)</span>
-<div class="flex items-center gap-space-xs">
-<button class="px-space-sm py-1 rounded bg-surface-container-low hover:bg-surface-container-high font-medium text-on-surface disabled:opacity-50" disabled="">Sebelumnya</button>
-<span class="px-space-xs font-semibold text-jk-blue">Halaman 1 dari 7</span>
-<button class="px-space-sm py-1 rounded bg-surface-container-low hover:bg-surface-container-high font-medium text-on-surface">Berikutnya</button>
-</div>
-</div>
-</div>
-</div>
-<!-- TAB 3: JADWAL & SESI -->
-<div class="tab-pane hidden flex flex-col gap-space-md" id="tab-jadwal">
-<div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
-<div>
-<h2 class="font-headline-sm text-headline-sm text-jk-blue font-bold">Rangkaian Sesi &amp; Jadwal Mengajar</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Total 8 sesi kurikulum terstruktur. Absensi dibuka setiap akhir sesi dan ditutup 23.59 WIB hari yang sama.
-          </p>
-</div>
-<div class="flex items-center gap-space-sm">
-<span class="font-label-sm text-label-sm px-space-md py-1 rounded-full bg-jk-blue-08 text-jk-blue font-semibold">
-            Status: 4 Selesai • 1 Hari Ini • 3 Terjadwal
-          </span>
-</div>
-</div>
-<!-- Schedule Timeline / Cards List -->
-<div class="flex flex-col gap-space-md">
-<!-- Sesi 1 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-jk-blue/10 text-jk-blue flex flex-col items-center justify-center shrink-0">
-<span class="font-label-sm text-label-sm font-bold uppercase leading-none">Feb</span>
-<span class="font-title-md text-title-md font-bold leading-none mt-0.5">10</span>
-</div>
-<div class="flex flex-col">
-<div class="flex flex-wrap items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-semibold text-jk-navy uppercase tracking-wider">Sesi 1</span>
-<span class="text-on-surface-variant">•</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">16.00 - 17.30 WIB</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">Selesai</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold mt-0.5">Pengenalan Dasar HTML5 &amp; Struktur Web Modern</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Sintaks dasar tag semantik: header, nav, main, section, footer.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-md shrink-0 self-end md:self-center">
-<span class="font-label-sm text-label-sm text-jk-green font-semibold bg-jk-lime-20 px-3 py-1 rounded-full">
-              ✓ Absensi Terisi (100%)
-            </span>
-<button class="px-space-md py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors">
-              Lihat Absensi
-            </button>
-</div>
-</div>
-<!-- Sesi 2 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-jk-blue/10 text-jk-blue flex flex-col items-center justify-center shrink-0">
-<span class="font-label-sm text-label-sm font-bold uppercase leading-none">Feb</span>
-<span class="font-title-md text-title-md font-bold leading-none mt-0.5">12</span>
-</div>
-<div class="flex flex-col">
-<div class="flex flex-wrap items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-semibold text-jk-navy uppercase tracking-wider">Sesi 2</span>
-<span class="text-on-surface-variant">•</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">16.00 - 17.30 WIB</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">Selesai</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold mt-0.5">Styling dengan CSS Modern &amp; Konsep Box Model</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Margin, padding, border-box, CSS Variables, dan typography styling.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-md shrink-0 self-end md:self-center">
-<span class="font-label-sm text-label-sm text-jk-green font-semibold bg-jk-lime-20 px-3 py-1 rounded-full">
-              ✓ Absensi Terisi (97.9%)
-            </span>
-<button class="px-space-md py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors">
-              Lihat Absensi
-            </button>
-</div>
-</div>
-<!-- Sesi 3 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-jk-blue/10 text-jk-blue flex flex-col items-center justify-center shrink-0">
-<span class="font-label-sm text-label-sm font-bold uppercase leading-none">Feb</span>
-<span class="font-title-md text-title-md font-bold leading-none mt-0.5">17</span>
-</div>
-<div class="flex flex-col">
-<div class="flex flex-wrap items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-semibold text-jk-navy uppercase tracking-wider">Sesi 3</span>
-<span class="text-on-surface-variant">•</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">16.00 - 17.30 WIB</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">Selesai</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold mt-0.5">CSS Flexbox Dasar &amp; Layouting Komponen Web</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Flex-direction, justify-content, align-items, flex-wrap pada card grid.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-md shrink-0 self-end md:self-center">
-<span class="font-label-sm text-label-sm text-jk-green font-semibold bg-jk-lime-20 px-3 py-1 rounded-full">
-              ✓ Absensi Terisi (95.8%)
-            </span>
-<button class="px-space-md py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors">
-              Lihat Absensi
-            </button>
-</div>
-</div>
-<!-- Sesi 4 (URGENT PENDING PRESENSI) -->
-<div class="p-space-md rounded-2xl bg-error-container/20 flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-sm">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-error text-on-error flex flex-col items-center justify-center shrink-0 shadow-sm">
-<span class="font-label-sm text-label-sm font-bold uppercase leading-none">Feb</span>
-<span class="font-title-md text-title-md font-bold leading-none mt-0.5">19</span>
-</div>
-<div class="flex flex-col">
-<div class="flex flex-wrap items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-semibold text-error uppercase tracking-wider">Sesi 4 (Kemarin Dulu)</span>
-<span class="text-on-surface-variant">•</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">16.00 - 17.30 WIB</span>
-<span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-label-sm font-semibold">Absensi Belum Diisi</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold mt-0.5">Praktik Navigasi &amp; Responsive Bar</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Pembuatan mobile responsive toggle menu dengan bantuan Flexbox.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-md shrink-0 self-end md:self-center">
-<button class="px-space-lg py-2.5 rounded-xl bg-error hover:bg-on-error-container text-on-error font-label-md text-label-md font-bold transition-all shadow-sm flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px]">edit_note</span>
-              Isi Absensi Segera
-            </button>
-</div>
-</div>
-<!-- Sesi 5 (TODAY LIVE) -->
-<div class="p-space-md rounded-2xl bg-jk-blue text-jk-white flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-md">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-jk-lime text-primary flex flex-col items-center justify-center shrink-0 font-bold shadow-sm">
-<span class="font-label-sm text-label-sm font-bold uppercase leading-none">Hari</span>
-<span class="font-title-md text-title-md font-bold leading-none mt-0.5">Ini</span>
-</div>
-<div class="flex flex-col text-jk-white">
-<div class="flex flex-wrap items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-semibold text-jk-lime uppercase tracking-wider">Sesi 5 (25 Feb)</span>
-<span>•</span>
-<span class="font-label-sm text-label-sm opacity-90">16.00 - 17.30 WIB (90 Menit)</span>
-<span class="px-2 py-0.5 rounded-full bg-jk-lime text-primary font-label-sm text-label-sm font-bold">Siap Dimulai</span>
-</div>
-<h3 class="font-title-md text-title-md font-bold mt-0.5 text-jk-white">Pengenalan Responsive Layout dengan CSS Grid &amp; Flexbox</h3>
-<p class="font-body-sm text-body-sm text-primary-fixed opacity-90">Membuat grid sistem kartu responsif multi-device tanpa framework.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-sm shrink-0 self-end md:self-center">
-<a class="px-space-md py-2.5 rounded-xl bg-jk-lime hover:bg-secondary-fixed text-primary font-label-md text-label-md font-bold transition-all shadow-sm flex items-center gap-1.5" href="#">
-<span class="material-symbols-outlined text-[18px]">videocam</span>
-              Buka Ruang Zoom
+            <a wire:navigate href="{{ route('teacher.batch.index') }}" class="px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-xs font-semibold transition-colors no-underline">
+                Kembali ke Daftar Batch
             </a>
-</div>
-</div>
-<!-- Sesi 6 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low opacity-75 flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface-variant flex flex-col items-center justify-center shrink-0">
-<span class="font-label-sm text-label-sm font-bold uppercase leading-none">Feb</span>
-<span class="font-title-md text-title-md font-bold leading-none mt-0.5">27</span>
-</div>
-<div class="flex flex-col">
-<div class="flex flex-wrap items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-semibold text-outline uppercase tracking-wider">Sesi 6</span>
-<span class="text-outline">•</span>
-<span class="font-label-sm text-label-sm text-outline">16.00 - 17.30 WIB</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm font-semibold">Terkunci</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold mt-0.5">Tailwind CSS &amp; Utility-First Framework</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Transisi dari pure CSS ke utility classes: spacing, flex, typography, colors.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-md shrink-0 self-end md:self-center">
-<button class="px-space-md py-2 rounded-xl bg-surface-container-high text-outline font-label-md text-label-md font-medium cursor-not-allowed">
-              Rincian Sesi
-            </button>
-</div>
-</div>
-<!-- Sesi 7 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low opacity-75 flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface-variant flex flex-col items-center justify-center shrink-0">
-<span class="font-label-sm text-label-sm font-bold uppercase leading-none">Mar</span>
-<span class="font-title-md text-title-md font-bold leading-none mt-0.5">04</span>
-</div>
-<div class="flex flex-col">
-<div class="flex flex-wrap items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-semibold text-outline uppercase tracking-wider">Sesi 7</span>
-<span class="text-outline">•</span>
-<span class="font-label-sm text-label-sm text-outline">16.00 - 17.30 WIB</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm font-semibold">Terkunci</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold mt-0.5">Integrasi JavaScript Interaktif Sederhana</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Event listener click, manipulasi classList DOM, dan modal dialog sederhana.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-md shrink-0 self-end md:self-center">
-<button class="px-space-md py-2 rounded-xl bg-surface-container-high text-outline font-label-md text-label-md font-medium cursor-not-allowed">
-              Rincian Sesi
-            </button>
-</div>
-</div>
-<!-- Sesi 8 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low opacity-75 flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface-variant flex flex-col items-center justify-center shrink-0">
-<span class="font-label-sm text-label-sm font-bold uppercase leading-none">Mar</span>
-<span class="font-title-md text-title-md font-bold leading-none mt-0.5">06</span>
-</div>
-<div class="flex flex-col">
-<div class="flex flex-wrap items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-semibold text-outline uppercase tracking-wider">Sesi 8 (Terakhir)</span>
-<span class="text-outline">•</span>
-<span class="font-label-sm text-label-sm text-outline">16.00 - 18.00 WIB</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm font-semibold">Terkunci</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold mt-0.5">Presentasi Proyek Akhir &amp; Review Portofolio</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Showcase halaman web buatan siswa dan penilaian kelulusan batch.</p>
-</div>
-</div>
-<div class="flex items-center gap-space-md shrink-0 self-end md:self-center">
-<button class="px-space-md py-2 rounded-xl bg-surface-container-high text-outline font-label-md text-label-md font-medium cursor-not-allowed">
-              Rincian Sesi
-            </button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- TAB 4: MATERI & MODUL -->
-<div class="tab-pane hidden flex flex-col gap-space-md" id="tab-materi">
-<div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
-<div>
-<h2 class="font-headline-sm text-headline-sm text-jk-blue font-bold">Modul &amp; Lembar Kerja Siswa</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Semua bahan ajar digital wajib melalui peninjauan mutu kurikulum Kitajago sebelum dipublikasikan ke siswa.
-          </p>
-</div>
-<button class="inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-xl bg-jk-blue hover:bg-primary text-jk-white font-label-md text-label-md font-semibold transition-all shadow-sm" onclick="alert('Fitur upload berkas dibuka untuk format PDF, ZIP (starter code), dan Google Slides link.');">
-<span class="material-symbols-outlined text-[18px]">upload_file</span>
-          + Unggah Materi Baru
-        </button>
-</div>
-<!-- Grid of Modul Cards -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
-<!-- Modul 1 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col justify-between hover:shadow-md transition-shadow">
-<div>
-<div class="flex items-center justify-between mb-space-sm">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Published</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">PDF • 4.2 MB</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold">Modul 1: Slide Presentasi HTML5 Semantik</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
-              Panduan struktur markup standar industri, aksesibilitas dasar (aria-labels), dan SEO meta tags.
-            </p>
-</div>
-<div class="flex items-center justify-between pt-space-md mt-space-md border-t border-jk-line">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Diunduh 48/48 Siswa</span>
-<a class="p-2 rounded-lg bg-surface-container-lowest text-jk-blue hover:bg-jk-blue hover:text-jk-white transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]">download</span>
-</a>
-</div>
-</div>
-<!-- Modul 2 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col justify-between hover:shadow-md transition-shadow">
-<div>
-<div class="flex items-center justify-between mb-space-sm">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Published</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">ZIP • 1.8 MB</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold">Modul 2: CSS Cheat Sheet &amp; Box Model Starter Code</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
-              Kumpulan snippet praktis selector, inheritance, border-radius tricks, dan diagram visual box-sizing.
-            </p>
-</div>
-<div class="flex items-center justify-between pt-space-md mt-space-md border-t border-jk-line">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Diunduh 46/48 Siswa</span>
-<a class="p-2 rounded-lg bg-surface-container-lowest text-jk-blue hover:bg-jk-blue hover:text-jk-white transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]">download</span>
-</a>
-</div>
-</div>
-<!-- Modul 3 -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col justify-between hover:shadow-md transition-shadow">
-<div>
-<div class="flex items-center justify-between mb-space-sm">
-<span class="px-2.5 py-0.5 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-label-sm font-semibold">Published</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">PDF • 6.5 MB</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold">Modul 3: Flexbox Layouting Guide &amp; Praktikum Sesi 3</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
-              Studi kasus membangun layout kartu e-commerce responsif menggunakan flexbox container.
-            </p>
-</div>
-<div class="flex items-center justify-between pt-space-md mt-space-md border-t border-jk-line">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Diunduh 48/48 Siswa</span>
-<a class="p-2 rounded-lg bg-surface-container-lowest text-jk-blue hover:bg-jk-blue hover:text-jk-white transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]">download</span>
-</a>
-</div>
-</div>
-<!-- Modul 4 (PERLU REVISI) -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col justify-between hover:shadow-md transition-shadow">
-<div>
-<div class="flex items-center justify-between mb-space-sm">
-<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">Perlu Revisi</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">PDF • 3.1 MB</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold">Modul 4: CSS Grid vs Flexbox Cheat Sheet</h3>
-<div class="mt-space-xs p-space-xs rounded-lg bg-error-container/40 text-on-error-container font-body-sm text-body-sm">
-<span class="font-bold">Catatan Kurator:</span> Resolusi ilustrasi diagram slide 12 pecah saat dibuka di tablet.
+        </div>
+
+        <!-- Top Context Header Card -->
+        <div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm mb-space-lg relative overflow-hidden">
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-jk-blue-08 rounded-full pointer-events-none blur-2xl"></div>
+            <div class="absolute right-48 -bottom-20 w-44 h-44 bg-jk-lime-20 rounded-full pointer-events-none blur-xl"></div>
+            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-space-lg relative z-10">
+                <!-- Title & Badges -->
+                <div class="flex flex-col max-w-2xl min-w-0">
+                    <div class="flex flex-wrap items-center gap-space-sm mb-space-xs">
+                        <span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-jk-blue-08 text-jk-blue font-label-sm text-xs font-semibold tracking-wide">
+                            {{ $course?->category ?? 'Akademik' }}
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full {{ $batch->statusBadgeClasses() }} font-label-sm text-xs font-semibold">
+                            @if($batch->status === 'active')
+                                <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                            @endif
+                            {{ $batch->statusLabel() }}
+                        </span>
+                        <span class="font-label-sm text-xs text-on-surface-variant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px] text-outline">verified</span>
+                            ID: {{ $batch->batch_code ?: 'BATCH-'.$batch->id }}
+                        </span>
+                    </div>
+                    <h1 class="font-headline-lg text-headline-lg text-jk-blue tracking-tight leading-tight">
+                        {{ $course?->name ?? 'Program Belajar' }}
+                    </h1>
+                    <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                        {{ $course?->description ?? $batch->description ?? 'Kurikulum pelatihan terstruktur dengan sesi interaktif bersama mentor pengajar.' }}
+                    </p>
+
+                    <!-- Metadata Strip -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mt-space-md pt-space-md bg-surface-container-low/70 rounded-xl p-space-md">
+                        <div class="flex items-start gap-space-xs">
+                            <span class="material-symbols-outlined text-[20px] text-jk-navy mt-0.5">calendar_month</span>
+                            <div class="flex flex-col">
+                                <span class="font-label-sm text-xs text-on-surface-variant">Periode Pelaksanaan</span>
+                                <span class="font-label-md text-sm text-on-surface font-semibold">{{ $batch->formattedPeriod() }}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-space-xs">
+                            <span class="material-symbols-outlined text-[20px] text-jk-navy mt-0.5">schedule</span>
+                            <div class="flex flex-col">
+                                <span class="font-label-sm text-xs text-on-surface-variant">Jadwal Rutin</span>
+                                <span class="font-label-md text-sm text-on-surface font-semibold">{{ $batch->schedule_info ?: 'Jadwal fleksibel' }}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-space-xs">
+                            <span class="material-symbols-outlined text-[20px] text-jk-navy mt-0.5">group</span>
+                            <div class="flex flex-col">
+                                <span class="font-label-sm text-xs text-on-surface-variant">Total Peserta</span>
+                                <span class="font-label-md text-sm text-on-surface font-semibold">{{ $batch->quota }} Siswa Kuota</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-space-xs">
+                            <span class="material-symbols-outlined text-[20px] text-jk-green mt-0.5">support_agent</span>
+                            <div class="flex flex-col">
+                                <span class="font-label-sm text-xs text-on-surface-variant">Operator Pembuat</span>
+                                <span class="font-label-md text-sm text-jk-blue font-semibold">{{ $batch->creator?->name ?? 'Operator Akademik' }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons & Next Room Alert -->
+                <div class="flex flex-col sm:items-end gap-space-sm shrink-0">
+                    @php
+                        $activeZoom = $nextSession?->zoom_link ?? $batch->zoom_link;
+                    @endphp
+
+                    @if($activeZoom)
+                        <div class="flex flex-col items-end">
+                            <a class="w-full sm:w-auto inline-flex items-center justify-center gap-space-sm px-space-lg py-3 rounded-xl bg-jk-lime text-primary font-headline-sm text-sm font-bold hover:bg-secondary-fixed transition-all shadow-md group no-underline"
+                               href="{{ $activeZoom }}" target="_blank" rel="noopener">
+                                <span class="material-symbols-outlined text-[22px] text-primary group-hover:scale-110 transition-transform">videocam</span>
+                                <span>Masuk Zoom Mengajar</span>
+                            </a>
+                            <span class="font-label-sm text-xs text-on-surface-variant mt-1.5 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-jk-green"></span>
+                                @if($nextSession)
+                                    Sesi {{ $nextSession->session_number }}: {{ $nextSession->date ? $nextSession->date->format('d M') : '' }} ({{ substr((string)$nextSession->start_time, 0, 5) }} WIB)
+                                @else
+                                    Tautan Zoom Terkoneksi
+                                @endif
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-space-xs w-full sm:w-auto justify-end">
+                            <button type="button"
+                                    x-data
+                                    @click="navigator.clipboard.writeText('{{ $activeZoom }}').then(() => $dispatch('show-toast', { message: 'Tautan Zoom berhasil disalin ke clipboard!' }))"
+                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-jk-blue font-label-md text-xs transition-colors shadow-sm"
+                                    title="Salin Tautan Zoom">
+                                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                                <span>Salin Tautan Ruang Virtual</span>
+                            </button>
+                        </div>
+                    @endif
+                </div>
             </div>
-</div>
-<div class="flex items-center justify-between pt-space-md mt-space-md border-t border-jk-line">
-<button class="font-label-sm text-label-sm text-jk-blue hover:underline font-semibold">
-              Perbarui Berkas →
+        </div>
+
+        <!-- Interactive Navigation Tabs -->
+        <div class="flex items-center gap-space-xs bg-surface-container-lowest p-1.5 rounded-xl shadow-sm mb-space-lg overflow-x-auto">
+            <button wire:click="switchTab('tab-ringkasan')" type="button" class="px-space-md py-2 rounded-lg font-label-md text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-space-xs {{ $activeTab === 'tab-ringkasan' ? 'bg-jk-blue text-jk-white shadow-sm' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
+                <span class="material-symbols-outlined text-[18px]">dashboard</span>
+                <span>Ringkasan</span>
             </button>
-<span class="material-symbols-outlined text-[18px] text-error">warning</span>
-</div>
-</div>
-<!-- Modul 5 (MENUNGGU REVIEW) -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col justify-between hover:shadow-md transition-shadow">
-<div>
-<div class="flex items-center justify-between mb-space-sm">
-<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">Menunggu Review</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">PDF • 5.0 MB</span>
-</div>
-<h3 class="font-title-md text-title-md text-on-surface font-bold">Modul 5: Modern Web Layout with Tailwind CSS</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
-              Panduan integrasi framework CDN dan pengenalan responsive utility classes untuk Sesi 6.
-            </p>
-</div>
-<div class="flex items-center justify-between pt-space-md mt-space-md border-t border-jk-line">
-<span class="font-label-sm text-label-sm text-outline">Estimasi Review: Besok 10.00</span>
-<span class="material-symbols-outlined text-[18px] text-outline">pending</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<script>
-  function switchTab(targetId, activeBtn) {
-    // Hide all tab panes
-    document.querySelectorAll('.tab-pane').forEach(function(pane) {
-      pane.classList.add('hidden');
-    });
+            <button wire:click="switchTab('tab-jadwal')" type="button" class="px-space-md py-2 rounded-lg font-label-md text-xs font-medium transition-all whitespace-nowrap flex items-center gap-space-xs {{ $activeTab === 'tab-jadwal' ? 'bg-jk-blue text-jk-white shadow-sm font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
+                <span class="material-symbols-outlined text-[18px]">event_note</span>
+                <span>Jadwal &amp; Sesi</span>
+                <span class="text-xs px-2 py-0.5 rounded-full {{ $activeTab === 'tab-jadwal' ? 'bg-white/20 text-white' : 'bg-surface-container-high text-on-surface' }}">{{ $totalSessions }}</span>
+            </button>
+            <button wire:click="switchTab('tab-materi')" type="button" class="px-space-md py-2 rounded-lg font-label-md text-xs font-medium transition-all whitespace-nowrap flex items-center gap-space-xs {{ $activeTab === 'tab-materi' ? 'bg-jk-blue text-jk-white shadow-sm font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
+                <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                <span>Materi &amp; Modul</span>
+                <span class="text-xs px-2 py-0.5 rounded-full {{ $activeTab === 'tab-materi' ? 'bg-white/20 text-white' : 'bg-surface-container-high text-on-surface' }}">{{ $materials->count() }}</span>
+            </button>
+            <button wire:click="switchTab('tab-peserta')" type="button" class="px-space-md py-2 rounded-lg font-label-md text-xs font-medium transition-all whitespace-nowrap flex items-center gap-space-xs {{ $activeTab === 'tab-peserta' ? 'bg-jk-blue text-jk-white shadow-sm font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
+                <span class="material-symbols-outlined text-[18px]">school</span>
+                <span>Peserta</span>
+                <span class="text-xs px-2 py-0.5 rounded-full {{ $activeTab === 'tab-peserta' ? 'bg-white/20 text-white' : 'bg-surface-container-high text-on-surface' }}">{{ $batch->quota }}</span>
+            </button>
+        </div>
 
-    // Reset all tab button styles
-    document.querySelectorAll('.tab-btn').forEach(function(btn) {
-      btn.classList.remove('bg-jk-blue', 'text-jk-white');
-      btn.classList.add('text-on-surface-variant', 'font-medium');
-      btn.classList.remove('font-semibold');
-    });
+        @if($activeTab === 'tab-ringkasan')
+            <!-- TAB 1: RINGKASAN CONTENT -->
+            <div class="flex flex-col gap-space-lg">
+                <!-- Stat Metric Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+                    <div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-md text-xs text-on-surface-variant">Kuota Peserta</span>
+                            <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-jk-blue">
+                                <span class="material-symbols-outlined text-[20px]">people</span>
+                            </div>
+                        </div>
+                        <div class="mt-space-md">
+                            <div class="flex items-baseline gap-space-xs">
+                                <span class="font-display-lg text-2xl font-bold text-on-surface">{{ $batch->quota }}</span>
+                                <span class="font-label-sm text-xs text-on-surface-variant">Siswa Terdaftar</span>
+                            </div>
+                            <div class="w-full bg-surface-container-high h-1.5 rounded-full mt-space-xs overflow-hidden">
+                                <div class="bg-jk-blue h-full rounded-full" style="width: 100%"></div>
+                            </div>
+                            <span class="font-label-sm text-[11px] text-jk-green font-semibold mt-1.5 inline-block">100% Kuota Maksimal Terisi</span>
+                        </div>
+                    </div>
 
-    // Show targeted tab pane
-    var targetPane = document.getElementById(targetId);
-    if (targetPane) {
-      targetPane.classList.remove('hidden');
-    }
+                    <div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-md text-xs text-on-surface-variant">Progres Pertemuan</span>
+                            <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-jk-navy">
+                                <span class="material-symbols-outlined text-[20px]">view_timeline</span>
+                            </div>
+                        </div>
+                        <div class="mt-space-md">
+                            <div class="flex items-baseline gap-space-xs">
+                                <span class="font-display-lg text-2xl font-bold text-on-surface">{{ $completedSessions }}</span>
+                                <span class="font-label-sm text-xs text-on-surface-variant">/ {{ $totalSessions }} Sesi Tuntas</span>
+                            </div>
+                            <div class="w-full bg-surface-container-high h-1.5 rounded-full mt-space-xs overflow-hidden">
+                                <div class="bg-jk-lime h-full rounded-full" style="width: {{ $progressPct }}%"></div>
+                            </div>
+                            <span class="font-label-sm text-[11px] text-on-surface-variant font-medium mt-1.5 inline-block">{{ $progressPct }}% Kurikulum Selesai</span>
+                        </div>
+                    </div>
 
-    // Highlight active button
-    if (activeBtn) {
-      activeBtn.classList.remove('text-on-surface-variant', 'font-medium');
-      activeBtn.classList.add('bg-jk-blue', 'text-jk-white', 'font-semibold');
-    }
-  }
-</script>
+                    <div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-md text-xs text-on-surface-variant">Modul &amp; Materi Ajar</span>
+                            <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-jk-blue">
+                                <span class="material-symbols-outlined text-[20px]">library_books</span>
+                            </div>
+                        </div>
+                        <div class="mt-space-md">
+                            <div class="flex items-baseline gap-space-xs">
+                                <span class="font-display-lg text-2xl font-bold text-jk-blue">{{ $materials->count() }}</span>
+                                <span class="font-label-sm text-xs text-on-surface-variant">Berkas Materi</span>
+                            </div>
+                            <button wire:click="switchTab('tab-materi')" type="button" class="text-xs font-semibold text-jk-blue hover:underline mt-2 inline-block">
+                                Kelola Modul Kelas →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-container-lowest rounded-[20px] p-space-md shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-md text-xs text-on-surface-variant">Status Batch</span>
+                            <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-jk-green">
+                                <span class="material-symbols-outlined text-[20px]">verified</span>
+                            </div>
+                        </div>
+                        <div class="mt-space-md">
+                            <span class="inline-block px-3 py-1 rounded-full {{ $batch->statusBadgeClasses() }} text-xs font-bold">
+                                {{ $batch->statusLabel() }}
+                            </span>
+                            <p class="font-body-sm text-[11px] text-on-surface-variant mt-2">
+                                PIC: {{ $batch->creator?->name ?? 'Operator' }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spotlight: Next Session Spotlight -->
+                @if($nextSession)
+                    <div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden border border-surface-container-high">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-wrap items-center justify-between gap-space-sm mb-1">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-jk-lime-20 text-on-secondary-container font-label-sm text-xs font-bold uppercase tracking-wider">
+                                    <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                    Sesi Mengajar Berikutnya
+                                </span>
+                                <span class="font-label-sm text-xs text-jk-blue font-semibold flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[16px]">schedule</span>
+                                    {{ $nextSession->formattedTime() }}
+                                </span>
+                            </div>
+                            <span class="font-label-sm text-xs text-on-surface-variant font-medium">
+                                Pertemuan #{{ $nextSession->session_number }} • {{ $nextSession->date ? $nextSession->date->isoFormat('dddd, D MMMM Y') : '-' }}
+                            </span>
+                            <h2 class="font-headline-md text-lg text-on-surface font-bold">
+                                {{ $nextSession->title }}
+                            </h2>
+                            @if($nextSession->description)
+                                <p class="font-body-md text-xs text-on-surface-variant max-w-2xl mt-1">
+                                    {{ $nextSession->description }}
+                                </p>
+                            @endif
+                        </div>
+                        <div class="flex flex-wrap items-center gap-space-md mt-4 pt-3 border-t border-surface-container-high">
+                            @if($nextSession->zoom_link)
+                                <a class="inline-flex items-center justify-center gap-space-sm px-5 py-2.5 rounded-xl bg-jk-blue hover:bg-primary text-jk-white font-label-md text-xs font-semibold transition-all shadow-sm no-underline"
+                                   href="{{ $nextSession->zoom_link }}" target="_blank" rel="noopener">
+                                    <span class="material-symbols-outlined text-[18px]">login</span>
+                                    <span>Masuk Zoom Sesi Ini</span>
+                                </a>
+                            @endif
+                            <button wire:click="openEditSessionModal({{ $nextSession->id }})" type="button" class="inline-flex items-center justify-center gap-space-xs px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-navy font-label-md text-xs font-semibold transition-colors">
+                                <span class="material-symbols-outlined text-[16px]">edit</span>
+                                <span>Edit Sesi Ini</span>
+                            </button>
+                            <button wire:click="switchTab('tab-jadwal')" type="button" class="inline-flex items-center justify-center gap-space-sm px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-navy font-label-md text-xs font-semibold transition-colors">
+                                <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
+                                <span>Lihat Seluruh Sesi</span>
+                            </button>
+                        </div>
+                    </div>
+                @endif
+            </div>
+        @elseif($activeTab === 'tab-jadwal')
+            <!-- TAB 2: JADWAL & SESI PEMBELAJARAN (Teacher can add/edit sessions) -->
+            <div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm flex flex-col gap-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-surface-container-high">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-headline-sm text-base font-bold text-jk-blue">Jadwal &amp; Sesi Pembelajaran</h3>
+                            <span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-[11px] font-bold">Akses Penuh Guru</span>
+                        </div>
+                        <p class="font-body-sm text-xs text-on-surface-variant mt-0.5">
+                            Sebagai guru pengampu, Anda dapat menambahkan sesi baru, mengatur materi apa saja yang diajarkan, menentukan jam dan tanggal pertemuan.
+                        </p>
+                    </div>
+                    <button wire:click="openCreateSessionModal" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-jk-lime hover:bg-secondary-fixed text-primary font-headline-sm text-xs font-bold shadow-sm transition-all shrink-0">
+                        <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                        <span>+ Tambah Sesi</span>
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface-container-low font-label-sm text-jk-navy text-xs uppercase tracking-wider">
+                                <th class="py-3 px-4 font-semibold">Sesi</th>
+                                <th class="py-3 px-4 font-semibold">Materi / Topik Pembelajaran</th>
+                                <th class="py-3 px-4 font-semibold">Jadwal &amp; Jam (WIB)</th>
+                                <th class="py-3 px-4 font-semibold">Tautan Zoom</th>
+                                <th class="py-3 px-4 font-semibold">Status</th>
+                                <th class="py-3 px-4 text-right font-semibold">Aksi Guru</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-surface-container-high font-body-sm text-on-surface text-xs">
+                            @forelse($sessions as $session)
+                                <tr class="hover:bg-surface-container-low/50 transition-colors">
+                                    <td class="py-4 px-4 font-bold text-jk-navy">
+                                        <div class="w-8 h-8 rounded-lg bg-primary/10 text-primary font-headline-sm text-xs font-bold flex items-center justify-center">
+                                            #{{ $session->session_number }}
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold text-on-surface text-sm">{{ $session->title }}</span>
+                                            @if($session->description)
+                                                <span class="text-on-surface-variant text-xs line-clamp-1 mt-0.5">{{ $session->description }}</span>
+                                            @endif
+                                            @if($session->materials->isNotEmpty())
+                                                <div class="flex items-center gap-1 text-[11px] text-jk-blue font-semibold mt-1">
+                                                    <span class="material-symbols-outlined text-[14px]">attachment</span>
+                                                    <span>{{ $session->materials->count() }} Berkas Materi Terlampir</span>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-semibold text-jk-navy">{{ $session->date ? $session->date->isoFormat('dddd, D MMM Y') : '-' }}</span>
+                                            <span class="text-on-surface-variant">{{ $session->formattedTime() }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        @if($session->zoom_link)
+                                            <a href="{{ $session->zoom_link }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-jk-lime-20 text-secondary font-label-sm font-semibold hover:bg-secondary-fixed transition-colors no-underline">
+                                                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                                                <span>Buka Zoom</span>
+                                            </a>
+                                        @else
+                                            <span class="text-on-surface-variant italic">Belum ada link</span>
+                                        @endif
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full {{ $session->statusBadgeClasses() }} font-label-sm">
+                                            {{ $session->statusLabel() }}
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 text-right whitespace-nowrap">
+                                        <div class="inline-flex items-center gap-1">
+                                            <a wire:navigate href="{{ route('teacher.attendance.create', $session) }}" class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-jk-blue transition-colors no-underline" title="Presensi Sesi">
+                                                <span class="material-symbols-outlined text-[18px]">checklist</span>
+                                            </a>
+                                            <button wire:click="openEditSessionModal({{ $session->id }})" type="button" class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Edit Sesi &amp; Jam">
+                                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                                            </button>
+                                            <button wire:click="confirmDeleteSession({{ $session->id }})" type="button" class="p-1.5 rounded-lg hover:bg-error/10 text-on-surface-variant hover:text-error transition-colors" title="Hapus Sesi">
+                                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="py-8 text-center text-on-surface-variant">
+                                        <div class="flex flex-col items-center justify-center gap-2">
+                                            <span class="material-symbols-outlined text-[32px] text-on-surface-variant">calendar_today</span>
+                                            <p class="font-title-md text-on-surface font-semibold text-sm">Belum ada sesi di batch ini</p>
+                                            <p class="font-body-sm text-xs text-on-surface-variant max-w-sm">
+                                                Klik tombol "+ Tambah Sesi" di atas untuk mulai mengisi materi ajar, nomor sesi, dan jam pelaksanaan.
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        @elseif($activeTab === 'tab-materi')
+            <!-- TAB 3: MATERI & MODUL AJAR (Teacher can add materials for this batch) -->
+            <div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm flex flex-col gap-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-surface-container-high">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-headline-sm text-base font-bold text-jk-blue">Materi &amp; Modul Ajar Batch Ini</h3>
+                            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">Distribusi Siswa</span>
+                        </div>
+                        <p class="font-body-sm text-xs text-on-surface-variant mt-0.5">
+                            Unggah slide presentasi, panduan belajar, video materi, atau starter code yang dapat diakses oleh siswa di batch ini.
+                        </p>
+                    </div>
+                    <button wire:click="openCreateMaterialModal" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-jk-blue hover:bg-primary text-white font-label-md text-xs font-semibold shadow-sm transition-all shrink-0">
+                        <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+                        <span>+ Unggah Materi Baru</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    @forelse($materials as $material)
+                        <div class="p-4 rounded-xl border border-surface-container-high bg-surface-container-low/40 flex flex-col justify-between gap-3 hover:border-jk-blue/40 transition-all">
+                            <div class="flex flex-col gap-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-jk-blue font-label-sm text-[11px] font-semibold">
+                                        <span class="material-symbols-outlined text-[14px]">{{ $material->typeIcon() }}</span>
+                                        <span>{{ $material->typeLabel() }}</span>
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-full {{ $material->statusBadgeClasses() }} font-label-sm text-[10px]">
+                                        {{ $material->statusLabel() }}
+                                    </span>
+                                </div>
+                                <h4 class="font-title-md text-on-surface font-bold text-sm leading-snug">
+                                    {{ $material->title }}
+                                </h4>
+                                @if($material->session)
+                                    <span class="font-label-sm text-[11px] text-primary font-semibold">
+                                        Terkait: Sesi #{{ $material->session->session_number }} ({{ $material->session->title }})
+                                    </span>
+                                @else
+                                    <span class="font-label-sm text-[11px] text-on-surface-variant">
+                                        Modul Umum Batch
+                                    </span>
+                                @endif
+                                @if($material->description)
+                                    <p class="font-body-sm text-xs text-on-surface-variant line-clamp-2">
+                                        {{ $material->description }}
+                                    </p>
+                                @endif
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-surface-container-high text-xs">
+                                <span class="text-on-surface-variant font-medium text-[11px]">
+                                    {{ $material->file_size ?: 'Tautan Eksternal' }}
+                                </span>
+                                <div class="flex items-center gap-1">
+                                    @if($material->external_link)
+                                        <a href="{{ $material->external_link }}" target="_blank" rel="noopener" class="p-1 rounded hover:bg-surface-container text-jk-blue no-underline" title="Buka Tautan">
+                                            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                                        </a>
+                                    @endif
+                                    <button wire:click="confirmDeleteMaterial({{ $material->id }})" type="button" class="p-1 rounded hover:bg-error/10 text-error" title="Hapus Materi">
+                                        <span class="material-symbols-outlined text-[16px]">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-span-3 p-8 text-center text-on-surface-variant flex flex-col items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-[32px]">menu_book</span>
+                            <p class="font-title-md text-on-surface font-semibold text-sm">Belum Ada Berkas Materi</p>
+                            <p class="font-body-sm text-xs max-w-sm">
+                                Tambahkan slide, lembar kerja, atau modul materi untuk batch ini dengan menekan tombol "+ Unggah Materi Baru".
+                            </p>
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+        @elseif($activeTab === 'tab-peserta')
+            <!-- TAB 4: PESERTA -->
+            <div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm flex flex-col gap-4">
+                <div class="flex items-center justify-between pb-3 border-b border-surface-container-high">
+                    <div>
+                        <h3 class="font-headline-sm text-base font-bold text-jk-blue">Informasi Peserta Batch</h3>
+                        <p class="font-body-sm text-xs text-on-surface-variant">Informasi kapasitas kelas dan kohort siswa.</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-jk-blue-08 text-jk-blue font-label-sm text-xs font-bold">
+                        Kuota: {{ $batch->quota }} Siswa
+                    </span>
+                </div>
+
+                <div class="p-6 rounded-xl bg-surface-container-low flex flex-col items-center justify-center gap-2 text-center">
+                    <span class="material-symbols-outlined text-[36px] text-jk-blue">groups</span>
+                    <h4 class="font-title-md text-on-surface font-semibold text-sm">Kohort Kelas {{ $batch->name }}</h4>
+                    <p class="font-body-sm text-on-surface-variant text-xs max-w-md">
+                        Batch ini memiliki kuota sebesar {{ $batch->quota }} siswa. Presensi dan pencatatan kehadiran dikelola pada menu Absensi.
+                    </p>
+                    <a wire:navigate href="{{ route('teacher.attendance.index') }}" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-jk-blue text-white font-label-md text-xs font-semibold no-underline shadow-sm hover:bg-primary transition-all">
+                        <span class="material-symbols-outlined text-[16px]">checklist</span>
+                        <span>Buka Rekap Absensi Kelas</span>
+                    </a>
+                </div>
+            </div>
+        @endif
+
+        <!-- MODAL: TAMBAH / EDIT SESI PEMBELAJARAN (Teacher) -->
+        @if($showSessionModal)
+            <div class="fixed inset-0 z-50 bg-[#0f172a]/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+                <div class="relative w-full max-w-2xl bg-surface-container-lowest rounded-[24px] shadow-2xl my-auto overflow-hidden flex flex-col border border-surface-container-high">
+                    <!-- Top Stripe -->
+                    <div class="h-1.5 w-full bg-gradient-to-r from-jk-blue via-jk-navy to-jk-lime"></div>
+
+                    <!-- Header -->
+                    <div class="px-7 pt-6 pb-4 flex items-start justify-between bg-surface-container-lowest">
+                        <div class="flex flex-col gap-1">
+                            <span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-[11px] font-bold uppercase tracking-wider self-start">
+                                {{ $editingSessionId ? 'Edit Jadwal & Materi' : 'Tambah Sesi Baru' }}
+                            </span>
+                            <h3 class="font-headline-sm text-lg font-bold text-jk-blue">
+                                {{ $editingSessionId ? 'Perbarui Sesi Pembelajaran' : 'Atur Jadwal & Materi Sesi' }}
+                            </h3>
+                            <p class="font-body-sm text-xs text-on-surface-variant">Batch: {{ $batch->name }}</p>
+                        </div>
+                        <button wire:click="closeSessionModal" type="button" class="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant">
+                            <span class="material-symbols-outlined text-[20px]">close</span>
+                        </button>
+                    </div>
+
+                    <!-- Body Form -->
+                    <form wire:submit="saveSession" class="px-7 py-4 flex flex-col gap-4 max-h-[70vh] overflow-y-auto">
+                        <!-- Sesi Number & Title -->
+                        <div class="grid grid-cols-12 gap-3">
+                            <div class="col-span-12 sm:col-span-3 flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Sesi Ke- *</label>
+                                <input wire:model="sessionNumber" type="number" min="1" max="99" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface font-bold text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                                @error('sessionNumber') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+                            <div class="col-span-12 sm:col-span-9 flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Topik / Materi Pembelajaran *</label>
+                                <input wire:model="sessionTitle" type="text" placeholder="Contoh: CSS Flexbox & Responsive Layout" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                                @error('sessionTitle') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+
+                        <!-- Date, Start Time, End Time -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Tanggal Pertemuan *</label>
+                                <input wire:model="sessionDate" type="date" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                                @error('sessionDate') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Jam Mulai (WIB) *</label>
+                                <input wire:model="sessionStartTime" type="time" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                                @error('sessionStartTime') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Jam Selesai (WIB) *</label>
+                                <input wire:model="sessionEndTime" type="time" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                                @error('sessionEndTime') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+
+                        <!-- Zoom URL & Meeting ID -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan Zoom (Opsional)</label>
+                                <input wire:model="sessionZoomLink" type="text" placeholder="https://zoom.us/j/..." class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                                @error('sessionZoomLink') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Meeting ID (Opsional)</label>
+                                <input wire:model="sessionMeetingId" type="text" placeholder="882 1920 4410" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-label-md text-xs font-semibold text-jk-navy">Ringkasan Materi / Instruksi Sesi (Opsional)</label>
+                            <textarea wire:model="sessionDescription" rows="2" placeholder="Tuliskan persiapan murid, modul yang akan dibahas..." class="w-full p-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue resize-none"></textarea>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container-high">
+                            <button wire:click="closeSessionModal" type="button" class="px-5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-xs font-semibold">
+                                Batal
+                            </button>
+                            <button type="submit" class="px-6 py-2 rounded-xl bg-jk-lime text-primary font-headline-sm text-xs font-bold shadow-sm hover:shadow-md transition-all">
+                                {{ $editingSessionId ? 'Simpan Perubahan' : 'Tambahkan Sesi' }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @endif
+
+        <!-- MODAL: UNGGAH / TAMBAH MATERI AJAR (Teacher) -->
+        @if($showMaterialModal)
+            <div class="fixed inset-0 z-50 bg-[#0f172a]/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+                <div class="relative w-full max-w-xl bg-surface-container-lowest rounded-[24px] shadow-2xl my-auto overflow-hidden flex flex-col border border-surface-container-high">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-jk-blue via-jk-navy to-jk-lime"></div>
+
+                    <div class="px-7 pt-6 pb-4 flex items-start justify-between bg-surface-container-lowest">
+                        <div class="flex flex-col gap-1">
+                            <span class="px-2.5 py-0.5 rounded-full bg-jk-blue-08 text-jk-blue font-label-sm text-[11px] font-bold uppercase tracking-wider self-start">
+                                Modul &amp; Bahan Belajar
+                            </span>
+                            <h3 class="font-headline-sm text-lg font-bold text-jk-blue">Unggah Materi untuk {{ $batch->name }}</h3>
+                        </div>
+                        <button wire:click="closeMaterialModal" type="button" class="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant">
+                            <span class="material-symbols-outlined text-[20px]">close</span>
+                        </button>
+                    </div>
+
+                    <form wire:submit="saveMaterial" class="px-7 py-4 flex flex-col gap-4 max-h-[70vh] overflow-y-auto">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-label-md text-xs font-semibold text-jk-navy">Judul Modul / Materi *</label>
+                            <input wire:model="materialTitle" type="text" placeholder="Contoh: Slide Presentasi Modul 3: CSS Grid Cheatsheet" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                            @error('materialTitle') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Tipe Format *</label>
+                                <select wire:model="materialType" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue cursor-pointer">
+                                    <option value="document">Dokumen Panduan (PDF/DOCX)</option>
+                                    <option value="slide">Slide Presentasi (PPTX/PDF)</option>
+                                    <option value="video">Video Tutorial (MP4/Link)</option>
+                                    <option value="code">Starter Code / Repo (ZIP/Git)</option>
+                                    <option value="worksheet">Lembar Kerja (Worksheet)</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-xs font-semibold text-jk-navy">Sesi Terkait (Opsional)</label>
+                                <select wire:model="materialSessionId" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue cursor-pointer">
+                                    <option value="">-- Materi Umum Batch --</option>
+                                    @foreach($sessions as $sess)
+                                        <option value="{{ $sess->id }}">Sesi #{{ $sess->session_number }}: {{ $sess->title }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan / Link Berkas Eksternal (Opsional)</label>
+                            <input wire:model="materialLink" type="text" placeholder="https://drive.google.com/... atau tautan materi" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                            @error('materialLink') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-label-md text-xs font-semibold text-jk-navy">Deskripsi Singkat Materi</label>
+                            <textarea wire:model="materialDescription" rows="2" placeholder="Tuliskan tujuan materi ini dan petunjuk untuk siswa..." class="w-full p-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue resize-none"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container-high">
+                            <button wire:click="closeMaterialModal" type="button" class="px-5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-xs font-semibold">
+                                Batal
+                            </button>
+                            <button type="submit" class="px-6 py-2 rounded-xl bg-jk-blue text-white font-label-md text-xs font-bold shadow-sm hover:bg-primary transition-all">
+                                Simpan Materi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @endif
+
+        <!-- MODAL: KONFIRMASI HAPUS SESI -->
+        @if($showDeleteSessionModal)
+            <div class="fixed inset-0 z-50 bg-[#0f172a]/60 backdrop-blur-md flex items-center justify-center p-4">
+                <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-error/10 text-error flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[28px]">delete_forever</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <h3 class="font-headline-sm text-on-surface font-bold text-base">Hapus Sesi Pembelajaran?</h3>
+                        <p class="font-body-sm text-on-surface-variant text-xs">
+                            Sesi ini akan dihapus dari kurikulum batch. Tindakan ini tidak dapat dibatalkan.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container-high">
+                        <button wire:click="cancelDeleteSession" type="button" class="px-4 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-md text-xs font-semibold">
+                            Batal
+                        </button>
+                        <button wire:click="deleteSession" type="button" class="px-5 py-2 rounded-xl bg-error text-white font-headline-sm text-xs font-bold">
+                            Ya, Hapus Sesi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        <!-- MODAL: KONFIRMASI HAPUS MATERI -->
+        @if($showDeleteMaterialModal)
+            <div class="fixed inset-0 z-50 bg-[#0f172a]/60 backdrop-blur-md flex items-center justify-center p-4">
+                <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-error/10 text-error flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[28px]">delete_forever</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <h3 class="font-headline-sm text-on-surface font-bold text-base">Hapus Berkas Materi?</h3>
+                        <p class="font-body-sm text-on-surface-variant text-xs">
+                            Materi ajar ini akan dihapus dari batch siswa.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container-high">
+                        <button wire:click="cancelDeleteMaterial" type="button" class="px-4 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-md text-xs font-semibold">
+                            Batal
+                        </button>
+                        <button wire:click="deleteMaterial" type="button" class="px-5 py-2 rounded-xl bg-error text-white font-headline-sm text-xs font-bold">
+                            Ya, Hapus Materi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        @endif
+    </div>
 </div>
