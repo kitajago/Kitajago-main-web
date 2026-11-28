@@ -7,9 +7,10 @@
 @livewireStyles
 </head><body class="bg-surface font-body-md text-on-surface antialiased"><x-participant.sidebar />
 <div class="pl-72 min-h-screen bg-jk-bg flex flex-col">
-<header class="fixed top-0 left-72 right-0 h-20 bg-jk-white/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-lg"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span><input class="w-full h-11 pl-10 pr-space-md rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:bg-jk-white focus:ring-2 focus:ring-jk-blue/20 transition-all" placeholder="Cari materi, tugas, atau kelas..." type="text"/></div></div><div class="flex items-center gap-space-md"><button aria-label="Notifikasi" class="relative w-10 h-10 rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-jk-white"></span></button><x-profile-dropdown /></div></header>
-<main class="flex-1 pt-20 px-space-lg pb-space-xl bg-jk-bg w-full max-w-[1440px] mx-auto">
+<x-dashboard-navbar />
+<main class="flex-1 pt-24 px-space-lg pb-space-xl bg-jk-bg w-full max-w-[1440px] mx-auto">
 {{ $slot }}
 </main></div>
-@livewireScripts
+<x-sweet-alert />
+    @livewireScripts
 </body></html>

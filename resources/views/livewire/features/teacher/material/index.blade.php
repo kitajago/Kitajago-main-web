@@ -1,16 +1,7 @@
 <div>
     <div class="flex flex-col w-full max-w-[1160px] mx-auto pb-space-xl">
         <!-- Toast Feedback Notifikasi -->
-        @if(session()->has('message') || $feedbackMessage)
-            <div x-data="{ show: true }"
-                 x-init="setTimeout(() => show = false, 3500)"
-                 x-show="show"
-                 x-transition
-                 class="fixed bottom-8 right-8 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-primary text-on-primary shadow-xl">
-                <span class="material-symbols-outlined text-[20px] text-jk-lime">check_circle</span>
-                <span class="font-label-md text-on-primary">{{ session('message') ?? $feedbackMessage }}</span>
-            </div>
-        @endif
+        @if($feedbackMessage)<span data-swal-notification hidden>{{ $feedbackMessage }}</span>@endif
 
         <!-- Section 1: Page Header -->
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg mb-space-xl">

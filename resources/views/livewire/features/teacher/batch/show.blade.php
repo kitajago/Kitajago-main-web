@@ -1,16 +1,7 @@
 <div>
     <div class="flex flex-col w-full">
-        <!-- Toast Feedback Notifikasi -->
-        <div x-data="{ show: false, message: '' }"
-             x-on:show-toast.window="message = $event.detail.message; show = true; setTimeout(() => show = false, 3500)"
-             x-init="@if($feedbackMessage) message = '{{ addslashes($feedbackMessage) }}'; show = true; setTimeout(() => show = false, 3500); @endif"
-             x-show="show"
-             x-transition
-             class="fixed bottom-8 right-8 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-primary text-on-primary shadow-xl"
-             style="display: none;">
-            <span class="material-symbols-outlined text-[20px] text-jk-lime">check_circle</span>
-            <span class="font-label-md text-on-primary" x-text="message"></span>
-        </div>
+        @if($feedbackMessage)<span data-swal-notification hidden>{{ $feedbackMessage }}</span>@endif
+
 
         <!-- Back Navigation & Breadcrumb -->
         <div class="flex items-center justify-between pb-5">
@@ -521,12 +512,12 @@
                             <div class="col-span-12 sm:col-span-3 flex flex-col gap-1.5">
                                 <label class="font-label-md text-xs font-semibold text-jk-navy">Sesi Ke- *</label>
                                 <input wire:model="sessionNumber" type="number" min="1" max="99" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface font-bold text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionNumber') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                                @error('sessionNumber') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                             </div>
                             <div class="col-span-12 sm:col-span-9 flex flex-col gap-1.5">
                                 <label class="font-label-md text-xs font-semibold text-jk-navy">Topik / Materi Pembelajaran *</label>
                                 <input wire:model="sessionTitle" type="text" placeholder="Contoh: CSS Flexbox & Responsive Layout" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionTitle') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                                @error('sessionTitle') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                             </div>
                         </div>
 
@@ -535,17 +526,17 @@
                             <div class="flex flex-col gap-1.5">
                                 <label class="font-label-md text-xs font-semibold text-jk-navy">Tanggal Pertemuan *</label>
                                 <input wire:model="sessionDate" type="date" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionDate') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                                @error('sessionDate') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                             </div>
                             <div class="flex flex-col gap-1.5">
                                 <label class="font-label-md text-xs font-semibold text-jk-navy">Jam Mulai (WIB) *</label>
                                 <input wire:model="sessionStartTime" type="time" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionStartTime') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                                @error('sessionStartTime') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                             </div>
                             <div class="flex flex-col gap-1.5">
                                 <label class="font-label-md text-xs font-semibold text-jk-navy">Jam Selesai (WIB) *</label>
                                 <input wire:model="sessionEndTime" type="time" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionEndTime') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                                @error('sessionEndTime') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                             </div>
                         </div>
 
@@ -554,7 +545,7 @@
                             <div class="flex flex-col gap-1.5">
                                 <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan Zoom (Opsional)</label>
                                 <input wire:model="sessionZoomLink" type="text" placeholder="https://zoom.us/j/..." class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionZoomLink') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                                @error('sessionZoomLink') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                             </div>
                             <div class="flex flex-col gap-1.5">
                                 <label class="font-label-md text-xs font-semibold text-jk-navy">Meeting ID (Opsional)</label>
@@ -604,7 +595,7 @@
                         <div class="flex flex-col gap-1.5">
                             <label class="font-label-md text-xs font-semibold text-jk-navy">Judul Modul / Materi *</label>
                             <input wire:model="materialTitle" type="text" placeholder="Contoh: Slide Presentasi Modul 3: CSS Grid Cheatsheet" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                            @error('materialTitle') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                            @error('materialTitle') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -632,7 +623,7 @@
                         <div class="flex flex-col gap-1.5">
                             <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan / Link Berkas Eksternal (Opsional)</label>
                             <input wire:model="materialLink" type="text" placeholder="https://drive.google.com/... atau tautan materi" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                            @error('materialLink') <span class="text-error text-[11px]">{{ $message }}</span> @enderror
+                            @error('materialLink') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="flex flex-col gap-1.5">

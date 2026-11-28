@@ -1,21 +1,7 @@
 <div>
     <div class="flex flex-col w-full">
-        <!-- Toast Feedback Notifikasi -->
-        <div x-data="{ show: false, message: '' }"
-             x-on:show-toast.window="message = $event.detail.message; show = true; setTimeout(() => show = false, 3500)"
-             x-init="@if($feedbackMessage) message = '{{ addslashes($feedbackMessage) }}'; show = true; setTimeout(() => show = false, 3500); @endif"
-             x-show="show"
-             x-transition:enter="transition ease-out duration-300"
-             x-transition:enter-start="opacity-0 translate-y-6"
-             x-transition:enter-end="opacity-100 translate-y-0"
-             x-transition:leave="transition ease-in duration-200"
-             x-transition:leave-start="opacity-100 translate-y-0"
-             x-transition:leave-end="opacity-0 translate-y-6"
-             class="fixed bottom-8 right-8 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-primary text-on-primary shadow-xl"
-             style="display: none;">
-            <span class="material-symbols-outlined text-[20px] text-jk-lime">check_circle</span>
-            <span class="font-label-md text-on-primary" x-text="message"></span>
-        </div>
+        @if($feedbackMessage)<span data-swal-notification hidden>{{ $feedbackMessage }}</span>@endif
+
 
         <!-- Header & Primary Action Bar -->
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6">

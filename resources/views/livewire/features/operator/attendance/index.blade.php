@@ -1,17 +1,7 @@
 <div>
     <div class="flex flex-col w-full">
         <!-- Notification Toast -->
-        @if($showToast)
-            <div class="fixed bottom-6 right-6 z-50 transition-all duration-300 bg-jk-navy text-on-tertiary px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 border border-jk-lime/30">
-                <span class="material-symbols-outlined text-jk-lime text-[24px]">check_circle</span>
-                <div class="flex flex-col">
-                    <span class="font-label-md text-sm font-bold text-white">{{ $toastMessage }}</span>
-                </div>
-                <button wire:click="closeToast" type="button" class="ml-2 text-white/70 hover:text-white">
-                    <span class="material-symbols-outlined text-[18px]">close</span>
-                </button>
-            </div>
-        @endif
+        @if($showToast)<span data-swal-notification hidden>{{ $toastMessage }}</span>@endif
 
         <div class="px-space-xl py-space-lg flex flex-col gap-space-lg max-w-[1240px] mx-auto w-full">
             <!-- 1. Header & Actions Bar -->

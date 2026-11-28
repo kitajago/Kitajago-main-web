@@ -11,27 +11,12 @@
         <!-- Profile Trigger Button -->
         <button
             type="button"
-            class="flex items-center gap-3 p-1.5 pr-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer"
+            class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-500 transition-colors hover:bg-blue-100 cursor-pointer sm:h-14 sm:w-14"
             x-on:click="open = !open"
             x-bind:aria-expanded="open"
+            aria-label="Buka menu profil"
         >
-            <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0">
-                <span class="font-label-md text-label-md font-bold text-on-primary">
-                    {{ strtoupper(mb_substr($user->name, 0, 1)) }}
-                </span>
-            </div>
-            <div class="hidden sm:flex flex-col text-left">
-                <span class="font-label-md text-label-md text-jk-navy font-semibold leading-snug max-w-[160px] truncate">
-                    {{ $user->name }}
-                </span>
-                <span class="font-label-sm text-label-sm text-outline leading-tight max-w-[160px] truncate">
-                    {{ $user->roleLabel() }}
-                </span>
-            </div>
-            <span
-                class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200"
-                x-bind:class="open ? 'rotate-180 text-on-surface' : ''"
-            >expand_more</span>
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>
         </button>
 
         <!-- Dropdown Menu -->

@@ -400,17 +400,6 @@
         </a>
 </div>
 </div>
-<!-- Toast Notification for Download simulation -->
-<div class="fixed bottom-8 right-8 z-50 bg-primary text-on-primary px-5 py-4 rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.18)] flex items-center gap-3 transform translate-y-32 opacity-0 transition-all duration-300 pointer-events-none" id="downloadToast">
-<div class="w-8 h-8 rounded-full bg-jk-lime flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[20px]">check</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold">Mengunduh Dokumen Resmi...</span>
-<span class="font-label-sm text-label-sm text-on-primary/80" id="toastMsg">Sertifikat berhasil disiapkan dalam format PDF.</span>
-</div>
-</div>
-</div>
 <!-- Detail Riwayat Kelas (Read-Only) Modal Overlay -->
 <div class="fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300" id="detailModalOverlay">
 <div class="bg-surface-container-lowest rounded-3xl max-w-3xl w-full max-h-[921px] overflow-y-auto shadow-[0_24px_60px_rgba(0,0,0,0.2)] flex flex-col transform scale-95 transition-transform duration-300" id="detailModalCard">
@@ -619,9 +608,6 @@
   const recordingsModalCard = document.getElementById('recordingsModalCard');
   const recCourseTitle = document.getElementById('recCourseTitle');
 
-  // Toast
-  const downloadToast = document.getElementById('downloadToast');
-  const toastMsg = document.getElementById('toastMsg');
 
   // Tab View Switcher (Normal vs Empty state demo)
   viewCompletedBtn.addEventListener('click', () => {
@@ -716,14 +702,7 @@
 
   // Trigger Download Simulation
   window.triggerDownloadCert = function(courseName) {
-    toastMsg.textContent = "Sertifikat '" + courseName + "' berhasil diunduh!";
-    downloadToast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
-    downloadToast.classList.add('translate-y-0', 'opacity-100');
-
-    setTimeout(() => {
-      downloadToast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
-      downloadToast.classList.remove('translate-y-0', 'opacity-100');
-    }, 3200);
+    showSweetAlert("Sertifikat '" + courseName + "' berhasil diunduh!");
   };
 
   // Close modals on click background

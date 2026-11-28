@@ -344,7 +344,7 @@
     const p2 = document.getElementById('confirm_password').value;
 
     if (p1 !== p2) {
-      alert('Konfirmasi kata sandi belum cocok dengan kata sandi baru.');
+      showSweetAlert('Konfirmasi kata sandi belum cocok dengan kata sandi baru.', 'error', 'Validasi gagal');
       return;
     }
 
@@ -355,7 +355,7 @@
     `;
 
     setTimeout(() => {
-      alert('Selamat! Akun Guru berhasil diaktifkan. Anda akan dialihkan ke Portal Pengajar Kitajago.');
+      showSweetAlert('Selamat! Akun Guru berhasil diaktifkan. Anda akan dialihkan ke Portal Pengajar Kitajago.');
       btn.disabled = false;
       btn.innerHTML = `
         <span class="material-symbols-outlined text-[20px]">check</span>

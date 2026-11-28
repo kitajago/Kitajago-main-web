@@ -5,9 +5,10 @@
 <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}"/>
 <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}"/>
 @livewireStyles
-</head><body class="bg-jk-bg text-on-surface font-body-md text-body-md antialiased"><x-admin.sidebar /><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md flex-1 max-w-md"><div class="relative w-full"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span><input class="w-full h-11 pl-11 pr-space-md bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-jk-blue/20 transition-all" placeholder="Cari siswa, course, order..." type="text"/></div></div><div class="flex items-center gap-space-lg"><button aria-label="Notifikasi" class="relative w-10 h-10 rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><x-profile-dropdown /></div></header><main class="w-full pt-20 px-space-xl pb-space-xl bg-jk-bg min-h-screen">
+</head><body class="bg-jk-bg text-on-surface font-body-md text-body-md antialiased"><x-admin.sidebar /><div class="pl-72"><x-dashboard-navbar /><main class="w-full pt-24 px-space-xl pb-space-xl bg-jk-bg min-h-screen">
 {{ $slot }}
 </main></div>
-@livewireScripts
+<x-sweet-alert />
+    @livewireScripts
 </body>
 </html>

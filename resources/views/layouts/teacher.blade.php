@@ -142,33 +142,14 @@
     <x-teacher.sidebar />
     <div class="pl-72 min-h-screen bg-jk-bg flex flex-col">
         <!-- Header -->
-        <header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-xl flex items-center justify-between">
-            <div class="flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md">
-                <a href="{{ route('teacher.dashboard') }}" class="hover:text-jk-blue cursor-pointer transition-colors">Portal Guru</a>
-                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-                <span class="text-on-surface font-semibold">{{ $headerTitle ?? 'Dashboard Guru' }}</span>
-            </div>
-            <div class="flex items-center gap-space-lg">
-                <div class="hidden md:flex items-center bg-surface-container-low px-space-md py-space-xs rounded-xl">
-                    <span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span>
-                    <input class="bg-transparent border-none outline-none font-body-sm text-body-sm text-on-surface w-48 placeholder:text-outline" placeholder="Cari materi, batch..." type="text"/>
-                    <kbd class="ml-space-sm font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-variant text-on-surface-variant">⌘K</kbd>
-                </div>
-                <div class="relative">
-                    <button class="w-10 h-10 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors relative" aria-label="Notifikasi">
-                        <span class="material-symbols-outlined text-[20px]">notifications</span>
-                        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
-                    </button>
-                </div>
-                <x-profile-dropdown />
-            </div>
-        </header>
+        <x-dashboard-navbar />
 
         <!-- Main Content Area -->
-        <main class="w-full pt-20 bg-surface min-h-screen px-space-xl py-space-xl flex-1">
+        <main class="w-full pt-24 bg-surface min-h-screen px-space-xl py-space-xl flex-1">
             {{ $slot }}
         </main>
     </div>
+    <x-sweet-alert />
     @livewireScripts
 </body>
 </html>

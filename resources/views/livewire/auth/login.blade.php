@@ -30,7 +30,7 @@
                         placeholder="nama@email.com atau 0812xxxx"
                         style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" type="text" />
                 </div>
-                @error('email') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
+                @error('email') <p data-swal-validation hidden style="display: none" class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
             </div>
             <!-- Password Input -->
             <div class="flex flex-col gap-space-xs">

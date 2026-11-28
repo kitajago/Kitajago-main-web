@@ -52,7 +52,7 @@
                         @endforeach
                     </select>
                     @error('courseId')
-                        <span class="font-label-sm text-error text-[12px] flex items-center gap-1">
+                        <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px] flex items-center gap-1">
                             <span class="material-symbols-outlined text-[14px]">error</span>
                             {{ $message }}
                         </span>
@@ -70,7 +70,7 @@
                                placeholder="Contoh: Batch 4 — Reguler Sore"
                                class="h-11 px-4 rounded-xl bg-surface-container-low border {{ $errors->has('name') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                         @error('name')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
 
@@ -83,7 +83,7 @@
                                placeholder="Contoh: BATCH-WDD-004"
                                class="h-11 px-4 rounded-xl bg-surface-container-low border border-transparent focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                         @error('batchCode')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -101,7 +101,7 @@
                             <option value="completed">Selesai (Diarsipkan)</option>
                         </select>
                         @error('status')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
 
@@ -117,7 +117,7 @@
                             @endforeach
                         </select>
                         @error('teacherId')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -140,7 +140,7 @@
                                type="date"
                                class="h-11 px-4 rounded-xl bg-surface-container-low border {{ $errors->has('startDate') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                         @error('startDate')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
 
@@ -152,7 +152,7 @@
                                type="date"
                                class="h-11 px-4 rounded-xl bg-surface-container-low border {{ $errors->has('endDate') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                         @error('endDate')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -170,7 +170,7 @@
                             <span class="absolute right-4 text-on-surface-variant text-[13px] font-label-sm pointer-events-none">Orang</span>
                         </div>
                         @error('quota')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
 
@@ -183,7 +183,7 @@
                                placeholder="Contoh: Senin & Rabu, 19:30 - 21:00 WIB"
                                class="h-11 px-4 rounded-xl bg-surface-container-low border border-transparent focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                         @error('scheduleInfo')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -201,7 +201,7 @@
                                class="w-full h-11 pl-11 pr-4 rounded-xl bg-surface-container-low border border-transparent focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                     </div>
                     @error('zoomLink')
-                        <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                        <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -215,7 +215,7 @@
                               placeholder="Catatan khusus operasional untuk batch ini (misal prasyarat Zoom, grup WhatsApp, dsb)..."
                               class="px-4 py-3 rounded-xl bg-surface-container-low border border-transparent focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all resize-none"></textarea>
                     @error('description')
-                        <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                        <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                     @enderror
                 </div>
             </div>

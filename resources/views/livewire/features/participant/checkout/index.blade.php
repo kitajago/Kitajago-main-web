@@ -463,12 +463,12 @@
 
         payBtn.addEventListener('click', function () {
           if (!termsCheckbox.checked) {
-            alert('Harap setujui Syarat & Ketentuan terlebih dahulu.');
+            showSweetAlert('Harap setujui Syarat & Ketentuan terlebih dahulu.', 'error', 'Validasi gagal');
             return;
           }
           payBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Memproses...</span>';
           setTimeout(() => {
-            alert('Mengalihkan ke gateway pembayaran terenkripsi...');
+            showSweetAlert('Mengalihkan ke gateway pembayaran terenkripsi...', 'info', 'Informasi');
             payBtn.innerHTML = '<span>Bayar Sekarang</span><span class="material-symbols-outlined text-[20px]">arrow_forward</span>';
           }, 1200);
         });

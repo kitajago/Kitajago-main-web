@@ -613,7 +613,7 @@
                   <div class="flex items-center justify-end gap-1.5">
                     <button
                       class="px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold hover:bg-surface-container-highest transition-all flex items-center gap-1"
-                      onclick="alert('Membuka catatan riwayat revisi modul untuk Bu Ratna Sari.')">
+                      onclick="showSweetAlert('Membuka catatan riwayat revisi modul untuk Bu Ratna Sari.', 'info', 'Informasi')">
                       <span class="material-symbols-outlined text-[16px]">notes</span>
                       <span>Lihat Catatan</span>
                     </button>
@@ -683,7 +683,7 @@
                   <div class="flex items-center justify-end gap-1.5">
                     <button
                       class="px-3.5 py-2 rounded-xl bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold hover:bg-surface-container-high transition-all flex items-center gap-1"
-                      onclick="alert('Membuka materi live di LMS Siswa.')">
+                      onclick="showSweetAlert('Membuka materi live di LMS Siswa.', 'info', 'Informasi')">
                       <span class="material-symbols-outlined text-[16px]">open_in_new</span>
                       <span>Lihat Modul</span>
                     </button>
@@ -897,38 +897,14 @@
       </div>
     </div>
     <!-- Toast Notification Template -->
-    <div
-      class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-[0_12px_32px_rgba(0,0,0,0.18)] items-center gap-3"
-      id="toast-notif">
-      <span class="material-symbols-outlined text-secondary-container" id="toast-icon">check_circle</span>
-      <span class="font-label-md text-label-md font-medium" id="toast-text">Materi berhasil diperbarui.</span>
-    </div>
+
   </div>
   <script>
     let isSimulatedEmpty = false;
     let currentActiveFilter = 'waiting';
 
     function showToast(message, isError = false) {
-      const toast = document.getElementById('toast-notif');
-      const toastText = document.getElementById('toast-text');
-      const toastIcon = document.getElementById('toast-icon');
-
-      toastText.innerText = message;
-      if (isError) {
-        toastIcon.innerText = 'warning';
-        toastIcon.className = 'material-symbols-outlined text-error';
-      } else {
-        toastIcon.innerText = 'check_circle';
-        toastIcon.className = 'material-symbols-outlined text-secondary-container';
-      }
-
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-
-      setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3200);
+      showSweetAlert(message, isError ? 'error' : 'success');
     }
 
     function toggleEmptyState() {
@@ -1093,11 +1069,11 @@
     function requestRevisionAction() {
       const notes = document.getElementById('review-feedback').value.trim();
       if (!notes) {
-        alert('Silakan tuliskan catatan koreksi untuk guru pengampu sebelum meminta revisi.');
+        showSweetAlert('Silakan tuliskan catatan koreksi untuk guru pengampu sebelum meminta revisi.', 'error', 'Validasi gagal');
         return;
       }
       closeReviewModal();
-      showToast('Catatan revisi telah dikirimkan ke guru pengampu.', true);
+      showToast('Catatan revisi telah dikirimkan ke guru pengampu.');
     }
 
     function quickPreview(title) {

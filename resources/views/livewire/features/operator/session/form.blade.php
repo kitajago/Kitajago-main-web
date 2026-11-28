@@ -48,7 +48,7 @@
                 </select>
                 <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
             </div>
-            @error('batchId') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+            @error('batchId') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
         </div>
 
         <!-- Field 2: Guru Pengampu -->
@@ -66,7 +66,7 @@
                 </select>
                 <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
             </div>
-            @error('teacherId') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+            @error('teacherId') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
         </div>
 
         <!-- Field 3: Nomor Pertemuan & Judul Sesi -->
@@ -78,7 +78,7 @@
                 <div class="relative">
                     <input wire:model="sessionNumber" id="sessionNumber" type="number" min="1" max="99" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm font-bold"/>
                 </div>
-                @error('sessionNumber') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+                @error('sessionNumber') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
             </div>
 
             <div class="col-span-12 sm:col-span-9 flex flex-col gap-2">
@@ -86,7 +86,7 @@
                     Judul &amp; Topik Materi Sesi <span class="text-error font-bold">*</span>
                 </label>
                 <input wire:model="title" id="title" type="text" placeholder="Contoh: Sesi 5: Responsive Web Layout dengan CSS Grid & Flexbox" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm"/>
-                @error('title') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+                @error('title') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
             </div>
         </div>
 
@@ -101,19 +101,19 @@
                 <div class="flex flex-col gap-1.5">
                     <span class="font-label-sm text-xs text-on-surface-variant font-medium">Tanggal Sesi</span>
                     <input wire:model.live="date" type="date" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm text-sm"/>
-                    @error('date') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+                    @error('date') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
                 </div>
                 <!-- Jam Mulai -->
                 <div class="flex flex-col gap-1.5">
                     <span class="font-label-sm text-xs text-on-surface-variant font-medium">Jam Mulai</span>
                     <input wire:model.live="startTime" type="time" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm text-sm font-semibold"/>
-                    @error('startTime') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+                    @error('startTime') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
                 </div>
                 <!-- Jam Selesai -->
                 <div class="flex flex-col gap-1.5">
                     <span class="font-label-sm text-xs text-on-surface-variant font-medium">Jam Selesai</span>
                     <input wire:model.live="endTime" type="time" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm text-sm font-semibold"/>
-                    @error('endTime') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+                    @error('endTime') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
                 </div>
             </div>
         </div>
@@ -175,7 +175,7 @@
                     <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[18px]">link</span>
                     <input wire:model="zoomLink" id="zoomLink" type="text" placeholder="https://zoom.us/j/1234567890?pwd=..." class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface-container-lowest font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm text-xs font-mono"/>
                 </div>
-                @error('zoomLink') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+                @error('zoomLink') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
             </div>
 
             <!-- Zoom ID & Passcode Dual Input -->
@@ -206,7 +206,7 @@
                     </select>
                     <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
                 </div>
-                @error('status') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+                @error('status') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
             </div>
 
             <div class="flex flex-col gap-2">
@@ -217,7 +217,7 @@
                     <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[18px]">play_circle</span>
                     <input wire:model="recordingLink" id="recordingLink" type="text" placeholder="https://youtube.com/... atau tautan cloud" class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface-container-low font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm text-xs"/>
                 </div>
-                @error('recordingLink') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+                @error('recordingLink') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
             </div>
         </div>
 
@@ -227,7 +227,7 @@
                 Deskripsi Materi / Modul Pembelajaran <span class="text-on-surface-variant font-normal text-xs">(Opsional)</span>
             </label>
             <textarea wire:model="description" id="description" rows="3" placeholder="Tuliskan ringkasan materi, modul yang dibahas, atau persiapan sebelum sesi kelas..." class="w-full p-4 rounded-xl bg-surface-container-low font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm resize-none text-xs leading-relaxed"></textarea>
-            @error('description') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+            @error('description') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
         </div>
 
         <!-- Field 9: Catatan Internal Operator -->
@@ -237,7 +237,7 @@
                 <span class="font-label-sm text-xs text-on-surface-variant font-normal">Hanya terlihat oleh tim internal Kitajago</span>
             </label>
             <textarea wire:model="internalNotes" id="internalNotes" rows="2" placeholder="Tuliskan catatan briefing teknis, kendala device, instruksi co-host..." class="w-full p-4 rounded-xl bg-surface-container-low font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm resize-none text-xs leading-relaxed"></textarea>
-            @error('internalNotes') <span class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
+            @error('internalNotes') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
         </div>
 
         <!-- Submit Button Row -->

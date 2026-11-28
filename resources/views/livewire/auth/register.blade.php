@@ -25,7 +25,7 @@
                     onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
                     style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" />
             </div>
-            @error('name') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
+            @error('name') <p data-swal-validation hidden style="display: none" class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Email -->
         <div class="flex flex-col gap-space-xs">
@@ -42,7 +42,7 @@
                     onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
                     style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" />
             </div>
-            @error('email') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
+            @error('email') <p data-swal-validation hidden style="display: none" class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Nomor WhatsApp -->
         <div class="flex flex-col gap-space-xs">
@@ -59,7 +59,7 @@
                     onfocus="this.style.boxShadow='0 0 0 2px #03359a, 0 0 0 5px rgba(3, 53, 154, 0.08)';"
                     style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" />
             </div>
-            @error('phone_number') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
+            @error('phone_number') <p data-swal-validation hidden style="display: none" class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Password Input -->
         <div class="flex flex-col gap-space-xs">
@@ -86,7 +86,7 @@
                     <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility_off</span>
                 </button>
             </div>
-            @error('password') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
+            @error('password') <p data-swal-validation hidden style="display: none" class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Konfirmasi Kata Sandi -->
         <div class="flex flex-col gap-space-xs">
@@ -111,7 +111,7 @@
                     wire:model="terms" />
                 <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi yang berlaku.</span>
             </label>
-            @error('terms') <p class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
+            @error('terms') <p data-swal-validation hidden style="display: none" class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
         <!-- Tombol CTA Daftar Utama -->
         <button

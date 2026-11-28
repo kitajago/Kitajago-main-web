@@ -5,11 +5,11 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>{{ $title ?? 'JagoKita — Program Belajar Matematika & Numerasi Interaktif' }}</title>
   <meta content="Program belajar Matematika &amp; Numerasi via webinar live dan private class intensif bersama JagoKita. Kuota terbatas 50 peserta per batch!" name="description"/>
-  
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}"/>
   <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}"/>
-  
+
   <!-- Google Fonts: Montserrat & Poppins -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -386,7 +386,8 @@
       }
     });
   </script>
-  @livewireScripts
+  <x-sweet-alert />
+    @livewireScripts
 </body>
 </html>
 

@@ -139,6 +139,7 @@
 </head>
 <body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col justify-between antialiased">
     {{ $slot }}
+    <x-sweet-alert />
     @livewireScripts
 </body>
 </html>

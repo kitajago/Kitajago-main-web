@@ -55,7 +55,7 @@
                            type="text"
                            class="h-11 px-4 rounded-xl bg-surface-container-low border {{ $errors->has('name') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                     @error('name')
-                        <span class="font-label-sm text-error text-[12px] flex items-center gap-1">
+                        <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px] flex items-center gap-1">
                             <span class="material-symbols-outlined text-[14px]">error</span>
                             {{ $message }}
                         </span>
@@ -76,7 +76,7 @@
                             @endforeach
                         </select>
                         @error('category')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
 
@@ -91,7 +91,7 @@
                             <option value="completed">Selesai (Diarsipkan)</option>
                         </select>
                         @error('status')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -105,7 +105,7 @@
                               rows="4"
                               class="px-4 py-3 rounded-xl bg-surface-container-low border {{ $errors->has('description') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all resize-none"></textarea>
                     @error('description')
-                        <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                        <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
@@ -130,7 +130,7 @@
                         @endforeach
                     </select>
                     @error('teacherId')
-                        <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                        <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -147,7 +147,7 @@
                             <span class="absolute right-4 text-on-surface-variant text-[13px] font-label-sm pointer-events-none">Orang</span>
                         </div>
                         @error('quota')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
 
@@ -162,7 +162,7 @@
                                    class="w-full h-11 pl-12 pr-4 rounded-xl bg-surface-container-low border {{ $errors->has('price') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                         </div>
                         @error('price')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>

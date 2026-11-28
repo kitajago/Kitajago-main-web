@@ -1,17 +1,6 @@
 <div class="flex flex-col w-full">
 <!-- Toast Feedback Component -->
-<div class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 pointer-events-none transition-all duration-300 ease-out flex items-start gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-xl max-w-md" id="toastNotification">
-<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-</div>
-<div class="flex flex-col flex-1">
-<span class="font-title-md text-title-md text-primary leading-tight">Perubahan Berhasil Disimpan!</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-normal">Data profil kamu telah berhasil diperbarui ke sistem Kitajago.</p>
-</div>
-<button aria-label="Tutup notifikasi" class="text-outline hover:text-on-surface transition-colors p-1" onclick="hideToast()" type="button">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
+
 <!-- Header & Overview Block -->
 <div class="flex flex-col gap-space-lg w-full mb-space-xl">
 <!-- Breadcrumb & Titles -->
@@ -386,28 +375,8 @@
       }
     }
 
-    let toastTimer;
     function triggerToast(customMsg) {
-      const toast = document.getElementById('toastNotification');
-      if (customMsg) {
-        toast.querySelector('p').textContent = customMsg;
-      } else {
-        toast.querySelector('p').textContent = 'Data profil kamu telah berhasil diperbarui ke sistem Kitajago.';
-      }
-      
-      toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
-      toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        hideToast();
-      }, 4000);
-    }
-
-    function hideToast() {
-      const toast = document.getElementById('toastNotification');
-      toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
-      toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      showSweetAlert(customMsg || 'Data profil kamu telah berhasil diperbarui ke sistem Kitajago.');
     }
 
     function toggleSwitch(btn) {

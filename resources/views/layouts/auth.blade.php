@@ -133,6 +133,7 @@
             </div>
         </div>
     </footer>
+    <x-sweet-alert />
     @livewireScripts
 </body>
 

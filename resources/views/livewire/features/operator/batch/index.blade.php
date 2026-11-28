@@ -3,19 +3,7 @@
     <div class="w-full max-w-[1160px] mx-auto flex flex-col gap-6">
 
         {{-- Flash Success Alert --}}
-        @if (session()->has('success'))
-            <div class="flex items-center justify-between px-5 py-3.5 rounded-2xl bg-secondary-container/30 border border-secondary/20 text-jk-navy shadow-sm transition-all">
-                <div class="flex items-center gap-3">
-                    <span class="w-8 h-8 rounded-xl bg-secondary-container text-secondary flex items-center justify-center flex-shrink-0">
-                        <span class="material-symbols-outlined text-[18px]">check_circle</span>
-                    </span>
-                    <span class="font-label-md text-[13px] font-semibold">{{ session('success') }}</span>
-                </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-on-surface-variant hover:text-on-surface transition-colors">
-                    <span class="material-symbols-outlined text-[18px]">close</span>
-                </button>
-            </div>
-        @endif
+
 
         {{-- Page Header --}}
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-2">

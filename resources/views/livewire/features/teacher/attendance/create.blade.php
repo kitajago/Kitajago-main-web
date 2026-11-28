@@ -1,15 +1,7 @@
 <div>
     <div class="flex flex-col w-full max-w-[1160px] mx-auto pb-24">
         <!-- Toast Notification -->
-        @if($showToast)
-            <div class="fixed bottom-6 right-6 z-50 transition-all duration-300 bg-jk-blue text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 border border-white/20">
-                <span class="material-symbols-outlined text-jk-lime text-[22px]">check_circle</span>
-                <span class="font-label-md text-sm font-semibold">{{ $toastMessage }}</span>
-                <button wire:click="closeToast" type="button" class="ml-2 text-white/70 hover:text-white">
-                    <span class="material-symbols-outlined text-[18px]">close</span>
-                </button>
-            </div>
-        @endif
+        @if($showToast)<span data-swal-notification hidden>{{ $toastMessage }}</span>@endif
 
         @if(! $session)
             <div class="p-12 text-center bg-surface-container-lowest rounded-2xl shadow-sm my-8">

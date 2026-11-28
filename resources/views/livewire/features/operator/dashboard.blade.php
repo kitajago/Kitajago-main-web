@@ -1,17 +1,7 @@
 <div>
 <div class="flex flex-col w-full">
 <!-- Notification Toast -->
-@if($showToast)
-    <div class="fixed bottom-6 right-6 z-50 transition-all duration-300 bg-jk-navy text-on-tertiary px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 border border-jk-lime/30">
-        <span class="material-symbols-outlined text-jk-lime text-[24px]">check_circle</span>
-        <div class="flex flex-col">
-            <span class="font-label-md text-sm font-bold text-white">{{ $toastMessage }}</span>
-        </div>
-        <button wire:click="closeToast" type="button" class="ml-2 text-white/70 hover:text-white">
-            <span class="material-symbols-outlined text-[18px]">close</span>
-        </button>
-    </div>
-@endif
+@if($showToast)<span data-swal-notification hidden>{{ $toastMessage }}</span>@endif
 
 <!-- Container bounds aligned with system layout -->
 <div class="w-full max-w-[1160px] mx-auto flex flex-col gap-8 pb-10">
@@ -104,7 +94,7 @@
 <span class="material-symbols-outlined text-[18px]">tune</span>
 <span>Kelola Sesi</span>
 </button>
-<button class="w-11 h-11 flex items-center justify-center rounded-xl bg-surface-container-high hover:bg-surface-container-highest transition-colors text-jk-navy" onclick="alert('Link Zoom: https://zoom.us/j/88219204410 (Passcode: jago2025)')" title="Salin Tautan Lengkap">
+<button class="w-11 h-11 flex items-center justify-center rounded-xl bg-surface-container-high hover:bg-surface-container-highest transition-colors text-jk-navy" onclick="showSweetAlert('Link Zoom: https://zoom.us/j/88219204410 (Passcode: jago2025)', 'info', 'Informasi')" title="Salin Tautan Lengkap">
 <span class="material-symbols-outlined text-[20px]">content_copy</span>
 </button>
 </div>

@@ -37,7 +37,7 @@
                     </select>
                     <span class="material-symbols-outlined absolute right-3 top-3.5 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
                 </div>
-                @error('batchId') <span class="text-error text-xs">{{ $message }}</span> @enderror
+                @error('batchId') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
             </div>
 
             <!-- Dropdown Pertemuan / Sesi -->
@@ -54,7 +54,7 @@
                     </select>
                     <span class="material-symbols-outlined absolute right-3 top-3.5 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
                 </div>
-                @error('sessionId') <span class="text-error text-xs">{{ $message }}</span> @enderror
+                @error('sessionId') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
             </div>
         </div>
 
@@ -65,7 +65,7 @@
                 <span class="font-label-sm text-xs text-on-surface-variant">Maks. 255 karakter</span>
             </label>
             <input wire:model="title" id="materialTitle" type="text" placeholder="Contoh: Modul 4: Flexbox & Grid Modern Cheat Sheet & Lab Guide" class="w-full h-12 px-4 rounded-xl bg-surface-container-low text-on-surface font-body-md text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-            @error('title') <span class="text-error text-xs">{{ $message }}</span> @enderror
+            @error('title') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
         </div>
 
         <!-- Field 4: Tipe Format Materi -->
@@ -100,7 +100,7 @@
                     <span class="text-[10px] opacity-70">Latihan Soal</span>
                 </button>
             </div>
-            @error('type') <span class="text-error text-xs">{{ $message }}</span> @enderror
+            @error('type') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
         </div>
 
         <!-- Field 5: Tautan Eksternal / Google Drive / Repository -->
@@ -112,7 +112,7 @@
                 <span class="material-symbols-outlined absolute left-3.5 text-[18px] text-on-surface-variant">link</span>
                 <input wire:model="externalLink" id="externalLink" type="text" placeholder="https://drive.google.com/... atau https://github.com/..." class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
             </div>
-            @error('externalLink') <span class="text-error text-xs">{{ $message }}</span> @enderror
+            @error('externalLink') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
         </div>
 
         <!-- Field 6: Deskripsi Materi -->
@@ -121,7 +121,7 @@
                 Deskripsi Singkat &amp; Sasaran Belajar
             </label>
             <textarea wire:model="description" id="materialDesc" rows="3" placeholder="Jelaskan ringkasan materi atau tujuan yang diharapkan dicapai siswa setelah mempelajari berkas ini..." class="w-full p-4 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue resize-none leading-relaxed"></textarea>
-            @error('description') <span class="text-error text-xs">{{ $message }}</span> @enderror
+            @error('description') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
         </div>
 
         <!-- Submit Button Row -->

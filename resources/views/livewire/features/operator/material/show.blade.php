@@ -455,54 +455,14 @@
 </div>
 </div>
 </div>
-<!-- Interactive Floating Feedback Toast Notification (Hidden by default, triggered on button click) -->
-<div class="fixed bottom-6 right-6 max-w-md bg-jk-navy text-on-primary p-4 rounded-2xl shadow-xl flex items-start gap-3 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notification">
-<div class="w-8 h-8 rounded-full bg-jk-lime text-jk-blue flex items-center justify-center shrink-0" id="toast-icon-wrapper">
-<span class="material-symbols-outlined text-[20px]" id="toast-icon">check_circle</span>
-</div>
-<div class="flex flex-col min-w-0 pr-2">
-<div class="font-title-md text-[15px] font-bold text-on-primary" id="toast-title">Berhasil Disetujui!</div>
-<div class="font-body-sm text-[12.5px] text-surface-container-highest" id="toast-message">
-        Modul 04 telah diterbitkan ke portal siswa Robotik Batch 2.
-      </div>
-</div>
-<button class="text-outline hover:text-on-primary transition-colors" id="toast-close" type="button">
-<span class="material-symbols-outlined text-[18px]">close</span>
-</button>
-</div>
 <script>
     (function() {
       const btnApprove = document.getElementById('btn-approve');
       const btnRevision = document.getElementById('btn-revision');
-      const toast = document.getElementById('toast-notification');
-      const toastTitle = document.getElementById('toast-title');
-      const toastMsg = document.getElementById('toast-message');
-      const toastIcon = document.getElementById('toast-icon');
-      const toastIconWrapper = document.getElementById('toast-icon-wrapper');
-      const toastClose = document.getElementById('toast-close');
-      let timeoutId = null;
+
 
       function showToast(title, message, isSuccess) {
-        if (timeoutId) clearTimeout(timeoutId);
-        
-        toastTitle.textContent = title;
-        toastMsg.textContent = message;
-
-        if (isSuccess) {
-          toastIconWrapper.className = 'w-8 h-8 rounded-full bg-jk-lime text-jk-blue flex items-center justify-center shrink-0';
-          toastIcon.textContent = 'verified';
-        } else {
-          toastIconWrapper.className = 'w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0';
-          toastIcon.textContent = 'mark_email_read';
-        }
-
-        toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-        toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-
-        timeoutId = setTimeout(() => {
-          toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-          toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        }, 4500);
+        showSweetAlert(message, isSuccess ? 'success' : 'info', title);
       }
 
       if (btnApprove) {
@@ -525,12 +485,7 @@
         });
       }
 
-      if (toastClose) {
-        toastClose.addEventListener('click', () => {
-          toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-          toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        });
-      }
+
     })();
   </script>
 </div>

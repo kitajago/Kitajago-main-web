@@ -80,14 +80,6 @@
                 </p>
             </div>
 
-            @if (session('status') === 'verification-link-sent')
-                <div class="rounded-xl px-4 py-3 bg-green-50 border border-green-200 flex items-center gap-2 text-jk-green">
-                    <span class="material-symbols-outlined text-[20px]"
-                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                    <span class="font-label-sm text-label-sm">Link verifikasi baru telah dikirim ke email kamu.</span>
-                </div>
-            @endif
-
             <!-- Resend Button -->
             <form method="POST" action="{{ route('verification.send') }}">
                 @csrf
@@ -111,6 +103,7 @@
             </div>
         </div>
     </div>
+    <x-sweet-alert />
 </body>
 
 </html>

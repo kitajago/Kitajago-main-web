@@ -1,9 +1,7 @@
-<div x-data="{}" @notify.window="(() => { const msg = $event.detail.message; const el = document.getElementById('toast-notify'); if (el) { el.textContent = msg; el.classList.remove('opacity-0', 'translate-y-2'); el.classList.add('opacity-100', 'translate-y-0'); setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); el.classList.remove('opacity-100', 'translate-y-0'); }, 3000); } })()">
+<div>
 
     {{-- Toast notification --}}
-    <div id="toast-notify"
-         class="fixed bottom-6 right-6 z-[9999] px-5 py-3 rounded-xl bg-jk-blue text-jk-white font-label-md shadow-lg transition-all duration-300 opacity-0 translate-y-2 pointer-events-none">
-    </div>
+
 
     <div class="flex flex-col w-full">
         <div class="w-full max-w-[1160px] mx-auto flex flex-col gap-6">
@@ -239,7 +237,7 @@
                                placeholder="Contoh: Web Development Dasar"
                                class="h-11 px-4 rounded-xl bg-surface-container-low border {{ $errors->has('name') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                         @error('name')
-                            <span class="font-label-sm text-error text-[12px] flex items-center gap-1">
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px] flex items-center gap-1">
                                 <span class="material-symbols-outlined text-[14px]">error</span>
                                 {{ $message }}
                             </span>
@@ -260,7 +258,7 @@
                                 @endforeach
                             </select>
                             @error('category')
-                                <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                                <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                             @enderror
                         </div>
                         <div class="flex flex-col gap-1.5">
@@ -274,7 +272,7 @@
                                 <option value="completed">Selesai</option>
                             </select>
                             @error('status')
-                                <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                                <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>
@@ -303,7 +301,7 @@
                                    type="number" min="1" max="200"
                                    class="h-11 px-4 rounded-xl bg-surface-container-low border {{ $errors->has('quota') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                             @error('quota')
-                                <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                                <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                             @enderror
                         </div>
                         <div class="flex flex-col gap-1.5">
@@ -314,7 +312,7 @@
                                    type="number" min="0" step="1000"
                                    class="h-11 px-4 rounded-xl bg-surface-container-low border {{ $errors->has('price') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                             @error('price')
-                                <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                                <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>
@@ -329,7 +327,7 @@
                                   placeholder="Deskripsi singkat mengenai kelas ini..."
                                   class="px-4 py-3 rounded-xl bg-surface-container-low border {{ $errors->has('description') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all resize-none"></textarea>
                         @error('description')
-                            <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                            <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
                     </div>
 
