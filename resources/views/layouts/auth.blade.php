@@ -3,7 +3,7 @@
 <html lang="id">
 
 <head>
-    <title>{{ $title ?? 'JagoKita Education' }}</title>
+    <title>{{ $title ?? 'Kitajago Education' }}</title>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="web_standard" name="shell-type" />
@@ -51,10 +51,10 @@
     <header
         class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
         <div class="h-16 max-w-[1160px] mx-auto px-margin md:px-margin-desktop flex items-center justify-between">
-            <!-- LOGO JAGOKITA -->
-            <a aria-label="JagoKita Beranda" class="flex items-center gap-3 font-extrabold text-[22px] text-primary no-underline" href="{{ route('landing') }}">
-                <img src="{{ asset('images/logo.png') }}" alt="JagoKita" class="w-[42px] h-[42px] object-contain rounded-[10px] block">
-                <div class="tracking-[-0.5px]">Jago<span class="text-jk-green">Kita</span></div>
+            <!-- LOGO KITAJAGO -->
+            <a aria-label="Kitajago Beranda" class="flex items-center gap-3 font-extrabold text-[22px] text-primary no-underline" href="{{ route('landing') }}">
+                <img src="{{ asset('images/logo.png') }}" alt="Kitajago" class="w-[42px] h-[42px] object-contain rounded-[10px] block">
+                <div class="tracking-[-0.5px]">Kita<span class="text-jk-green">jago</span></div>
             </a>
             <div class="flex items-center gap-gutter">
                 <nav data-active-classes="bg-jk-blue-08 text-primary font-label-md"><a
@@ -72,11 +72,11 @@
                     <!-- Kolom Kiri: Panel Visual Tematik (5 Kolom di LG) -->
                     <div
                         class="lg:col-span-5 relative bg-gradient-to-br from-jk-blue via-primary-container to-jk-navy p-5 sm:p-8 lg:p-12 flex flex-col justify-between overflow-hidden text-on-primary min-h-0 lg:min-h-[680px]">
-                        <!-- Pola Grid Halus Khas JagoKita -->
+                        <!-- Pola Grid Halus Khas Kitajago -->
                         <div class="absolute inset-0 opacity-[0.07] pointer-events-none"
                             style="background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 20px 20px;">
                         </div>
-                        <!-- Ornamen Geometris Diagonal Logo K JagoKita -->
+                        <!-- Ornamen Geometris Diagonal Logo K Kitajago -->
                         <div
                             class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-jk-lime-20 blur-2xl pointer-events-none">
                         </div>
@@ -99,7 +99,7 @@
                             <div class="flex flex-col gap-space-xs">
                                 <h1
                                     class="font-headline-lg text-2xl sm:text-3xl lg:text-headline-lg tracking-tight leading-tight text-jk-white">
-                                    Selamat Datang Kembali di <span class="text-jk-lime">JagoKita</span>
+                                    Selamat Datang Kembali di <span class="text-jk-lime">Kitajago</span>
                                 </h1>
                                 <p class="font-body-md text-body-md text-jk-white/85 leading-relaxed max-w-sm">
                                     Lanjutkan petualangan belajarmu bersama tutor berpengalaman dan kurikulum sains
@@ -121,7 +121,7 @@
         <div
             class="max-w-[1160px] mx-auto px-margin md:px-margin-desktop py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-md">
             <p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">© {{ date('Y') }}
-                JagoKita
+                Kitajago
                 Education Platform. Seluruh hak cipta dilindungi undang-undang.</p>
             <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-gutter"><a
                     class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"

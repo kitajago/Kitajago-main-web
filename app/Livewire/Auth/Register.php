@@ -48,6 +48,6 @@ class Register extends Component
 
     public function render()
     {
-        return view('livewire.auth.register')->layout('layouts.auth', ['title' => 'Daftar | JagoKita']);
+        return view('livewire.auth.register')->layout('layouts.auth', ['title' => 'Daftar | Kitajago']);
     }
 }

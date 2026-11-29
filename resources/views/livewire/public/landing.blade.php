@@ -23,7 +23,7 @@
             Kelas pertama kami Matematika dan Numerasi. Kelas lain seperti IT &amp; Robotik segera menyusul. Dampingi proses belajarmu dengan tutor berpengalaman dan kurikulum terstruktur.
           </p>
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20daftar%20kelas%20Matematika!" rel="noopener noreferrer" target="_blank">
+            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20Kitajago,%20saya%20ingin%20daftar%20kelas%20Matematika!" rel="noopener noreferrer" target="_blank">
               <svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="18"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
               Daftar Kelas Matematika
             </a>
@@ -35,7 +35,7 @@
 
         <div class="fade-up text-left">
           <div class="bg-white/[0.08] backdrop-blur-[14px] border border-white/[0.18] rounded-custom-lg py-9 px-[30px] shadow-[0_20px_40px_rgba(0,0,0,0.25)] relative">
-            <span class="bg-accent text-primary font-extrabold text-[12px] py-1 px-3 rounded-full inline-block mb-4 uppercase tracking-[0.5px]">JagoKita Live Experience</span>
+            <span class="bg-accent text-primary font-extrabold text-[12px] py-1 px-3 rounded-full inline-block mb-4 uppercase tracking-[0.5px]">Kitajago Live Experience</span>
             <div class="font-heading text-[20px] font-extrabold text-white mb-[18px]">Ruang Belajar Numerasi Modern</div>
             <div class="flex flex-col gap-3.5">
               <div class="flex items-center gap-3.5 py-3 px-4 bg-white/[0.06] rounded-custom-sm border border-white/10">
@@ -66,15 +66,15 @@
     </section>
 
     <!-- ==========================================================================
-         3. TENTANG JAGOKITA
+         3. TENTANG KITAJAGO
          ========================================================================== -->
     <section class="py-20 bg-white" id="tentang">
       <div class="w-full max-w-[1200px] mx-auto px-6">
         <div class="text-center max-w-[680px] mx-auto mb-[52px] fade-up">
-          <span class="inline-block text-[13px] font-extrabold text-secondary-green uppercase tracking-[1px] mb-2">Mengenal JagoKita</span>
+          <span class="inline-block text-[13px] font-extrabold text-secondary-green uppercase tracking-[1px] mb-2">Mengenal Kitajago</span>
           <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Tempat Belajar Terstruktur yang Terus Berkembang</h2>
           <p class="text-[16px] text-text-muted">
-            JagoKita adalah platform belajar yang mengutamakan pemahaman konsep mendalam dan keterampilan aplikatif. Kami memulai langkah pertama dari fondasi terpenting: Matematika &amp; Literasi Numerasi.
+            Kitajago adalah platform belajar yang mengutamakan pemahaman konsep mendalam dan keterampilan aplikatif. Kami memulai langkah pertama dari fondasi terpenting: Matematika &amp; Literasi Numerasi.
           </p>
         </div>
 
@@ -113,7 +113,7 @@
       <div class="w-full max-w-[1200px] mx-auto px-6">
         <div class="text-center max-w-[680px] mx-auto mb-[52px] fade-up">
           <span class="inline-block text-[13px] font-extrabold text-secondary-green uppercase tracking-[1px] mb-2">Katalog Kelas</span>
-          <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Pilihan Kelas di JagoKita</h2>
+          <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Pilihan Kelas di Kitajago</h2>
           <p class="text-[16px] text-text-muted">
             Fokus menguasai satu bidang sampai tuntas dengan kurikulum terarah dan mentor terdedikasi.
           </p>
@@ -127,7 +127,7 @@
               <span class="inline-flex items-center gap-1.5 text-[12px] font-bold py-[5px] px-3 rounded-full mb-5 self-start bg-[#eefad8] text-[#2b5403] border border-[#c7f27c]">● Buka Pendaftaran — Kelas Utama</span>
               <h3 class="text-[26px] mb-3 text-text-dark">Matematika &amp; Numerasi</h3>
               <p class="text-[14px] text-text-muted mb-6 leading-[1.6]">
-                Program perdana JagoKita. Menumbuhkan logika berpikir angka, penalaran analitis, dan kepercayaan diri tanpa rumus hafalan buta.
+                Program perdana Kitajago. Menumbuhkan logika berpikir angka, penalaran analitis, dan kepercayaan diri tanpa rumus hafalan buta.
               </p>
               <ul class="list-none mb-[30px] flex flex-col gap-3 border-t border-dashed border-border-light pt-5">
                 <li class="text-[14px] flex items-center gap-2.5 text-text-body">
@@ -144,7 +144,7 @@
                 </li>
               </ul>
             </div>
-            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39] w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20daftar%20kelas%20Matematika!" rel="noopener noreferrer" target="_blank">
+            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39] w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20Kitajago,%20saya%20ingin%20daftar%20kelas%20Matematika!" rel="noopener noreferrer" target="_blank">
               Daftar Kelas Matematika
             </a>
           </div>
@@ -155,7 +155,7 @@
               <span class="inline-flex items-center gap-1.5 text-[12px] font-bold py-[5px] px-3 rounded-full mb-5 self-start bg-[#f1f5f9] text-[#475569] border border-[#cbd5e1]">● Segera Hadir</span>
               <h3 class="text-[26px] mb-3 text-secondary">Kelas Baru Segera Hadir</h3>
               <p class="text-[14px] text-text-muted mb-6 leading-[1.6]">
-                JagoKita terus berinovasi menyiapkan bidang kompetensi masa depan yang paling diminati generasi muda.
+                Kitajago terus berinovasi menyiapkan bidang kompetensi masa depan yang paling diminati generasi muda.
               </p>
               <ul class="list-none mb-[30px] flex flex-col gap-3 border-t border-dashed border-border-light pt-5">
                 <li class="text-[14px] flex items-center gap-2.5 text-text-body">
@@ -172,7 +172,7 @@
                 </li>
               </ul>
             </div>
-            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-[#e2e8f0] text-[#475569] w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20JagoKita,%20kabari%20saya%20jika%20kelas%20baru%20sudah%20buka!" rel="noopener noreferrer" target="_blank">
+            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-[#e2e8f0] text-[#475569] w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20Kitajago,%20kabari%20saya%20jika%20kelas%20baru%20sudah%20buka!" rel="noopener noreferrer" target="_blank">
               Kabari Saya via WhatsApp
             </a>
           </div>
@@ -213,7 +213,7 @@
                 </li>
               </ul>
             </div>
-            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39] w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20daftar%20Webinar%20Matematika!" rel="noopener noreferrer" target="_blank">
+            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39] w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20Kitajago,%20saya%20ingin%20daftar%20Webinar%20Matematika!" rel="noopener noreferrer" target="_blank">
               Daftar Webinar
             </a>
           </div>
@@ -245,7 +245,7 @@
                 </li>
               </ul>
             </div>
-            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-primary text-white hover:bg-[#022a7e] hover:-translate-y-0.5 w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20JagoKita,%20saya%20mau%20booking%20Private%20Class!" rel="noopener noreferrer" target="_blank">
+            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-primary text-white hover:bg-[#022a7e] hover:-translate-y-0.5 w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20Kitajago,%20saya%20mau%20booking%20Private%20Class!" rel="noopener noreferrer" target="_blank">
               Booking Private
             </a>
           </div>
@@ -277,7 +277,7 @@
                 </li>
               </ul>
             </div>
-            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-[#e2e8f0] text-[#475569] w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20JagoKita,%20saya%20ingin%20info%20Offline%20Course!" rel="noopener noreferrer" target="_blank">
+            <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-[#e2e8f0] text-[#475569] w-full" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20Kitajago,%20saya%20ingin%20info%20Offline%20Course!" rel="noopener noreferrer" target="_blank">
               Join Waiting List
             </a>
           </div>
@@ -294,7 +294,7 @@
           <span class="inline-block text-[13px] font-extrabold text-secondary-green uppercase tracking-[1px] mb-2">Cara Belajar Matematika</span>
           <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Metode Belajar 90 Menit per Pertemuan</h2>
           <p class="text-[16px] text-text-muted">
-            Struktur pertemuan yang dirancang khusus oleh pengajar JagoKita agar konsentrasi tetap tinggi dan pemahaman langsung teruji.
+            Struktur pertemuan yang dirancang khusus oleh pengajar Kitajago agar konsentrasi tetap tinggi dan pemahaman langsung teruji.
           </p>
         </div>
 
@@ -354,7 +354,7 @@
       <div class="w-full max-w-[1200px] mx-auto px-6">
         <div class="text-center max-w-[680px] mx-auto mb-[52px] fade-up">
           <span class="inline-block text-[13px] font-extrabold text-secondary-green uppercase tracking-[1px] mb-2">Kenapa Memilih Kami</span>
-          <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Keunggulan Utama Belajar di JagoKita</h2>
+          <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Keunggulan Utama Belajar di Kitajago</h2>
           <p class="text-[16px] text-text-muted">
             Komitmen kami memberikan ekosistem belajar yang ramah, jelas arah tujuannya, dan berorientasi hasil nyata.
           </p>
@@ -514,7 +514,7 @@
           <div class="bg-white border border-border-light rounded-custom-md py-6 px-[18px] text-center relative z-[2] transition-all duration-300 hover:-translate-y-1 hover:shadow-custom-md hover:border-primary fade-up">
             <div class="w-11 h-11 rounded-full bg-primary text-accent font-heading text-[18px] font-extrabold flex items-center justify-center mx-auto mb-4 shadow-[0_4px_12px_rgba(3,53,154,0.2)]">1</div>
             <h3 class="text-[15px] mb-2 text-text-dark">Bagikan Info</h3>
-            <p class="text-[12.5px] text-text-muted leading-[1.5]">Bagikan info program ini ke 3 grup WhatsApp / 5 teman, ATAU tag 5 temanmu di kolom komentar postingan Instagram JagoKita.</p>
+            <p class="text-[12.5px] text-text-muted leading-[1.5]">Bagikan info program ini ke 3 grup WhatsApp / 5 teman, ATAU tag 5 temanmu di kolom komentar postingan Instagram Kitajago.</p>
           </div>
           <!-- Step 2 -->
           <div class="bg-white border border-border-light rounded-custom-md py-6 px-[18px] text-center relative z-[2] transition-all duration-300 hover:-translate-y-1 hover:shadow-custom-md hover:border-primary fade-up">
@@ -551,7 +551,7 @@
       <div class="w-full max-w-[1200px] mx-auto px-6">
         <div class="text-center max-w-[680px] mx-auto mb-[52px] fade-up">
           <span class="inline-block text-[13px] font-extrabold text-secondary-green uppercase tracking-[1px] mb-2">Apa Kata Mereka</span>
-          <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Cerita Sukses Peserta JagoKita</h2>
+          <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Cerita Sukses Peserta Kitajago</h2>
           <p class="text-[16px] text-text-muted">
             Pengalaman nyata teman-teman yang telah merasakan kemudahan belajar logika matematika bersama kami.
           </p>
@@ -563,7 +563,7 @@
             <div>
               <div class="font-quote text-[60px] text-secondary-green leading-[0.6] opacity-30 mb-3">“</div>
               <p class="font-quote text-[16px] italic text-text-body leading-[1.7] mb-6">
-                "[TESTIMONI: Dulu aku selalu cemas kalau lihat soal pecahan dan aljabar. Setelah 2 bulan ikut JagoKita, cara jelasinnya santai banget dan akhirnya dapet nilai 95 di ujian numerasi!]"
+                "[TESTIMONI: Dulu aku selalu cemas kalau lihat soal pecahan dan aljabar. Setelah 2 bulan ikut Kitajago, cara jelasinnya santai banget dan akhirnya dapet nilai 95 di ujian numerasi!]"
               </p>
             </div>
             <div class="flex items-center gap-3.5 border-t border-border-light pt-[18px]">
@@ -621,7 +621,7 @@
           <span class="inline-block text-[13px] font-extrabold text-secondary-green uppercase tracking-[1px] mb-2">Pertanyaan Populer</span>
           <h2 class="text-[28px] md:text-[36px] mb-3.5 text-text-dark">Pertanyaan yang Sering Diajukan</h2>
           <p class="text-[16px] text-text-muted">
-            Masih ada hal yang ingin kamu ketahui? Berikut rangkuman jawaban seputar program belajar JagoKita.
+            Masih ada hal yang ingin kamu ketahui? Berikut rangkuman jawaban seputar program belajar Kitajago.
           </p>
         </div>
 
@@ -629,7 +629,7 @@
           <!-- FAQ 1 -->
           <div class="faq-item bg-white border border-border-light rounded-custom-md overflow-hidden transition-all duration-250 fade-up">
             <button aria-expanded="false" class="faq-header w-full text-left py-5 px-6 flex justify-between items-center font-heading text-[16px] font-bold text-text-dark cursor-pointer" type="button">
-              <span>Mengapa kelas pertama JagoKita adalah Matematika &amp; Numerasi?</span>
+              <span>Mengapa kelas pertama Kitajago adalah Matematika &amp; Numerasi?</span>
               <div class="faq-icon-cross w-5 h-5 relative shrink-0 transition-transform duration-300 before:content-[''] before:absolute before:bg-primary before:rounded-[2px] before:top-[9px] before:left-[2px] before:right-[2px] before:h-[2px] after:content-[''] after:absolute after:bg-primary after:rounded-[2px] after:left-[9px] after:top-[2px] after:bottom-[2px] after:w-[2px] after:transition-transform after:duration-300"></div>
             </button>
             <div class="faq-body max-h-0 overflow-hidden transition-all duration-350 px-6 text-text-body text-[14.5px] leading-[1.7]">
@@ -706,7 +706,7 @@
           <p class="text-[17px] text-white/[0.88] max-w-[620px] mx-auto mb-[34px]">
             Mulai perjalanan belajarmu dari fondasi Matematika &amp; Numerasi yang kuat bersama tutor berpengalaman. Kuota terbatas 50 peserta per batch.
           </p>
-          <a class="inline-flex items-center justify-center gap-2.5 py-4 px-9 text-[17px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20JagoKita,%20saya%20siap%20amankan%20kursi%20sekarang!" rel="noopener noreferrer" target="_blank">
+          <a class="inline-flex items-center justify-center gap-2.5 py-4 px-9 text-[17px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="https://wa.me/{{ config('app.whatsapp_number') }}?text=Halo%20Admin%20Kitajago,%20saya%20siap%20amankan%20kursi%20sekarang!" rel="noopener noreferrer" target="_blank">
             Amankan Kursimu Sekarang
           </a>
         </div>

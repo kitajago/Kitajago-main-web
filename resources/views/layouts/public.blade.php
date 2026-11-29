@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>{{ $title ?? 'JagoKita — Program Belajar Matematika & Numerasi Interaktif' }}</title>
-  <meta content="Program belajar Matematika &amp; Numerasi via webinar live dan private class intensif bersama JagoKita. Kuota terbatas 50 peserta per batch!" name="description"/>
+  <title>{{ $title ?? 'Kitajago — Program Belajar Matematika & Numerasi Interaktif' }}</title>
+  <meta content="Program belajar Matematika &amp; Numerasi via webinar live dan private class intensif bersama Kitajago. Kuota terbatas 50 peserta per batch!" name="description"/>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}"/>
@@ -111,10 +111,10 @@
        ========================================================================== -->
   <header class="sticky top-0 z-[1000] bg-white/95 backdrop-blur-[12px] border-b border-primary/[0.08] transition-shadow duration-300" id="navbar" x-data="{ confirmLogout: false }" x-on:keydown.escape.window="confirmLogout = false">
     <div class="w-full max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[78px]">
-      <!-- LOGO JAGOKITA -->
-      <a aria-label="JagoKita Beranda" class="flex items-center gap-3 font-extrabold text-[22px] text-primary no-underline" href="{{ route('landing') }}#hero">
-        <img src="{{ asset('images/logo.png') }}" alt="JagoKita" class="w-[42px] h-[42px] object-contain rounded-[10px] block">
-        <div class="tracking-[-0.5px]">Jago<span class="text-secondary-green">Kita</span></div>
+      <!-- LOGO KITAJAGO -->
+      <a aria-label="Kitajago Beranda" class="flex items-center gap-3 font-extrabold text-[22px] text-primary no-underline" href="{{ route('landing') }}#hero">
+        <img src="{{ asset('images/logo.png') }}" alt="Kitajago" class="w-[42px] h-[42px] object-contain rounded-[10px] block">
+        <div class="tracking-[-0.5px]">Kita<span class="text-secondary-green">jago</span></div>
       </a>
 
       <!-- Desktop Navigation Menu -->
@@ -247,8 +247,8 @@
         <!-- Kolom Brand -->
         <div>
           <div class="flex items-center gap-3 font-extrabold text-[22px] text-primary no-underline">
-            <img src="{{ asset('images/logo.png') }}" alt="JagoKita" class="w-[42px] h-[42px] object-contain rounded-[10px] block">
-            <div class="tracking-[-0.5px] text-white">Jago<span class="text-accent">Kita</span></div>
+            <img src="{{ asset('images/logo.png') }}" alt="Kitajago" class="w-[42px] h-[42px] object-contain rounded-[10px] block">
+            <div class="tracking-[-0.5px] text-white">Kita<span class="text-accent">jago</span></div>
           </div>
           <p class="text-[14px] text-white/70 mt-4 max-w-[320px] leading-[1.6]">
             Platform belajar terstruktur yang terus berkembang. Belajar sampai benar-benar jago, dimulai dari Matematika &amp; Numerasi.
@@ -284,7 +284,7 @@
         <div>
           <h4 class="text-white text-[16px] mb-5 font-bold">Informasi</h4>
           <ul class="list-none flex flex-col gap-3">
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#tentang">Mengenal JagoKita</a></li>
+            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#tentang">Mengenal Kitajago</a></li>
             <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#keunggulan">Keunggulan Kami</a></li>
             <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#jadwal">Jadwal &amp; Biaya Batch</a></li>
             <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#cara-daftar">Alur Pendaftaran</a></li>
@@ -305,7 +305,7 @@
       </div>
 
       <div class="border-t border-white/10 pt-[26px] text-center text-[13px] text-white/55">
-        <p>© {{ date('Y') }} JagoKita. Seluruh hak cipta dilindungi. Program Belajar Matematika &amp; Numerasi Terpercaya.</p>
+        <p>© {{ date('Y') }} Kitajago. Seluruh hak cipta dilindungi. Program Belajar Matematika &amp; Numerasi Terpercaya.</p>
       </div>
     </div>
   </footer>

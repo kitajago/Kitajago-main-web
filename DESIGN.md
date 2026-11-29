@@ -1,6 +1,6 @@
-# DESIGN.md — JagoKita
+# DESIGN.md — Kitajago
 
-Dokumen ini adalah acuan tetap untuk seluruh tampilan web JagoKita (landing page sekarang, platform belajar nanti). Semua keputusan warna, font, spasi, dan komponen di bawah ini **sudah ditetapkan**. Jangan menambah warna atau font di luar dokumen ini tanpa persetujuan tim.
+Dokumen ini adalah acuan tetap untuk seluruh tampilan web Kitajago (landing page sekarang, platform belajar nanti). Semua keputusan warna, font, spasi, dan komponen di bawah ini **sudah ditetapkan**. Jangan menambah warna atau font di luar dokumen ini tanpa persetujuan tim.
 
 ---
 
@@ -11,7 +11,7 @@ Dokumen ini adalah acuan tetap untuk seluruh tampilan web JagoKita (landing page
 | Produk | Platform kelas belajar. Program pertama: Matematika & Numerasi. Program lain (misalnya IT dan Robotik) ditambahkan bertahap |
 | Format kelas | Webinar, private class, offline course |
 | Audiens | Pelajar dan orang tua yang membayar program |
-| Tugas utama halaman | Membuat calon peserta paham bahwa JagoKita adalah tempat belajar berbagai kelas, lalu mendaftar ke kelas yang tersedia lewat WhatsApp admin |
+| Tugas utama halaman | Membuat calon peserta paham bahwa Kitajago adalah tempat belajar berbagai kelas, lalu mendaftar ke kelas yang tersedia lewat WhatsApp admin |
 | Kesan yang dicari | Cerdas, tepercaya, bersemangat, tidak kaku, dan terasa bisa terus bertumbuh |
 | Prinsip posisi | Brand dan desain **tidak terikat ke satu mata pelajaran**. Matematika & Numerasi hanyalah kelas pertama, bukan identitas brand |
 | Bahasa | Indonesia, santai tapi rapi. Kalimat aktif, huruf kapital hanya di awal kalimat |
@@ -22,7 +22,7 @@ Dokumen ini adalah acuan tetap untuk seluruh tampilan web JagoKita (landing page
 
 ## 2. Warna
 
-Sumber: Brief Pattern logo JagoKita.
+Sumber: Brief Pattern logo Kitajago.
 
 ### 2.1 Palet inti
 
@@ -112,7 +112,7 @@ Gunakan `clamp()` agar menyesuaikan layar.
 
 ## 4. Logo
 
-- Bentuk: kotak biru (`#03359a`) sudut membulat dengan huruf **K** bergaya sudut tajam berwarna lime (`#97de2e`) dan putih, disertai tulisan "JagoKita" di sebelahnya.
+- Bentuk: kotak biru (`#03359a`) sudut membulat dengan huruf **K** bergaya sudut tajam berwarna lime (`#97de2e`) dan putih, disertai tulisan "Kitajago" di sebelahnya.
 - **Pakai file logo asli** yang diekspor dari Canva (SVG/PNG transparan). Sementara file belum ada, pakai placeholder dan beri komentar `<!-- GANTI DENGAN LOGO ASLI -->`.
 - Ruang bebas di sekeliling logo minimal setinggi huruf K.
 - Tinggi minimum: 32px (navbar), 40px (footer).
@@ -190,7 +190,7 @@ Wireframe hero (desktop):
 
 ```
 ┌───────────────────────────────────────────────────────┐
-│ [K] JagoKita   Program  Keunggulan  Jadwal  FAQ  [Daftar] │
+│ [K] Kitajago   Program  Keunggulan  Jadwal  FAQ  [Daftar] │
 ├───────────────────────────────────────────────────────┤
 │  (latar biru + grid petak halus)                      │
 │                                                       │
@@ -367,7 +367,7 @@ Prinsip: **sedikit, jelas, berguna.**
 ## 10. Gaya Penulisan
 
 - Sapaan: "kamu". Kalimat pendek, kata kerja aktif.
-- Tulis JagoKita sebagai tempat kelas, bukan "bimbel Matematika". Sebut Matematika & Numerasi sebagai **kelas pertama**, dan jangan menjanjikan kelas baru dengan tanggal sebelum tim memastikan.
+- Tulis Kitajago sebagai tempat kelas, bukan "bimbel Matematika". Sebut Matematika & Numerasi sebagai **kelas pertama**, dan jangan menjanjikan kelas baru dengan tanggal sebelum tim memastikan.
 - Sebut manfaat yang dimengerti pelajar dan orang tua, bukan istilah teknis ("belajar dua kali seminggu", bukan "sesi sinkron").
 - Nama aksi konsisten: tombol "Daftar webinar" menghasilkan halaman/pesan "Pendaftaran webinar".
 - Jangan mengarang harga, tanggal, atau testimoni. Semua data belum final memakai placeholder `[ ... ]`.
@@ -439,7 +439,7 @@ Prinsip: **sedikit, jelas, berguna.**
 ## 12. Checklist sebelum rilis
 
 - [ ] Hanya memakai 5 warna inti dan turunannya
-- [ ] Tidak ada teks atau visual yang menyiratkan JagoKita hanya untuk Matematika (kecuali di dalam kartu/halaman kelas Matematika)
+- [ ] Tidak ada teks atau visual yang menyiratkan Kitajago hanya untuk Matematika (kecuali di dalam kartu/halaman kelas Matematika)
 - [ ] Menambah kelas baru cukup dengan menambah satu kartu, tanpa mengubah layout
 - [ ] Heading Montserrat, teks lain Poppins, Times New Roman hanya di testimoni
 - [ ] Logo asli sudah menggantikan placeholder
@@ -468,11 +468,11 @@ Prinsip: **sedikit, jelas, berguna.**
 
 ## 14. Skalabilitas: menambah kelas baru
 
-JagoKita akan bertambah kelas seiring berjalan. Aturan agar desain tidak perlu diubah:
+Kitajago akan bertambah kelas seiring berjalan. Aturan agar desain tidak perlu diubah:
 
 1. **Dua sumbu yang terpisah.** *Kelas* (Matematika & Numerasi, IT, Robotik, ...) dan *Format* (webinar, private class, offline course). Jangan menggabungkannya di navigasi atau judul.
 2. **Navigasi.** Menu utama memakai label umum: Kelas, Keunggulan, Jadwal, Cara daftar, FAQ. Ganti label "Program" menjadi "Kelas" jika dipakai di navbar.
 3. **Satu kelas, satu data.** Setiap kelas punya: nama, ikon, deskripsi singkat, format yang tersedia, status, harga, jadwal batch, tautan daftar. Struktur ini sama untuk semua kelas, sehingga bisa dibuat dari satu array data di kode.
 4. **Halaman detail kelas (tahap berikutnya).** Pola: hero kelas, kurikulum, jadwal dan harga, FAQ kelas. Memakai komponen yang sudah ada di dokumen ini.
 5. **Warna tetap.** Kelas baru tidak mendapat warna baru. Pembeda hanya ikon dan simbol dekorasi (lihat 6.3).
-6. **Bagian yang spesifik Matematika** (statistik "4 bulan", "50 kuota", timeline 60/30 menit, jadwal batch) hanya tampil di dalam bagian kelas Matematika & Numerasi. Jangan ditaruh sebagai klaim umum untuk seluruh JagoKita.
+6. **Bagian yang spesifik Matematika** (statistik "4 bulan", "50 kuota", timeline 60/30 menit, jadwal batch) hanya tampil di dalam bagian kelas Matematika & Numerasi. Jangan ditaruh sebagai klaim umum untuk seluruh Kitajago.
