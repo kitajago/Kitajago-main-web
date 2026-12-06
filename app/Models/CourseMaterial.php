@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'batch_id',
@@ -26,6 +28,45 @@ class CourseMaterial extends Model
 {
     /** @use HasFactory<CourseMaterialFactory> */
     use HasFactory;
+
+    /** @param array<string, mixed> $attributes */
+    public function submitForReview(array $attributes, ?UploadedFile $file): void
+    {
+        $oldPath = $this->file_path;
+        if ($file) {
+            $attributes['file_path'] = $file->store('course-materials', 'local');
+            if (! $attributes['file_path']) {
+                throw new \RuntimeException('Penyimpanan berkas gagal.');
+            }
+            $attributes['file_name'] = $file->getClientOriginalName();
+            $attributes['file_size'] = number_format($file->getSize() / 1024, 1, ',', '.').' KB';
+        }
+        try {
+            $this->fill([...$attributes, 'status' => 'pending', 'curator_notes' => null])->saveOrFail();
+        } catch (\Throwable $error) {
+            if ($file) {
+                Storage::disk('local')->delete($attributes['file_path']);
+            }
+            throw $error;
+        }
+        if ($file && $oldPath) {
+            Storage::disk('local')->delete($oldPath);
+        }
+    }
+
+    protected static function booted(): void
+    {
+        static::deleted(function (self $material) {
+            if ($material->file_path) {
+                Storage::disk('local')->delete($material->file_path);
+            }
+        });
+    }
+
+    public function hasStoredFile(): bool
+    {
+        return filled($this->file_path) && Storage::disk('local')->exists($this->file_path);
+    }
 
     public function batch(): BelongsTo
     {

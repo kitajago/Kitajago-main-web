@@ -93,9 +93,8 @@ class History extends Component
                 }
             }
 
-            $rate = $completedSessions > 0
-                ? (int) round(($hadirCount / $completedSessions) * 100)
-                : 100;
+            $recorded = $hadirCount + $izinCount + $sakitCount + $alpaCount;
+            $rate = $recorded > 0 ? (int) round($hadirCount / $recorded * 100) : null;
 
             $studentStats[$student->id] = [
                 'hadir' => $hadirCount,
@@ -119,7 +118,7 @@ class History extends Component
 
         if ($this->thresholdFilter === 'eligible') {
             $filteredStudents = $filteredStudents->filter(function ($s) use ($studentStats) {
-                return ($studentStats[$s->id]['rate'] ?? 100) >= 80;
+                return ($studentStats[$s->id]['rate'] ?? -1) >= 80;
             });
         } elseif ($this->thresholdFilter === 'warning') {
             $filteredStudents = $filteredStudents->filter(function ($s) use ($studentStats) {
@@ -130,18 +129,15 @@ class History extends Component
         // Summary calculations
         $totalStudentsCount = $students->count();
         $warningStudentsCount = 0;
-        $totalRateSum = 0;
 
         foreach ($studentStats as $stat) {
-            if ($stat['rate'] < 80) {
+            if ($stat['rate'] !== null && $stat['rate'] < 80) {
                 $warningStudentsCount++;
             }
-            $totalRateSum += $stat['rate'];
         }
 
-        $overallAverageRate = $totalStudentsCount > 0
-            ? round($totalRateSum / $totalStudentsCount, 1)
-            : 0;
+        $rates = collect($studentStats)->pluck('rate')->filter(fn ($rate) => $rate !== null);
+        $overallAverageRate = $rates->isEmpty() ? null : round($rates->avg(), 1);
 
         return view('livewire.features.teacher.attendance.history', [
             'batches' => $batches,

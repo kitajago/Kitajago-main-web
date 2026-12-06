@@ -2,14 +2,6 @@
 
 namespace App\Livewire\Features\Admin\Course;
 
-use Livewire\Component;
+use App\Livewire\Features\Operator\Class\Index as ManageCourse;
 
-class Index extends Component
-{
-    public function render()
-    {
-        return view('livewire.features.admin.course.index')->layout('layouts.admin', [
-            'title' => 'Kelola Course | Kitajago Admin',
-        ]);
-    }
-}
+class Index extends ManageCourse {}

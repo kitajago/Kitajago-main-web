@@ -109,7 +109,7 @@
             <label class="flex items-start gap-space-xs cursor-pointer select-none">
                 <input class="w-4 h-4 mt-0.5 rounded text-jk-blue bg-surface-container-lowest focus:ring-jk-blue accent-jk-blue cursor-pointer" id="terms" name="terms" type="checkbox"
                     wire:model="terms" />
-                <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi yang berlaku.</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Saya menyetujui pendaftaran akun peserta Kitajago.</span>
             </label>
             @error('terms') <p data-swal-validation hidden style="display: none" class="font-label-sm text-label-sm text-error mt-1">{{ $message }}</p> @enderror
         </div>
@@ -121,7 +121,8 @@
             <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
         </button>
     </form>
-    <!-- Divider Atau -->
+    @if(config('services.google.client_id') && config('services.google.client_secret') && !session('login_challenge'))
+        <!-- Divider Atau -->
     <div class="relative flex items-center justify-center my-0.5">
         <div class="w-full h-px bg-surface-container-high"></div>
         <span class="absolute bg-jk-white px-space-sm font-label-sm text-label-sm text-outline tracking-wide">
@@ -129,9 +130,9 @@
         </span>
     </div>
     <!-- Tombol Google Register -->
-    <button
+    <a href="{{ route('google.start') }}"
         class="w-full h-12 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-sm hover:bg-surface-container-low transition-all"
-        style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" type="button">
+        style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" >
         <svg class="w-5 h-5" viewbox="0 0 24 24">
             <path
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -147,7 +148,8 @@
                 fill="#EA4335"></path>
         </svg>
         <span>Daftar dengan Akun Google</span>
-    </button>
+    </a>
+        @endif
     <!-- Tautan Login -->
     <div class="text-center pt-1">
         <p class="font-body-md text-body-md text-on-surface-variant">
@@ -166,11 +168,11 @@
             <span class="font-label-sm text-label-sm text-on-surface">Butuh bantuan
                 daftar?</span>
         </div>
-        <a class="font-label-sm text-label-sm text-jk-blue font-semibold hover:text-jk-navy flex items-center gap-1 transition-colors"
+        @if(config('app.whatsapp_number'))<a class="font-label-sm text-label-sm text-jk-blue font-semibold hover:text-jk-navy flex items-center gap-1 transition-colors"
             href="https://wa.me/{{ config('app.whatsapp_number') }}" rel="noopener noreferrer" target="_blank">
             <span>Hubungi WA Admin</span>
             <span class="material-symbols-outlined text-[14px]">open_in_new</span>
-        </a>
+        </a>@endif
     </div>
     <script>
         // Toggle visibility untuk kedua field password

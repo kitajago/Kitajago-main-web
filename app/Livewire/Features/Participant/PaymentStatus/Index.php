@@ -2,14 +2,6 @@
 
 namespace App\Livewire\Features\Participant\PaymentStatus;
 
-use Livewire\Component;
+use App\Livewire\Features\Participant\Order\Show;
 
-class Index extends Component
-{
-    public function render()
-    {
-        return view('livewire.features.participant.payment-status.index')->layout('layouts.participant', [
-            'title' => 'Status Pembayaran | Kitajago',
-        ]);
-    }
-}
+class Index extends Show {}

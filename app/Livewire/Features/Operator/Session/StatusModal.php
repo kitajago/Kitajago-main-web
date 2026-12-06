@@ -14,11 +14,11 @@ class StatusModal extends Component
 
     public string $statusNote = '';
 
-    public bool $confirmHostClosed = true;
+    public bool $confirmHostClosed = false;
 
-    public bool $confirmMaterialFinished = true;
+    public bool $confirmMaterialFinished = false;
 
-    public bool $confirmAttendanceNotified = true;
+    public bool $confirmAttendanceNotified = false;
 
     public function mount(): void
     {
@@ -50,11 +50,18 @@ class StatusModal extends Component
     public function confirmUpdate(): void
     {
         if (! $this->sessionId) {
-            $this->redirect(route('operator.session.index'), navigate: true);
+            $this->redirect(route(auth()->user()->managementRoute('session.index')), navigate: true);
 
             return;
         }
 
+        $this->validate([
+            'targetStatus' => ['required', 'in:scheduled,ongoing,completed,cancelled'],
+            'statusNote' => ['nullable', 'string', 'max:2000'],
+            'confirmHostClosed' => ['accepted_if:targetStatus,completed'],
+            'confirmMaterialFinished' => ['accepted_if:targetStatus,completed'],
+            'confirmAttendanceNotified' => ['accepted_if:targetStatus,completed'],
+        ]);
         $session = CourseSession::find($this->sessionId);
         if ($session) {
             $notes = $session->internal_notes ?? '';
@@ -72,12 +79,12 @@ class StatusModal extends Component
             session()->flash('message', "Status sesi \"{$session->title}\" berhasil diperbarui menjadi {$session->statusLabel()}.");
         }
 
-        $this->redirect(route('operator.session.index'), navigate: true);
+        $this->redirect(route(auth()->user()->managementRoute('session.index')), navigate: true);
     }
 
     public function cancel(): void
     {
-        $this->redirect(route('operator.session.index'), navigate: true);
+        $this->redirect(route(auth()->user()->managementRoute('session.index')), navigate: true);
     }
 
     public function render(): View
@@ -86,7 +93,7 @@ class StatusModal extends Component
 
         return view('livewire.features.operator.session.status-modal', [
             'session' => $session,
-        ])->layout('layouts.operator', [
+        ])->layout('layouts.'.auth()->user()->role, [
             'title' => 'Update Status Sesi | Kitajago',
             'headerTitle' => 'Update Status Sesi Webinar',
         ]);

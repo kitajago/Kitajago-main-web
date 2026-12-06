@@ -74,7 +74,7 @@
                             <span class="material-symbols-outlined text-[20px] text-jk-navy mt-0.5">group</span>
                             <div class="flex flex-col">
                                 <span class="font-label-sm text-xs text-on-surface-variant">Total Peserta</span>
-                                <span class="font-label-md text-sm text-on-surface font-semibold">{{ $batch->quota }} Siswa Kuota</span>
+                                <span class="font-label-md text-sm text-on-surface font-semibold">{{ $batch->students->count() }} dari {{ $batch->quota }} kursi</span>
                             </div>
                         </div>
                         <div class="flex items-start gap-space-xs">
@@ -105,7 +105,7 @@
                                 @if($nextSession)
                                     Sesi {{ $nextSession->session_number }}: {{ $nextSession->date ? $nextSession->date->format('d M') : '' }} ({{ substr((string)$nextSession->start_time, 0, 5) }} WIB)
                                 @else
-                                    Tautan Zoom Terkoneksi
+                                    Tautan Zoom tersedia
                                 @endif
                             </span>
                         </div>
@@ -143,7 +143,7 @@
             <button wire:click="switchTab('tab-peserta')" type="button" class="px-space-md py-2 rounded-lg font-label-md text-xs font-medium transition-all whitespace-nowrap flex items-center gap-space-xs {{ $activeTab === 'tab-peserta' ? 'bg-jk-blue text-jk-white shadow-sm font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high' }}">
                 <span class="material-symbols-outlined text-[18px]">school</span>
                 <span>Peserta</span>
-                <span class="text-xs px-2 py-0.5 rounded-full {{ $activeTab === 'tab-peserta' ? 'bg-white/20 text-white' : 'bg-surface-container-high text-on-surface' }}">{{ $batch->quota }}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full {{ $activeTab === 'tab-peserta' ? 'bg-white/20 text-white' : 'bg-surface-container-high text-on-surface' }}">{{ $batch->students->count() }}</span>
             </button>
         </div>
 
@@ -165,9 +165,9 @@
                                 <span class="font-label-sm text-xs text-on-surface-variant">Siswa Terdaftar</span>
                             </div>
                             <div class="w-full bg-surface-container-high h-1.5 rounded-full mt-space-xs overflow-hidden">
-                                <div class="bg-jk-blue h-full rounded-full" style="width: 100%"></div>
+                                <div class="bg-jk-blue h-full rounded-full" style="width: {{ min(100, round($batch->students->count() * 100 / max(1, $batch->quota))) }}%"></div>
                             </div>
-                            <span class="font-label-sm text-[11px] text-jk-green font-semibold mt-1.5 inline-block">100% Kuota Maksimal Terisi</span>
+                            <span class="font-label-sm text-[11px] text-jk-green font-semibold mt-1.5 inline-block">{{ $batch->students->count() }} kursi terisi</span>
                         </div>
                     </div>
 
@@ -430,9 +430,10 @@
 
                             <div class="flex items-center justify-between pt-2 border-t border-surface-container-high text-xs">
                                 <span class="text-on-surface-variant font-medium text-[11px]">
-                                    {{ $material->file_size ?: 'Tautan Eksternal' }}
+                                    {{ $material->hasStoredFile() ? $material->file_size : ($material->external_link ? 'Tautan eksternal' : 'Perlu unggah ulang') }}
                                 </span>
                                 <div class="flex items-center gap-1">
+                                    @if($material->hasStoredFile())<a href="{{ route('learning.material', $material) }}">Unduh</a>@endif
                                     @if($material->external_link)
                                         <a href="{{ $material->external_link }}" target="_blank" rel="noopener" class="p-1 rounded hover:bg-surface-container text-jk-blue no-underline" title="Buka Tautan">
                                             <span class="material-symbols-outlined text-[16px]">open_in_new</span>
@@ -480,7 +481,12 @@
                     </a>
                 </div>
             </div>
-        @endif
+            <section class="rounded-xl bg-white p-5"><h3 class="font-bold">Daftar peserta</h3>
+        @forelse($batch->students as $student)<form class="flex flex-wrap items-center gap-3 py-2" wire:key="student-{{ $student->id }}" wire:submit="saveScore({{ $student->id }})"><span>{{ $student->name }} · {{ $student->email }} · Nilai: {{ $student->pivot->final_score ?? 'Belum dinilai' }}</span>
+        <label>Nilai akhir<input class="ml-2 w-20 rounded border p-1" type="number" min="0" max="100" wire:model="scores.{{ $student->id }}" required></label><button class="text-jk-blue">Simpan</button></form>@empty <p>Belum ada peserta terdaftar.</p>@endforelse
+    </section>
+    <livewire:batch-news :batch="$batch"/>
+    @endif
 
         <!-- MODAL: TAMBAH / EDIT SESI PEMBELAJARAN (Teacher) -->
         @if($showSessionModal)
@@ -621,7 +627,9 @@
                         </div>
 
                         <div class="flex flex-col gap-1.5">
-                            <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan / Link Berkas Eksternal (Opsional)</label>
+                            <label class="block font-semibold">Berkas materi (maks. 12 MB)<input wire:model="file" type="file" class="block w-full py-2"></label>
+            @error('file')<span role="alert">{{ $message }}</span>@enderror
+            <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan / Link Berkas Eksternal (Opsional)</label>
                             <input wire:model="materialLink" type="text" placeholder="https://drive.google.com/... atau tautan materi" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
                             @error('materialLink') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                         </div>

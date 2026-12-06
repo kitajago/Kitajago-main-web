@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\BatchFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'status',
     'zoom_link',
     'schedule_info',
-    'description',
+    'description', 'price', 'group_url', 'operator_id',
 ])]
 class Batch extends Model
 {
@@ -41,6 +42,38 @@ class Batch extends Model
         ];
     }
 
+    public function scopeOpenForEnrollment(Builder $query): Builder
+    {
+        return $query->whereIn('status', ['upcoming', 'active'])
+            ->where(fn ($q) => $q->whereNull('end_date')->orWhereDate('end_date', '>=', now('Asia/Jakarta')->toDateString()))
+            ->whereHas('course', fn ($q) => $q->where('status', 'active'));
+    }
+
+    public function isOpenForEnrollment(): bool
+    {
+        return in_array($this->status, ['upcoming', 'active'], true)
+            && (! $this->end_date || $this->end_date->toDateString() >= now('Asia/Jakarta')->toDateString())
+            && $this->course->status === 'active';
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function availableSeats(): int
+    {
+        $enrolled = $this->students_count ?? $this->students()->count();
+        $reserved = $this->reserved_count ?? $this->orders()->pending()->count();
+
+        return max(0, $this->quota - $enrolled - $reserved);
+    }
+
+    public function fee(): int
+    {
+        return (int) ($this->price ?? $this->course->price);
+    }
+
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);
@@ -49,6 +82,11 @@ class Batch extends Model
     public function teacher(): BelongsTo
     {
         return $this->belongsTo(User::class, 'teacher_id');
+    }
+
+    public function operator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'operator_id');
     }
 
     public function creator(): BelongsTo
@@ -69,7 +107,7 @@ class Batch extends Model
     public function students(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'batch_students')
-            ->withPivot(['student_id_number', 'status'])
+            ->withPivot(['student_id_number', 'status', 'final_score', 'testimonial', 'testimonial_published_at'])
             ->withTimestamps();
     }
 

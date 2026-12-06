@@ -3,11 +3,11 @@
 
         {{-- Breadcrumb --}}
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 pt-2">
-            <a wire:navigate href="{{ route('operator.dashboard') }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('dashboard')) }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
                 Beranda
             </a>
             <span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
-            <a wire:navigate href="{{ route('operator.batch.index') }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.index')) }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
                 Batch Ditugaskan
             </a>
             <span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
@@ -23,12 +23,12 @@
                 </p>
             </div>
             <div class="flex items-center gap-2 self-start sm:self-auto">
-                <a wire:navigate href="{{ route('operator.batch.show', $batch) }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.show'), $batch) }}"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-blue font-label-md text-[13px] font-semibold transition-all">
                     <span class="material-symbols-outlined text-[18px]">visibility</span>
                     <span>Lihat Detail</span>
                 </a>
-                <a wire:navigate href="{{ route('operator.batch.index') }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.index')) }}"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-[13px] font-semibold transition-all">
                     <span class="material-symbols-outlined text-[18px]">arrow_back</span>
                     <span>Kembali</span>
@@ -38,6 +38,13 @@
 
         {{-- Form Card --}}
         <form wire:submit="update" class="rounded-[24px] bg-surface-container-lowest shadow-sm p-6 sm:p-8 flex flex-col gap-6">
+            <div class="grid gap-4 md:grid-cols-3">
+                <label>Operator teknis<select wire:model="operatorId" class="block w-full rounded-xl border p-2"><option value="">Belum ditugaskan</option>@foreach($this->operators as $operator)<option value="{{ $operator->id }}">{{ $operator->name }}</option>@endforeach</select></label>
+                <label>Harga khusus batch (Rp)<input wire:model="price" type="number" min="0" placeholder="Ikuti harga program" class="block w-full rounded-xl border p-2"></label>
+                <label>Tautan grup siswa<input wire:model="groupUrl" type="url" class="block w-full rounded-xl border p-2"></label>
+            </div>
+            @if ($errors->any())<p role="alert">{{ $errors->first() }}</p>@endif
+
 
             {{-- Section 1: Kelas & Identitas Batch --}}
             <div class="flex flex-col gap-4">
@@ -226,7 +233,7 @@
 
             {{-- Form Footer Actions --}}
             <div class="pt-4 border-t border-surface-container flex items-center justify-end gap-3">
-                <a wire:navigate href="{{ route('operator.batch.index') }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.index')) }}"
                    class="px-6 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-[14px] font-semibold transition-all">
                     Batal
                 </a>

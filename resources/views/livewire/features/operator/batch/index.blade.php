@@ -1,4 +1,5 @@
 <div class="flex flex-col w-full">
+    @if(session('error'))<p role="alert" class="rounded-xl bg-error-container p-3">{{ session('error') }}</p>@endif
     {{-- Main Container --}}
     <div class="w-full max-w-[1160px] mx-auto flex flex-col gap-6">
 
@@ -23,7 +24,7 @@
             </div>
             <div class="flex items-center gap-3 self-start md:self-auto">
                 <a wire:navigate
-                   href="{{ route('operator.batch.create') }}"
+                   href="{{ route(auth()->user()->managementRoute('batch.create')) }}"
                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md font-semibold text-[14px] transition-all shadow-sm">
                     <span class="material-symbols-outlined text-[20px]">add</span>
                     <span>Tambah Batch</span>
@@ -133,7 +134,7 @@
                     Belum ada batch pembelajaran dengan kriteria yang Anda cari. Anda dapat mereset filter atau membuat batch baru.
                 </p>
                 <a wire:navigate
-                   href="{{ route('operator.batch.create') }}"
+                   href="{{ route(auth()->user()->managementRoute('batch.create')) }}"
                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md font-semibold text-[13px] transition-all shadow-sm">
                     <span class="material-symbols-outlined text-[18px]">add</span>
                     <span>Tambah Batch Baru</span>
@@ -171,7 +172,7 @@
                             {{-- Title & Batch Code --}}
                             <div>
                                 <h3 class="font-headline-sm text-jk-blue group-hover:text-primary transition-colors text-[20px] leading-tight">
-                                    <a wire:navigate href="{{ route('operator.batch.show', $batch) }}">
+                                    <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.show'), $batch) }}">
                                         {{ $batch->name }}
                                     </a>
                                 </h3>
@@ -241,12 +242,12 @@
                         {{-- Card Footer Actions --}}
                         <div class="flex items-center gap-2.5 pt-5 mt-4 border-t border-surface-container">
                             <a wire:navigate
-                               href="{{ route('operator.batch.show', $batch) }}"
+                               href="{{ route(auth()->user()->managementRoute('batch.show'), $batch) }}"
                                class="flex-1 h-11 rounded-xl bg-jk-blue hover:bg-jk-navy text-jk-white flex items-center justify-center font-label-md font-semibold text-[13px] transition-all shadow-sm">
                                 <span>Lihat Batch</span>
                             </a>
                             <a wire:navigate
-                               href="{{ route('operator.batch.edit', $batch) }}"
+                               href="{{ route(auth()->user()->managementRoute('batch.edit'), $batch) }}"
                                class="h-11 px-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-blue flex items-center justify-center transition-all"
                                title="Edit Batch">
                                 <span class="material-symbols-outlined text-[18px]">edit</span>

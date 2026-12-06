@@ -5,11 +5,18 @@ namespace App\Livewire\Features\Teacher\Batch;
 use App\Models\Batch;
 use App\Models\CourseMaterial;
 use App\Models\CourseSession;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 class Show extends Component
 {
+    use WithFileUploads;
+
+    public ?TemporaryUploadedFile $file = null;
+
     public ?Batch $batch = null;
 
     public string $activeTab = 'tab-ringkasan';
@@ -52,8 +59,6 @@ class Show extends Component
 
     public ?string $materialLink = '';
 
-    public ?string $materialFileName = '';
-
     // Delete Modals
     public bool $showDeleteSessionModal = false;
 
@@ -92,16 +97,35 @@ class Show extends Component
         $this->loadBatchRelations();
     }
 
+    public function hydrate(): void
+    {
+        if ($this->batch) {
+            abort_unless($this->batch->teacher_id === auth()->id(), 403);
+        }
+    }
+
     protected function loadBatchRelations(): void
     {
         $this->batch->load([
             'course',
-            'creator',
+            'creator', 'students',
             'materials.session',
             'sessions' => function ($q) {
                 $q->orderBy('session_number')->orderBy('date')->orderBy('start_time');
             },
         ]);
+    }
+
+    public array $scores = [];
+
+    public function saveScore(int $studentId): void
+    {
+        abort_unless($this->batch->fresh()->teacher_id === auth()->id(), 403);
+        $this->validate(["scores.$studentId" => ['required', 'integer', 'between:0,100']]);
+        abort_unless($this->batch->students()->whereKey($studentId)->exists(), 404);
+        $this->batch->students()->updateExistingPivot($studentId, ['final_score' => $this->scores[$studentId]]);
+        $this->loadBatchRelations();
+        $this->feedbackMessage = 'Nilai akhir peserta tersimpan.';
     }
 
     public function switchTab(string $tab): void
@@ -151,13 +175,14 @@ class Show extends Component
 
     public function saveSession(): void
     {
+        abort_unless($this->batch->fresh()->teacher_id === auth()->id(), 403);
         $this->validate([
             'sessionTitle' => ['required', 'string', 'max:255'],
             'sessionNumber' => ['required', 'integer', 'min:1', 'max:99'],
             'sessionDate' => ['required', 'date'],
-            'sessionStartTime' => ['required'],
-            'sessionEndTime' => ['required'],
-            'sessionZoomLink' => ['nullable', 'url', 'max:255'],
+            'sessionStartTime' => ['required', 'date_format:H:i'],
+            'sessionEndTime' => ['required', 'date_format:H:i', 'after:sessionStartTime'],
+            'sessionZoomLink' => ['nullable', 'url:http,https', 'max:255'],
             'sessionMeetingId' => ['nullable', 'string', 'max:100'],
             'sessionPasscode' => ['nullable', 'string', 'max:100'],
             'sessionDescription' => ['nullable', 'string', 'max:1000'],
@@ -233,7 +258,7 @@ class Show extends Component
         $this->materialSessionId = $this->batch->sessions->first()?->id;
         $this->materialDescription = '';
         $this->materialLink = '';
-        $this->materialFileName = 'Modul-'.slugify_text($this->batch->name).'.pdf';
+        $this->reset('file');
         $this->showMaterialModal = true;
     }
 
@@ -245,13 +270,14 @@ class Show extends Component
 
     public function saveMaterial(): void
     {
+        abort_unless($this->batch->fresh()->teacher_id === auth()->id(), 403);
         $this->validate([
             'materialTitle' => ['required', 'string', 'max:255'],
             'materialType' => ['required', 'in:document,slide,video,code,worksheet'],
-            'materialSessionId' => ['nullable', 'exists:course_sessions,id'],
+            'materialSessionId' => ['nullable', Rule::exists('course_sessions', 'id')->where('batch_id', $this->batch->id)],
             'materialDescription' => ['nullable', 'string', 'max:1000'],
-            'materialLink' => ['nullable', 'url', 'max:255'],
-            'materialFileName' => ['nullable', 'string', 'max:255'],
+            'materialLink' => ['required_without:file', 'nullable', 'url:http,https', 'max:255'],
+            'file' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,zip,mp4,xlsx,png,jpg', 'max:12288'],
         ], [
             'materialTitle.required' => 'Judul modul atau materi ajar wajib diisi.',
             'materialType.required' => 'Tipe format materi wajib dipilih.',
@@ -264,14 +290,10 @@ class Show extends Component
             'title' => $this->materialTitle,
             'type' => $this->materialType,
             'description' => $this->materialDescription ?: null,
-            'file_name' => $this->materialFileName ?: 'Modul-Ajar.pdf',
-            'file_size' => '3.8 MB',
             'external_link' => $this->materialLink ?: null,
-            'status' => 'approved',
-            'curator_notes' => 'Diunggah langsung oleh guru pengampu.',
         ];
 
-        CourseMaterial::create($data);
+        (new CourseMaterial)->submitForReview($data, $this->file);
         $this->feedbackMessage = "Materi \"{$this->materialTitle}\" berhasil ditambahkan ke modul batch.";
         $this->closeMaterialModal();
         $this->loadBatchRelations();
@@ -328,12 +350,5 @@ class Show extends Component
             'title' => ($batch ? $batch->name : 'Detail Batch').' | Kitajago',
             'headerTitle' => 'Detail Batch: '.($course?->name ?? 'Program'),
         ]);
-    }
-}
-
-if (! function_exists('App\Livewire\Features\Teacher\Batch\slugify_text')) {
-    function slugify_text(string $text): string
-    {
-        return strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $text), '-'));
     }
 }

@@ -133,8 +133,8 @@
         };
     </script>
     <title>{{ $title ?? "Kitajago" }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}"/>
-    <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}"/>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}"/>
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}"/>
     @livewireStyles
 </head>
 <body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col justify-between antialiased">

@@ -14,13 +14,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            UserSeeder::class,
-            CourseSeeder::class,
-            BatchSeeder::class,
-            CourseSessionSeeder::class,
-            CourseMaterialSeeder::class,
-            AttendanceSeeder::class,
-        ]);
+        $this->command?->info('Gunakan kitajago:admin untuk membuat admin pertama. Data demo tersedia terpisah melalui DemoSeeder.');
     }
 }

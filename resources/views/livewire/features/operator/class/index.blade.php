@@ -1,4 +1,5 @@
 <div class="flex flex-col w-full">
+    @if(session('error'))<p role="alert" class="rounded-xl bg-error-container p-3">{{ session('error') }}</p>@endif
     {{-- Main Container --}}
     <div class="w-full max-w-[1160px] mx-auto flex flex-col gap-6">
 
@@ -22,8 +23,9 @@
                 </p>
             </div>
             <div class="flex items-center gap-3 self-start md:self-auto">
+                <button wire:click="export" class="font-semibold text-jk-blue">Ekspor CSV</button>
                 <a wire:navigate
-                   href="{{ route('operator.class.create') }}"
+                   href="{{ route(auth()->user()->managementRoute('class.create')) }}"
                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md font-semibold text-[14px] transition-all shadow-sm">
                     <span class="material-symbols-outlined text-[20px]">add</span>
                     <span>Tambah Kelas</span>
@@ -116,7 +118,7 @@
                         Belum ada kelas yang terdaftar sesuai filter atau pencarian Anda. Silakan tambah kelas baru untuk memulai.
                     </p>
                     <a wire:navigate
-                       href="{{ route('operator.class.create') }}"
+                       href="{{ route(auth()->user()->managementRoute('class.create')) }}"
                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md font-semibold text-[13px] transition-all shadow-sm">
                         <span class="material-symbols-outlined text-[18px]">add</span>
                         <span>Tambah Kelas Baru</span>
@@ -142,7 +144,7 @@
                                     <td class="px-6 py-4">
                                         <div class="flex flex-col gap-0.5">
                                             <a wire:navigate
-                                               href="{{ route('operator.class.show', $course) }}"
+                                               href="{{ route(auth()->user()->managementRoute('class.show'), $course) }}"
                                                class="font-label-md text-on-surface hover:text-jk-blue font-semibold text-[14px] transition-colors leading-tight">
                                                 {{ $course->name }}
                                             </a>
@@ -195,19 +197,20 @@
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex items-center justify-end gap-1.5">
                                             <a wire:navigate
-                                               href="{{ route('operator.class.show', $course) }}"
+                                               href="{{ route(auth()->user()->managementRoute('class.show'), $course) }}"
                                                class="h-8 px-2.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-jk-blue hover:text-jk-white font-label-sm text-[12px] font-semibold transition-all inline-flex items-center gap-1"
                                                title="Lihat Detail">
                                                 <span class="material-symbols-outlined text-[16px]">visibility</span>
                                                 <span class="hidden sm:inline">Detail</span>
                                             </a>
                                             <a wire:navigate
-                                               href="{{ route('operator.class.edit', $course) }}"
+                                               href="{{ route(auth()->user()->managementRoute('class.edit'), $course) }}"
                                                class="h-8 px-2.5 rounded-lg bg-jk-blue-08 text-jk-blue hover:bg-jk-blue hover:text-jk-white font-label-sm text-[12px] font-semibold transition-all inline-flex items-center gap-1"
                                                title="Edit Kelas">
                                                 <span class="material-symbols-outlined text-[16px]">edit</span>
                                                 <span class="hidden sm:inline">Edit</span>
                                             </a>
+                                            <button class="text-jk-blue" wire:click="duplicate({{ $course->id }})">Duplikat</button>
                                             <button wire:click="confirmDelete({{ $course->id }})"
                                                     type="button"
                                                     class="h-8 px-2.5 rounded-lg bg-surface-container text-on-surface-variant hover:bg-error-container hover:text-error font-label-sm text-[12px] transition-all inline-flex items-center"

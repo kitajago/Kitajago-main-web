@@ -14,6 +14,12 @@ class Edit extends Component
 {
     public Course $course;
 
+    #[Validate('nullable|in:Webinar,Private,Offline')]
+    public string $studyFormat = '';
+
+    #[Validate('nullable|string|max:100')]
+    public string $level = '';
+
     #[Validate('required|string|max:255')]
     public string $name = '';
 
@@ -23,7 +29,7 @@ class Edit extends Component
     #[Validate('nullable|string|max:2000')]
     public string $description = '';
 
-    #[Validate('nullable|exists:users,id')]
+    #[Validate('nullable|exists:users,id,role,teacher')]
     public ?int $teacherId = null;
 
     #[Validate('required|integer|min:1|max:200')]
@@ -39,6 +45,8 @@ class Edit extends Component
     {
         $this->course = $course;
         $this->name = $course->name;
+        $this->studyFormat = $course->study_format ?? '';
+        $this->level = $course->level ?? '';
         $this->category = $course->category;
         $this->description = $course->description ?? '';
         $this->teacherId = $course->teacher_id;
@@ -58,7 +66,7 @@ class Edit extends Component
         $this->validate();
 
         $this->course->update([
-            'name' => $this->name,
+            'name' => $this->name, 'level' => $this->level ?: null, 'study_format' => $this->studyFormat ?: null,
             'category' => $this->category,
             'description' => $this->description ?: null,
             'teacher_id' => $this->teacherId,
@@ -69,13 +77,13 @@ class Edit extends Component
 
         session()->flash('success', 'Data kelas berhasil diperbarui.');
 
-        $this->redirect(route('operator.class.index'), navigate: true);
+        $this->redirect(route(auth()->user()->managementRoute('class.index')), navigate: true);
     }
 
     public function render(): View
     {
         return view('livewire.features.operator.class.edit')
-            ->layout('layouts.operator', [
+            ->layout('layouts.'.auth()->user()->role, [
                 'title' => "Edit Kelas: {$this->course->name} | Kitajago",
                 'headerTitle' => 'Edit Kelas',
             ]);

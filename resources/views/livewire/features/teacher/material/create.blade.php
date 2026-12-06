@@ -115,7 +115,9 @@
             @error('externalLink') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
         </div>
 
-        <!-- Field 6: Deskripsi Materi -->
+        <label class="block font-semibold">Berkas materi (maks. 12 MB)<input wire:model="file" type="file" class="block w-full py-2"></label>
+            @error('file')<span role="alert">{{ $message }}</span>@enderror
+            <!-- Field 6: Deskripsi Materi -->
         <div class="flex flex-col gap-1.5">
             <label for="materialDesc" class="font-label-md text-sm font-semibold text-jk-navy">
                 Deskripsi Singkat &amp; Sasaran Belajar

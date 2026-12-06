@@ -4,7 +4,6 @@ namespace App\Livewire\Features\Teacher\Attendance;
 
 use App\Models\Attendance;
 use App\Models\CourseSession;
-use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Url;
@@ -87,22 +86,6 @@ class Create extends Component
 
         $students = $this->session->batch->students;
 
-        // If batch has no students yet, auto-enroll active participants
-        if ($students->isEmpty()) {
-            $participants = User::where('role', 'participant')->get();
-            $enrollments = [];
-            foreach ($participants as $idx => $participant) {
-                $nisNumber = sprintf('JK-%d-%03d', date('Y'), $participant->id * 7 + $idx);
-                $enrollments[$participant->id] = [
-                    'student_id_number' => $nisNumber,
-                    'status' => 'active',
-                ];
-            }
-            $this->session->batch->students()->syncWithoutDetaching($enrollments);
-            $this->session->load('batch.students');
-            $students = $this->session->batch->students;
-        }
-
         $existingAttendances = $this->session->attendances->keyBy('user_id');
 
         $this->attendances = [];
@@ -146,11 +129,6 @@ class Create extends Component
         $this->dispatchToast('Semua peserta berhasil ditandai Hadir.');
     }
 
-    public function setMode(string $mode): void
-    {
-        $this->mode = in_array($mode, ['active', 'locked'], true) ? $mode : 'active';
-    }
-
     public function saveAttendance(): void
     {
         if (! $this->session) {
@@ -161,26 +139,7 @@ class Create extends Component
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        foreach ($this->attendances as $studentId => $item) {
-            Attendance::updateOrCreate(
-                [
-                    'course_session_id' => $this->session->id,
-                    'user_id' => $studentId,
-                ],
-                [
-                    'batch_id' => $this->session->batch_id,
-                    'status' => $item['status'] ?? 'hadir',
-                    'notes' => ! empty(trim($item['notes'] ?? '')) ? trim($item['notes']) : null,
-                    'recorded_by' => Auth::id(),
-                    'recorded_at' => now(),
-                ]
-            );
-        }
-
-        $this->session->update([
-            'attendance_status' => 'filled',
-            'attendance_filled_at' => now(),
-        ]);
+        $this->session->recordAttendance(Auth::user(), $this->attendances);
 
         $this->dispatchToast('Presensi sesi berhasil disimpan secara real-time!');
     }
@@ -195,12 +154,7 @@ class Create extends Component
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        $this->saveAttendance();
-
-        $this->session->update([
-            'attendance_status' => 'locked',
-            'attendance_locked_at' => now(),
-        ]);
+        $this->session->recordAttendance(Auth::user(), $this->attendances, true);
 
         $this->mode = 'locked';
         $this->dispatchToast('Presensi berhasil difinalisasi dan dikunci.');

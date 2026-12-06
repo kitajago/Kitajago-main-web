@@ -5,11 +5,18 @@ namespace App\Livewire\Features\Teacher\Material;
 use App\Models\Batch;
 use App\Models\CourseMaterial;
 use App\Models\CourseSession;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 class Create extends Component
 {
+    use WithFileUploads;
+
+    public ?TemporaryUploadedFile $file = null;
+
     public ?int $batchId = null;
 
     public ?int $sessionId = null;
@@ -22,10 +29,21 @@ class Create extends Component
 
     public ?string $externalLink = '';
 
-    public ?string $fileName = '';
+    public ?CourseMaterial $material = null;
 
     public function mount(): void
     {
+        if ($id = request('material')) {
+            $this->material = CourseMaterial::where('teacher_id', auth()->id())->findOrFail($id);
+            $this->batchId = $this->material->batch_id;
+            $this->sessionId = $this->material->course_session_id;
+            $this->title = $this->material->title;
+            $this->type = $this->material->type;
+            $this->description = $this->material->description;
+            $this->externalLink = $this->material->external_link;
+
+            return;
+        }
         $firstBatch = Batch::where('teacher_id', auth()->id())->first();
         if ($firstBatch) {
             $this->batchId = $firstBatch->id;
@@ -42,7 +60,7 @@ class Create extends Component
 
     public function updatedBatchId(mixed $value): void
     {
-        $this->sessionId = CourseSession::where('batch_id', $value)->first()?->id;
+        $this->sessionId = Batch::where('teacher_id', auth()->id())->find($value)?->sessions()->first()?->id;
     }
 
     public function selectType(string $type): void
@@ -58,10 +76,10 @@ class Create extends Component
             'batchId' => ['required', 'exists:batches,id'],
             'title' => ['required', 'string', 'max:255'],
             'type' => ['required', 'in:document,slide,video,code,worksheet'],
-            'sessionId' => ['nullable', 'exists:course_sessions,id'],
+            'sessionId' => ['nullable', Rule::exists('course_sessions', 'id')->where('batch_id', $this->batchId)],
             'description' => ['nullable', 'string', 'max:1500'],
-            'externalLink' => ['nullable', 'url', 'max:255'],
-            'fileName' => ['nullable', 'string', 'max:255'],
+            'externalLink' => [Rule::requiredIf(! $this->file && ! $this->material?->hasStoredFile()), 'nullable', 'url:http,https', 'max:255'],
+            'file' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,zip,mp4,xlsx,png,jpg', 'max:12288'],
         ], [
             'batchId.required' => 'Batch kelas wajib dipilih.',
             'title.required' => 'Judul materi atau modul pembelajaran wajib diisi.',
@@ -71,19 +89,16 @@ class Create extends Component
 
         $batch = Batch::where('teacher_id', auth()->id())->findOrFail($this->batchId);
 
-        CourseMaterial::create([
+        $material = $this->material ? CourseMaterial::where('teacher_id', auth()->id())->findOrFail($this->material->id) : new CourseMaterial;
+        $material->submitForReview([
             'batch_id' => $batch->id,
             'course_session_id' => $this->sessionId ?: null,
             'teacher_id' => auth()->id(),
             'title' => $this->title,
             'type' => $this->type,
             'description' => $this->description ?: null,
-            'file_name' => $this->fileName ?: 'Modul-'.slugify_text($this->title).'.pdf',
-            'file_size' => '4.2 MB',
             'external_link' => $this->externalLink ?: null,
-            'status' => 'approved',
-            'curator_notes' => 'Diunggah oleh guru pengampu.',
-        ]);
+        ], $this->file);
 
         session()->flash('message', "Materi \"{$this->title}\" berhasil diunggah untuk {$batch->name}.");
 
@@ -97,7 +112,7 @@ class Create extends Component
             ->orderBy('name')
             ->get();
 
-        $sessions = $this->batchId
+        $sessions = $batches->contains($this->batchId)
             ? CourseSession::where('batch_id', $this->batchId)->orderBy('session_number')->get()
             : collect();
 
@@ -111,12 +126,5 @@ class Create extends Component
             'title' => 'Unggah Materi & Modul Ajar | Kitajago',
             'headerTitle' => 'Upload Materi & Modul Ajar',
         ]);
-    }
-}
-
-if (! function_exists('App\Livewire\Features\Teacher\Material\slugify_text')) {
-    function slugify_text(string $text): string
-    {
-        return strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $text), '-'));
     }
 }

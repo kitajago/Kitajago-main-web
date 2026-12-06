@@ -29,17 +29,24 @@ class Show extends Component
 
     public function delete(): void
     {
-        $this->batch->delete();
+        $model = $this->batch;
+        if ($model->orders()->exists() || $model->students()->exists()) {
+            session()->flash('error', 'Data dengan peserta atau riwayat pesanan harus dipertahankan. Ubah statusnya menjadi selesai.');
+            $this->showDeleteModal = false;
+
+            return;
+        }
+        $model->delete();
 
         session()->flash('success', 'Batch berhasil dihapus.');
 
-        $this->redirect(route('operator.batch.index'), navigate: true);
+        $this->redirect(route(auth()->user()->managementRoute('batch.index')), navigate: true);
     }
 
     public function render(): View
     {
         return view('livewire.features.operator.batch.view')
-            ->layout('layouts.operator', [
+            ->layout('layouts.'.auth()->user()->role, [
                 'title' => "Detail Batch: {$this->batch->name} | Kitajago",
                 'headerTitle' => "Detail Batch: {$this->batch->name}",
             ]);

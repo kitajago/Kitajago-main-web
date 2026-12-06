@@ -5,6 +5,7 @@ namespace App\Livewire\Features\Operator;
 use App\Models\Batch;
 use App\Models\CourseMaterial;
 use App\Models\CourseSession;
+use App\Models\Order;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
@@ -37,6 +38,8 @@ class Dashboard extends Component
 
     public function approveMaterial(?int $materialId = null): void
     {
+        abort_unless(auth()->user()->hasRole('operator'), 403);
+        $this->validate(['curatorNotes' => ['nullable', 'string', 'max:2000']]);
         $material = $materialId
             ? CourseMaterial::findOrFail($materialId)
             : $this->reviewingMaterial;
@@ -56,6 +59,8 @@ class Dashboard extends Component
 
     public function rejectMaterialWithRevision(?int $materialId = null): void
     {
+        abort_unless(auth()->user()->hasRole('operator'), 403);
+        $this->validate(['curatorNotes' => ['nullable', 'string', 'max:2000']]);
         $material = $materialId
             ? CourseMaterial::findOrFail($materialId)
             : $this->reviewingMaterial;
@@ -69,7 +74,7 @@ class Dashboard extends Component
             'curator_notes' => ! empty(trim($this->curatorNotes)) ? trim($this->curatorNotes) : 'Perlu revisi sesuai catatan kurasi operator.',
         ]);
 
-        $this->dispatchToast("Catatan revisi untuk '{$material->title}' berhasil dikirim ke guru pengampu!");
+        $this->dispatchToast("Catatan revisi untuk '{$material->title}' tersimpan dan dapat dilihat guru pengampu.");
         $this->closeReviewModal();
     }
 
@@ -117,6 +122,7 @@ class Dashboard extends Component
 
         // Priority session today / upcoming
         $prioritySession = CourseSession::with(['batch.course', 'teacher'])
+            ->whereIn('status', ['scheduled', 'ongoing'])
             ->whereDate('date', '>=', now()->toDateString())
             ->orderBy('date')
             ->orderBy('start_time')
@@ -138,6 +144,7 @@ class Dashboard extends Component
             'sessionsWithoutZoom' => $sessionsWithoutZoom,
             'prioritySession' => $prioritySession,
             'managedBatches' => $managedBatches,
+            'pendingOrders' => Order::pending()->count(),
         ])->layout('layouts.operator', [
             'title' => 'Dashboard Operator | Kitajago',
             'headerTitle' => 'Dashboard Operator',

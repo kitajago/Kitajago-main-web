@@ -1,4 +1,5 @@
 <div>
+    @if($errors->any())<p role="alert" class="bg-error-container p-3">{{ $errors->first() }}</p>@endif
     <div class="flex flex-col w-full">
         <!-- Notification Toast -->
         @if($showToast)<span data-swal-notification hidden>{{ $toastMessage }}</span>@endif
@@ -163,13 +164,13 @@
                             <span class="material-symbols-outlined text-jk-blue text-[20px]">percent</span>
                         </div>
                         <div class="flex items-baseline gap-space-xs">
-                            <span class="font-display-lg text-2xl font-extrabold text-jk-blue tracking-tight">{{ $overallAverageRate }}%</span>
+                            <span class="font-display-lg text-2xl font-extrabold text-jk-blue tracking-tight">{{ $overallAverageRate === null ? '—' : $overallAverageRate.'%' }}</span>
                         </div>
                         <div class="font-body-sm text-xs text-on-surface-variant mt-1">Akumulasi tingkat kehadiran batch terpilih</div>
                     </div>
                     <div class="mt-4">
                         <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
-                            <div class="h-full bg-secondary-fixed-dim rounded-full" style="width: {{ $overallAverageRate }}%;"></div>
+                            <div class="h-full bg-secondary-fixed-dim rounded-full" style="width: {{ $overallAverageRate === null ? '—' : $overallAverageRate.'%' }};"></div>
                         </div>
                     </div>
                 </div>
@@ -346,7 +347,7 @@
                         <tbody class="divide-y divide-outline/10 font-body-sm text-xs">
                             @forelse($students as $student)
                                 @php
-                                    $stats = $studentStats[$student->id] ?? ['hadir' => 0, 'rate' => 100];
+                                    $stats = $studentStats[$student->id] ?? ['hadir' => 0, 'rate' => null];
                                     $initials = strtoupper(substr($student->name, 0, 2));
                                     $rate = $stats['rate'];
                                 @endphp
@@ -380,7 +381,7 @@
                                     @endforeach
                                     <td class="sticky right-0 z-10 bg-surface-container-lowest px-4 py-3 text-right shadow-[-2px_0_6px_rgba(0,0,0,0.02)]">
                                         <div class="flex items-center justify-end gap-1.5">
-                                            <span class="font-bold {{ $rate >= 75 ? 'text-jk-navy' : 'text-error' }}">{{ $rate }}%</span>
+                                            <span class="font-bold {{ $rate >= 75 ? 'text-jk-navy' : 'text-error' }}">{{ $rate === null ? '—' : $rate.'%' }}</span>
                                             <span class="text-[10px] text-on-surface-variant">({{ $stats['hadir'] }} Sesi)</span>
                                         </div>
                                     </td>

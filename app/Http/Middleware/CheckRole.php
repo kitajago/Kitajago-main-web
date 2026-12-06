@@ -21,6 +21,8 @@ class CheckRole
             return redirect()->route('login');
         }
 
+        abort_if($user->disabled_at, 403, 'Akun ini dinonaktifkan.');
+
         if (! $user->hasRole(...$roles)) {
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }

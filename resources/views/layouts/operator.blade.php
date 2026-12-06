@@ -134,13 +134,13 @@
         };
     </script>
     <title>{{ $title ?? "Kitajago — Portal Operator" }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}"/>
-    <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}"/>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}"/>
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}"/>
     @livewireStyles
 </head>
-<body class="bg-surface font-body-md text-on-surface antialiased">
+<body x-data="{ navOpen: false }" x-on:keydown.escape.window="navOpen = false" class="bg-surface font-body-md text-on-surface antialiased">
     <x-operator.sidebar />
-    <div class="pl-72 min-h-screen bg-jk-bg flex flex-col">
+    <div class="lg:pl-72 min-h-screen bg-jk-bg flex flex-col">
         <!-- Header -->
         <x-dashboard-navbar />
 

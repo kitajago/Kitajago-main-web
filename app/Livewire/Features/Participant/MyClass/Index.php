@@ -2,14 +2,19 @@
 
 namespace App\Livewire\Features\Participant\MyClass;
 
+use Illuminate\View\View;
 use Livewire\Component;
 
 class Index extends Component
 {
-    public function render()
+    public string $status = '';
+
+    public function render(): View
     {
-        return view('livewire.features.participant.my-class.index')->layout('layouts.participant', [
-            'title' => 'Kelas Saya | Kitajago',
-        ]);
+        $classes = auth()->user()->enrolledBatches()->with(['course', 'teacher', 'sessions'])
+            ->when($this->status, fn ($q) => $q->where('batches.status', $this->status))
+            ->orderByDesc('start_date')->get();
+
+        return view('livewire.features.participant.my-class.index', compact('classes'))->layout('layouts.participant');
     }
 }

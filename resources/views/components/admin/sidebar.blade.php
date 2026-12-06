@@ -39,7 +39,7 @@
     ];
 @endphp
 
-<aside class="fixed left-0 top-20 h-[calc(100vh-5rem)] w-72 bg-jk-white shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between p-space-md select-none">
+<aside id="dashboard-navigation" x-bind:class="{ '-translate-x-full': !navOpen }" class="-translate-x-full lg:!translate-x-0 transition-transform overflow-y-auto print:hidden fixed left-0 top-20 h-[calc(100vh-5rem)] w-72 bg-jk-white shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between p-space-md select-none">
     <div class="flex flex-col gap-space-lg">
 
         <!-- Navigation Menu -->

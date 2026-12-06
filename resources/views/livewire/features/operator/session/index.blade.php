@@ -1,4 +1,5 @@
 <div>
+    @if($errors->any())<p role="alert" class="bg-error-container p-3">{{ $errors->first() }}</p>@endif
     <div class="flex flex-col w-full">
         @if($feedbackMessage)<span data-swal-notification hidden>{{ $feedbackMessage }}</span>@endif
 
@@ -17,11 +18,11 @@
                 </p>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-                <button wire:click="syncCalendar" type="button" class="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-lowest text-jk-navy hover:bg-surface-container transition-all shadow-sm font-label-md">
+                <a href="{{ route('learning.calendar') }}" type="button" class="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-lowest text-jk-navy hover:bg-surface-container transition-all shadow-sm font-label-md">
                     <span class="material-symbols-outlined text-[18px]">sync</span>
-                    <span>Sinkronkan Kalender</span>
-                </button>
-                <a wire:navigate href="{{ route('operator.session.create') }}" class="flex items-center gap-2 px-5 py-3 rounded-xl bg-jk-lime hover:bg-secondary-fixed transition-all shadow-sm font-headline-sm text-primary text-[15px] font-bold no-underline">
+                    <span>Unduh Kalender</span>
+                </a>
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.create')) }}" class="flex items-center gap-2 px-5 py-3 rounded-xl bg-jk-lime hover:bg-secondary-fixed transition-all shadow-sm font-headline-sm text-primary text-[15px] font-bold no-underline">
                     <span class="material-symbols-outlined text-[20px] font-bold">add</span>
                     <span>+ Tambah Sesi</span>
                 </a>
@@ -65,10 +66,10 @@
                                         <span>Zoom Siap</span>
                                     </div>
                                 @else
-                                    <button wire:click="generateZoomLink({{ $todaySession->id }})" class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-label-sm text-[11px] font-semibold hover:bg-amber-200 transition-colors">
+                                    <a href="{{ route(auth()->user()->managementRoute('session.edit'), $todaySession) }}" class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-label-sm text-[11px] font-semibold hover:bg-amber-200 transition-colors">
                                         <span class="material-symbols-outlined text-[14px]">add_link</span>
-                                        <span>Generate Zoom</span>
-                                    </button>
+                                        <span>Isi tautan Zoom</span>
+                                    </a>
                                 @endif
                             </div>
                             <h3 class="font-title-md text-on-surface font-bold leading-snug">{{ $todaySession->title }}</h3>
@@ -94,7 +95,7 @@
                                 <span class="px-2.5 py-0.5 rounded-full {{ $todaySession->statusBadgeClasses() }} font-label-sm text-[11px]">
                                     {{ $todaySession->statusLabel() }}
                                 </span>
-                                <span class="font-label-sm text-on-surface-variant text-[12px]">Kuota: {{ $todaySession->batch?->quota ?? 30 }} Peserta</span>
+                                <span class="font-label-sm text-on-surface-variant text-[12px]">Kuota: {{ $todaySession->batch->quota }} Peserta</span>
                             </div>
                             <div class="flex items-center gap-2">
                                 @if($todaySession->zoom_link)
@@ -257,13 +258,13 @@
                                             @if($session->zoom_link)
                                                 <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-jk-lime-20 text-secondary font-label-sm text-[12px] font-semibold">
                                                     <span class="material-symbols-outlined text-[15px]">check_circle</span>
-                                                    <span>Siap ({{ $session->zoom_meeting_id ?: 'Terkoneksi' }})</span>
+                                                    <span>Siap ({{ $session->zoom_meeting_id ?: 'Tautan tersedia' }})</span>
                                                 </div>
                                             @else
-                                                <button wire:click="generateZoomLink({{ $session->id }})" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-container text-on-surface-variant font-label-sm text-[11px] transition-colors">
+                                                <a href="{{ route(auth()->user()->managementRoute('session.edit'), $session) }}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-container text-on-surface-variant font-label-sm text-[11px] transition-colors">
                                                     <span class="material-symbols-outlined text-[14px]">link</span>
-                                                    <span>+ Buat Link</span>
-                                                </button>
+                                                    <span>Isi tautan</span>
+                                                </a>
                                             @endif
                                         </td>
                                         <td class="py-4 px-4">
@@ -282,7 +283,7 @@
                                                         <span class="material-symbols-outlined text-[18px]">content_copy</span>
                                                     </button>
                                                 @endif
-                                                <a wire:navigate href="{{ route('operator.session.edit', $session) }}" class="p-2 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors no-underline inline-flex items-center" title="Edit Jadwal">
+                                                <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.edit'), $session) }}" class="p-2 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors no-underline inline-flex items-center" title="Edit Jadwal">
                                                     <span class="material-symbols-outlined text-[18px]">edit</span>
                                                 </a>
                                                 <button wire:click="openStatusModal({{ $session->id }})" type="button" class="p-2 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-jk-green transition-colors" title="Ganti Status">
@@ -370,7 +371,7 @@
                                 <div class="flex items-center justify-between pt-2 border-t border-surface-container-high text-xs">
                                     <span class="font-medium text-jk-navy">{{ $cSession->formattedTime() }}</span>
                                     <div class="flex items-center gap-1">
-                                        <a wire:navigate href="{{ route('operator.session.edit', $cSession) }}" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors no-underline">
+                                        <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.edit'), $cSession) }}" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors no-underline">
                                             <span class="material-symbols-outlined text-[16px]">edit</span>
                                         </a>
                                         <button wire:click="openStatusModal({{ $cSession->id }})" type="button" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-jk-green transition-colors">

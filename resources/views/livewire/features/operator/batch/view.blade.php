@@ -1,13 +1,17 @@
 <div class="flex flex-col w-full">
+    @if(session('error'))<p role="alert" class="rounded-xl bg-error-container p-3">{{ session('error') }}</p>@endif
     <div class="w-full max-w-[1160px] mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap gap-4 rounded-xl bg-white p-4"><span>Operator teknis: {{ $batch->operator?->name ?? 'Belum ditugaskan' }}</span>
+        <strong>Rp {{ number_format($batch->fee(), 0, ',', '.') }}</strong>@if($batch->group_url)<a class="text-jk-blue" href="{{ $batch->group_url }}" target="_blank" rel="noopener">Grup siswa</a>@endif</div>
+
 
         {{-- Breadcrumb --}}
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 pt-2">
-            <a wire:navigate href="{{ route('operator.dashboard') }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('dashboard')) }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
                 Beranda
             </a>
             <span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
-            <a wire:navigate href="{{ route('operator.batch.index') }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.index')) }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
                 Batch Ditugaskan
             </a>
             <span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
@@ -47,12 +51,12 @@
             </div>
 
             <div class="flex items-center gap-2.5 flex-wrap">
-                <a wire:navigate href="{{ route('operator.batch.index') }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.index')) }}"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-[13px] font-semibold transition-all">
                     <span class="material-symbols-outlined text-[18px]">arrow_back</span>
                     <span>Kembali</span>
                 </a>
-                <a wire:navigate href="{{ route('operator.batch.edit', $batch) }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.edit'), $batch) }}"
                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md text-[13px] font-semibold transition-all shadow-sm">
                     <span class="material-symbols-outlined text-[18px]">edit</span>
                     <span>Edit Batch</span>
@@ -163,7 +167,7 @@
                                     </span>
                                 </div>
                             </div>
-                            <a wire:navigate href="{{ route('operator.batch.edit', $batch) }}"
+                            <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.edit'), $batch) }}"
                                class="px-4 py-2 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md text-[13px] font-semibold transition-all self-end sm:self-auto flex-shrink-0">
                                 Input Link Zoom
                             </a>
@@ -204,7 +208,7 @@
                                 <span class="material-symbols-outlined text-[24px]">school</span>
                             </div>
                             <div class="flex flex-col min-w-0">
-                                <a wire:navigate href="{{ route('operator.class.show', $batch->course) }}"
+                                <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.show'), $batch->course) }}"
                                    class="font-title-md text-jk-navy hover:text-jk-blue font-bold text-[15px] truncate transition-colors">
                                     {{ $batch->course->name }}
                                 </a>
@@ -249,7 +253,7 @@
                         <div class="p-4 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-2">
                             <span class="material-symbols-outlined text-[28px] text-on-surface-variant/50">person_off</span>
                             <span class="font-body-sm text-on-surface-variant text-[13px]">Belum ada instruktur ditugaskan</span>
-                            <a wire:navigate href="{{ route('operator.batch.edit', $batch) }}"
+                            <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.edit'), $batch) }}"
                                class="text-jk-blue hover:underline font-label-sm text-[12px] font-semibold mt-1">
                                 Tugaskan Guru Sekarang
                             </a>
@@ -288,11 +292,11 @@
                         Atur sesi jadwal belajar atau tinjau materi modul untuk batch ini.
                     </p>
                     <div class="flex flex-col gap-2 pt-1">
-                        <a wire:navigate href="{{ route('operator.session.create') }}"
+                        <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.create'), ['batch_id' => $batch->id]) }}"
                            class="w-full py-2.5 px-4 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md text-[13px] font-semibold transition-all shadow-sm text-center">
                             Tambah Sesi Baru
                         </a>
-                        <a wire:navigate href="{{ route('operator.material.index') }}"
+                        <a wire:navigate href="{{ route(auth()->user()->managementRoute('material.index'), ['batch_id' => $batch->id]) }}"
                            class="w-full py-2.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-jk-navy font-label-md text-[13px] font-semibold transition-all text-center">
                             Review Materi Modul
                         </a>

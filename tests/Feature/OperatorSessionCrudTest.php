@@ -264,26 +264,13 @@ class OperatorSessionCrudTest extends TestCase
             ->assertDontSee('Materi Database Relasional');
     }
 
-    public function test_operator_can_generate_zoom_link(): void
+    public function test_missing_zoom_link_points_to_the_session_editor_and_stays_empty(): void
     {
         $operator = User::factory()->create(['role' => 'operator']);
-        $course = Course::factory()->create(['created_by' => $operator->id]);
-        $batch = Batch::factory()->create(['course_id' => $course->id, 'created_by' => $operator->id]);
-        $session = CourseSession::factory()->create([
-            'batch_id' => $batch->id,
-            'zoom_link' => null,
-            'zoom_meeting_id' => null,
-            'created_by' => $operator->id,
-        ]);
-
-        $this->actingAs($operator);
-
-        Livewire::test(Index::class)
-            ->call('generateZoomLink', $session->id);
-
-        $session->refresh();
-        $this->assertNotNull($session->zoom_link);
-        $this->assertNotNull($session->zoom_meeting_id);
+        $session = CourseSession::factory()->create(['zoom_link' => null, 'zoom_meeting_id' => null]);
+        $this->actingAs($operator)->get(route('operator.session.index'))
+            ->assertOk()->assertSee(route('operator.session.edit', $session));
+        $this->assertNull($session->fresh()->zoom_link);
     }
 
     public function test_conflict_warning_is_detected_when_teacher_has_overlapping_session(): void
@@ -340,6 +327,8 @@ class OperatorSessionCrudTest extends TestCase
             ->test(StatusModal::class)
             ->assertSee($session->title)
             ->call('selectTargetStatus', 'completed')
+            ->call('confirmUpdate')->assertHasErrors('confirmHostClosed')
+            ->set('confirmHostClosed', true)->set('confirmMaterialFinished', true)->set('confirmAttendanceNotified', true)
             ->set('statusNote', 'Selesai tanpa kendala')
             ->call('confirmUpdate')
             ->assertRedirect(route('operator.session.index'));

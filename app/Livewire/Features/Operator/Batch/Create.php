@@ -22,7 +22,7 @@ class Create extends Component
     #[Validate('nullable|string|max:50')]
     public string $batchCode = '';
 
-    #[Validate('nullable|exists:users,id')]
+    #[Validate('nullable|exists:users,id,role,teacher')]
     public ?int $teacherId = null;
 
     #[Validate('nullable|date')]
@@ -37,7 +37,7 @@ class Create extends Component
     #[Validate('required|in:upcoming,active,completed')]
     public string $status = 'upcoming';
 
-    #[Validate('nullable|string|max:500')]
+    #[Validate('nullable|url:http,https|max:255')]
     public string $zoomLink = '';
 
     #[Validate('nullable|string|max:255')]
@@ -45,6 +45,21 @@ class Create extends Component
 
     #[Validate('nullable|string|max:2000')]
     public string $description = '';
+
+    #[Validate('nullable|exists:users,id,role,operator')]
+    public ?int $operatorId = null;
+
+    #[Validate('nullable|url:http,https|max:255')]
+    public ?string $groupUrl = null;
+
+    #[Validate('nullable|integer|min:0')]
+    public ?int $price = null;
+
+    #[Computed]
+    public function operators(): Collection
+    {
+        return User::where('role', 'operator')->orderBy('name')->get(['id', 'name']);
+    }
 
     public function mount(): void
     {
@@ -96,6 +111,9 @@ class Create extends Component
             'start_date' => $this->startDate ?: null,
             'end_date' => $this->endDate ?: null,
             'quota' => $this->quota,
+            'group_url' => $this->groupUrl ?: null,
+            'price' => $this->price,
+            'operator_id' => $this->operatorId,
             'status' => $this->status,
             'zoom_link' => $this->zoomLink ?: null,
             'schedule_info' => $this->scheduleInfo ?: null,
@@ -104,13 +122,13 @@ class Create extends Component
 
         session()->flash('success', 'Batch baru berhasil ditambahkan.');
 
-        $this->redirect(route('operator.batch.index'), navigate: true);
+        $this->redirect(route(auth()->user()->managementRoute('batch.index')), navigate: true);
     }
 
     public function render(): View
     {
         return view('livewire.features.operator.batch.create')
-            ->layout('layouts.operator', [
+            ->layout('layouts.'.auth()->user()->role, [
                 'title' => 'Tambah Batch Baru | Kitajago',
                 'headerTitle' => 'Tambah Batch',
             ]);

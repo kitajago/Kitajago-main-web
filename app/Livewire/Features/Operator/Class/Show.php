@@ -29,17 +29,24 @@ class Show extends Component
 
     public function delete(): void
     {
-        $this->course->delete();
+        $model = $this->course;
+        if ($model->batches()->where(fn ($q) => $q->has('orders')->orHas('students'))->exists()) {
+            session()->flash('error', 'Data dengan peserta atau riwayat pesanan harus dipertahankan. Ubah statusnya menjadi selesai.');
+            $this->showDeleteModal = false;
+
+            return;
+        }
+        $model->delete();
 
         session()->flash('success', 'Kelas berhasil dihapus.');
 
-        $this->redirect(route('operator.class.index'), navigate: true);
+        $this->redirect(route(auth()->user()->managementRoute('class.index')), navigate: true);
     }
 
     public function render(): View
     {
         return view('livewire.features.operator.class.view')
-            ->layout('layouts.operator', [
+            ->layout('layouts.'.auth()->user()->role, [
                 'title' => "Detail Kelas: {$this->course->name} | Kitajago",
                 'headerTitle' => 'Detail Kelas',
             ]);

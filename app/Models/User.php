@@ -11,8 +11,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
-#[Fillable(['name', 'email', 'phone_number', 'password', 'role'])]
+#[Fillable(['name', 'email', 'phone_number', 'password', 'role', 'education', 'birth_date', 'guardian_name', 'guardian_phone', 'avatar_path', 'invited_at', 'activated_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -73,10 +77,29 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Attendance::class, 'user_id');
     }
 
+    public function managementRoute(string $screen): string
+    {
+        return $this->role === 'admin' ? 'admin.'.str_replace('class.', 'course.', $screen) : 'operator.'.$screen;
+    }
+
+    public function sendLoginChallenge(bool $remember): void
+    {
+        $code = (string) random_int(100000, 999999);
+        $challenge = Str::random(48);
+        Cache::put('login-code:'.$challenge, [$this->id, Hash::make($code), $remember, hash('sha256', $this->password)], now()->addMinutes(10));
+        session()->put('login_challenge', $challenge);
+        Mail::raw('Kode masuk Kitajago: '.$code.'. Berlaku 10 menit.', fn ($message) => $message->to($this->email)->subject('Kode masuk Kitajago'));
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
     public function enrolledBatches(): BelongsToMany
     {
         return $this->belongsToMany(Batch::class, 'batch_students')
-            ->withPivot(['student_id_number', 'status'])
+            ->withPivot(['student_id_number', 'status', 'final_score', 'testimonial', 'testimonial_published_at'])
             ->withTimestamps();
     }
 

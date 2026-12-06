@@ -60,7 +60,14 @@ class Index extends Component
     public function delete(): void
     {
         if ($this->deletingId) {
-            Batch::findOrFail($this->deletingId)->delete();
+            $model = Batch::findOrFail($this->deletingId);
+            if ($model->orders()->exists() || $model->students()->exists()) {
+                session()->flash('error', 'Data dengan peserta atau riwayat pesanan harus dipertahankan. Ubah statusnya menjadi selesai.');
+                $this->showDeleteModal = false;
+
+                return;
+            }
+            $model->delete();
         }
 
         $this->deletingId = null;
@@ -92,7 +99,7 @@ class Index extends Component
         ];
 
         return view('livewire.features.operator.batch.index', compact('batches', 'stats'))
-            ->layout('layouts.operator', [
+            ->layout('layouts.'.auth()->user()->role, [
                 'title' => 'Batch Ditugaskan | Kitajago',
                 'headerTitle' => 'Batch Ditugaskan',
             ]);

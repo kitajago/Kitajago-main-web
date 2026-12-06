@@ -16,7 +16,8 @@
             x-bind:aria-expanded="open"
             aria-label="Buka menu profil"
         >
-            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>
+            @if($user->avatar_path)<img class="h-full w-full rounded-full object-cover" src="{{ route('learning.avatar', ['v' => $user->updated_at->timestamp]) }}" alt="Foto profil">
+            @else <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>@endif
         </button>
 
         <!-- Dropdown Menu -->
@@ -40,6 +41,9 @@
             </div>
 
             <!-- Menu Links -->
+            @if(config('services.google.client_id') && config('services.google.client_secret') && !$user->google_id)
+                <a href="{{ route('google.start') }}" class="block rounded-xl px-3 py-2 text-jk-blue">Tautkan akun Google</a>
+            @endif
             @if ($user->role === 'participant' && Route::has('participant.profile.index'))
                 <a
                     href="{{ route('participant.profile.index') }}"

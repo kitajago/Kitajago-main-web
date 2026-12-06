@@ -12,6 +12,12 @@ use Livewire\Component;
 
 class Create extends Component
 {
+    #[Validate('nullable|in:Webinar,Private,Offline')]
+    public string $studyFormat = '';
+
+    #[Validate('nullable|string|max:100')]
+    public string $level = '';
+
     #[Validate('required|string|max:255')]
     public string $name = '';
 
@@ -21,7 +27,7 @@ class Create extends Component
     #[Validate('nullable|string|max:2000')]
     public string $description = '';
 
-    #[Validate('nullable|exists:users,id')]
+    #[Validate('nullable|exists:users,id,role,teacher')]
     public ?int $teacherId = null;
 
     #[Validate('required|integer|min:1|max:200')]
@@ -44,7 +50,7 @@ class Create extends Component
         $this->validate();
 
         Course::create([
-            'name' => $this->name,
+            'name' => $this->name, 'level' => $this->level ?: null, 'study_format' => $this->studyFormat ?: null,
             'category' => $this->category,
             'description' => $this->description ?: null,
             'teacher_id' => $this->teacherId,
@@ -56,13 +62,13 @@ class Create extends Component
 
         session()->flash('success', 'Kelas baru berhasil ditambahkan.');
 
-        $this->redirect(route('operator.class.index'), navigate: true);
+        $this->redirect(route(auth()->user()->managementRoute('class.index')), navigate: true);
     }
 
     public function render(): View
     {
         return view('livewire.features.operator.class.create')
-            ->layout('layouts.operator', [
+            ->layout('layouts.'.auth()->user()->role, [
                 'title' => 'Tambah Kelas Baru | Kitajago',
                 'headerTitle' => 'Tambah Kelas',
             ]);

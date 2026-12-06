@@ -10,7 +10,7 @@ Route::middleware(['auth', 'role:participant'])->prefix('participant')->name('pa
     Route::livewire('/order/{order}', Participant\Order\Show::class)->name('order.show');
     Route::livewire('/completed-class', Participant\CompletedClass\Index::class)->name('completed-class.index');
     Route::livewire('/profile', Participant\Profile\Index::class)->name('profile.index');
-    Route::livewire('/checkout', Participant\Checkout\Index::class)->name('checkout.index');
-    Route::livewire('/payment-status', Participant\PaymentStatus\Index::class)->name('payment-status.index');
-    Route::livewire('/class-detail', Participant\ClassDetail\Index::class)->name('class-detail.index');
+    Route::livewire('/checkout/{batch?}', Participant\Checkout\Index::class)->middleware('verified')->name('checkout.index');
+    Route::livewire('/payment-status/{order?}', Participant\PaymentStatus\Index::class)->name('payment-status.index');
+    Route::livewire('/class-detail/{batch?}', Participant\ClassDetail\Index::class)->name('class-detail.index');
 });

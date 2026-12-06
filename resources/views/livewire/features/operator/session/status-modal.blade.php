@@ -1,4 +1,5 @@
 <div class="max-w-2xl mx-auto py-6">
+    @if($errors->any())<p role="alert" class="bg-error-container p-3">{{ $errors->first() }}</p>@endif
     <div class="relative w-full bg-surface-container-lowest rounded-[24px] shadow-[0_24px_50px_rgba(3,53,154,0.18)] overflow-hidden flex flex-col border border-surface-container-high">
         <!-- Top Decorative Color Stripe -->
         <div class="h-1.5 w-full bg-gradient-to-r from-jk-blue via-jk-navy to-jk-lime"></div>
@@ -13,7 +14,7 @@
                 <h2 class="font-headline-sm text-headline-sm text-jk-blue tracking-tight">Update Status Sesi</h2>
                 <p class="font-body-sm text-body-sm text-on-surface-variant">Perbarui status pelaksanaan webinar sesuai kondisi sesi riil saat ini.</p>
             </div>
-            <a wire:navigate href="{{ route('operator.session.index') }}" class="group flex items-center gap-1.5 p-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-jk-navy transition-all no-underline" title="Tutup">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.index')) }}" class="group flex items-center gap-1.5 p-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-jk-navy transition-all no-underline" title="Tutup">
                 <span class="material-symbols-outlined text-[20px]">close</span>
             </a>
         </div>
@@ -59,7 +60,7 @@
                             </div>
                             <div class="flex flex-col min-w-0">
                                 <span class="font-label-sm text-[11px] text-outline uppercase font-semibold">Ruang &amp; Zoom ID</span>
-                                <span class="font-label-md text-label-md font-bold text-jk-navy truncate">{{ $session->zoom_meeting_id ?: 'Terkoneksi' }}</span>
+                                <span class="font-label-md text-label-md font-bold text-jk-navy truncate">{{ $session->zoom_meeting_id ?: 'Tautan tersedia' }}</span>
                             </div>
                         </div>
                     </div>

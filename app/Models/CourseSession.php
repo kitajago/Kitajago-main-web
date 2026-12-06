@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 #[Fillable([
     'batch_id',
@@ -71,6 +73,31 @@ class CourseSession extends Model
     public function attendances(): HasMany
     {
         return $this->hasMany(Attendance::class, 'course_session_id');
+    }
+
+    /** @param array<int, array{status: string, notes?: ?string}> $rows */
+    public function recordAttendance(User $actor, array $rows, bool $lock = false): void
+    {
+        DB::transaction(function () use ($actor, $rows, $lock) {
+            $session = self::lockForUpdate()->findOrFail($this->id);
+            abort_unless($actor->hasRole('operator') || ($actor->hasRole('teacher') && $session->batch->teacher_id === $actor->id), 403);
+            if ($session->isAttendanceLocked()) {
+                throw ValidationException::withMessages(['attendance' => 'Presensi sudah dikunci oleh pengelola.']);
+            }
+            $students = $session->batch->students()->pluck('users.id')->all();
+            if (empty($rows) || array_diff(array_keys($rows), $students) || array_diff($students, array_keys($rows))) {
+                throw ValidationException::withMessages(['attendance' => 'Periksa kembali daftar peserta batch.']);
+            }
+            validator(['rows' => $rows], ['rows.*.status' => ['required', 'in:hadir,izin,sakit,alpa'], 'rows.*.notes' => ['nullable', 'string', 'max:1000']])->validate();
+            foreach ($rows as $studentId => $row) {
+                $session->attendances()->updateOrCreate(['user_id' => $studentId], [
+                    'batch_id' => $session->batch_id, 'status' => $row['status'], 'notes' => trim($row['notes'] ?? '') ?: null,
+                    'recorded_by' => $actor->id, 'recorded_at' => now(),
+                ]);
+            }
+            $session->update(['attendance_status' => $lock ? 'locked' : 'filled', 'attendance_filled_at' => now(), 'attendance_locked_at' => $lock ? now() : null]);
+        });
+        $this->refresh();
     }
 
     public function attendanceRate(): int

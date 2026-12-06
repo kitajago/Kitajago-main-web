@@ -2,7 +2,7 @@
     <!-- Header Back Navigation -->
     <div class="flex items-center justify-between pb-6">
         <div class="flex items-center gap-3">
-            <a wire:navigate href="{{ route('operator.session.index') }}" class="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors no-underline flex items-center justify-center shadow-sm">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.index')) }}" class="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors no-underline flex items-center justify-center shadow-sm">
                 <span class="material-symbols-outlined text-[20px]">arrow_back</span>
             </a>
             <div class="flex flex-col">
@@ -18,7 +18,7 @@
                 </h1>
             </div>
         </div>
-        <a wire:navigate href="{{ route('operator.session.index') }}" class="px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-xs font-semibold transition-colors no-underline">
+        <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.index')) }}" class="px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-xs font-semibold transition-colors no-underline">
             Kembali ke Daftar
         </a>
     </div>
@@ -145,7 +145,7 @@
                     </span>
                     <button wire:click="applyRecommendationTime('19:30', '21:00')" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 font-label-md text-xs font-bold transition-all shadow-sm">
                         <span class="material-symbols-outlined text-[15px]">auto_fix_high</span>
-                        Gunakan rekomendasi: 19:30 – 21:00 WIB
+                        Coba jam 19:30 – 21:00 WIB
                     </button>
                 </div>
             </div>
@@ -160,10 +160,7 @@
                     </div>
                     <span class="font-headline-sm text-jk-navy font-bold text-sm">Konfigurasi Zoom Webinar</span>
                 </div>
-                <button wire:click="generateZoomCredentials" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-jk-lime text-jk-blue hover:bg-secondary-fixed font-label-sm text-xs font-bold shadow-sm transition-all">
-                    <span class="material-symbols-outlined text-[16px]">magic_button</span>
-                    <span>Generate Otomatis</span>
-                </button>
+
             </div>
 
             <!-- Zoom URL Field -->
@@ -242,7 +239,7 @@
 
         <!-- Submit Button Row -->
         <div class="flex items-center justify-end gap-3 pt-4 border-t border-surface-container-high">
-            <a wire:navigate href="{{ route('operator.session.index') }}" class="px-6 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-navy font-label-md text-sm font-semibold transition-all no-underline">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.index')) }}" class="px-6 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-navy font-label-md text-sm font-semibold transition-all no-underline">
                 Batal
             </a>
             <button type="submit" class="px-7 py-3 rounded-xl bg-jk-lime hover:bg-secondary-fixed text-primary font-headline-sm font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2">

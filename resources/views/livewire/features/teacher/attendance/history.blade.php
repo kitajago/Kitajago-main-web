@@ -88,7 +88,7 @@
             <div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col justify-between">
                 <span class="font-label-sm text-xs text-on-surface-variant font-medium">Rata-rata Kehadiran</span>
                 <div class="flex items-baseline gap-2 mt-2">
-                    <span class="font-display-lg text-2xl font-bold text-jk-blue">{{ $overallAverageRate }}%</span>
+                    <span class="font-display-lg text-2xl font-bold text-jk-blue">{{ $overallAverageRate === null ? '—' : $overallAverageRate.'%' }}</span>
                 </div>
                 <span class="font-body-sm text-[11px] text-on-surface-variant mt-1">Akumulasi seluruh sesi yang terlaksana</span>
             </div>
@@ -168,7 +168,7 @@
                     <tbody class="divide-y divide-surface-container-low font-body-sm text-xs">
                         @forelse($students as $student)
                             @php
-                                $stats = $studentStats[$student->id] ?? ['hadir' => 0, 'rate' => 100];
+                                $stats = $studentStats[$student->id] ?? ['hadir' => 0, 'rate' => null];
                                 $initials = strtoupper(substr($student->name, 0, 2));
                                 $rate = $stats['rate'];
                             @endphp
@@ -202,7 +202,7 @@
                                 @endforeach
                                 <td class="sticky right-0 z-10 bg-surface-container-lowest px-4 py-3 text-right shadow-[-2px_0_6px_rgba(0,0,0,0.02)]">
                                     <div class="flex items-center justify-end gap-1.5">
-                                        <span class="font-bold {{ $rate >= 80 ? 'text-jk-navy' : 'text-error' }}">{{ $rate }}%</span>
+                                        <span class="font-bold {{ $rate >= 80 ? 'text-jk-navy' : 'text-error' }}">{{ $rate === null ? '—' : $rate.'%' }}</span>
                                         <span class="text-[10px] text-on-surface-variant">({{ $stats['hadir'] }} Sesi)</span>
                                     </div>
                                 </td>

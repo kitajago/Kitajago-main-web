@@ -2,10 +2,14 @@
 
 namespace App\Livewire\Features\Operator\Class;
 
+use App\Http\Controllers\LearningDocumentController;
 use App\Models\Course;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class Index extends Component
 {
@@ -38,7 +42,14 @@ class Index extends Component
     public function delete(): void
     {
         if ($this->deletingId) {
-            Course::findOrFail($this->deletingId)->delete();
+            $model = Course::findOrFail($this->deletingId);
+            if ($model->batches()->where(fn ($q) => $q->has('orders')->orHas('students'))->exists()) {
+                session()->flash('error', 'Data dengan peserta atau riwayat pesanan harus dipertahankan. Ubah statusnya menjadi selesai.');
+                $this->showDeleteModal = false;
+
+                return;
+            }
+            $model->delete();
         }
 
         $this->deletingId = null;
@@ -52,9 +63,25 @@ class Index extends Component
         $this->showDeleteModal = false;
     }
 
-    public function render(): View
+    public function duplicate(int $id): void
     {
-        $courses = Course::query()
+        $course = Course::findOrFail($id)->replicate();
+        $course->name = Str::limit($course->name, 240, '').' (Salinan)';
+        $course->created_by = auth()->id();
+        $course->status = 'draft';
+        $course->save();
+        $this->redirectRoute(auth()->user()->managementRoute('class.edit'), ['course' => $course->id]);
+    }
+
+    public function export(): StreamedResponse
+    {
+        return LearningDocumentController::csv('program', ['Nama', 'Kategori', 'Status', 'Harga (Rp)'],
+            $this->courses()->lazy(200)->map(fn ($course) => [$course->name, $course->category, $course->statusLabel(), $course->price]));
+    }
+
+    private function courses(): Builder
+    {
+        return Course::query()
             ->with(['teacher', 'creator'])
             ->when($this->search, function ($q) {
                 $q->where(function ($sub) {
@@ -63,8 +90,12 @@ class Index extends Component
                 });
             })
             ->when($this->filterStatus, fn ($q) => $q->where('status', $this->filterStatus))
-            ->latest()
-            ->paginate(10);
+            ->latest('id');
+    }
+
+    public function render(): View
+    {
+        $courses = $this->courses()->paginate(10);
 
         $stats = [
             'total' => Course::count(),
@@ -74,7 +105,7 @@ class Index extends Component
         ];
 
         return view('livewire.features.operator.class.index', compact('courses', 'stats'))
-            ->layout('layouts.operator', [
+            ->layout('layouts.'.auth()->user()->role, [
                 'title' => 'Kelola Kelas | Kitajago',
                 'headerTitle' => 'Kelola Kelas',
             ]);

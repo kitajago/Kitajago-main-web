@@ -33,11 +33,11 @@ class Index extends Component
 
     public string $statusNote = '';
 
-    public bool $confirmHostClosed = true;
+    public bool $confirmHostClosed = false;
 
-    public bool $confirmMaterialFinished = true;
+    public bool $confirmMaterialFinished = false;
 
-    public bool $confirmAttendanceNotified = true;
+    public bool $confirmAttendanceNotified = false;
 
     // Delete confirmation modal state
     public bool $showDeleteModal = false;
@@ -75,26 +75,6 @@ class Index extends Component
         $this->calendarMonthOffset = 0;
     }
 
-    public function syncCalendar(): void
-    {
-        $this->feedbackMessage = 'Kalender pembelajaran berhasil disinkronkan dengan Google Calendar & Zoom.';
-    }
-
-    public function generateZoomLink(int $id): void
-    {
-        $session = CourseSession::find($id);
-        if ($session) {
-            $meetingId = rand(800, 899).' '.rand(1000, 9999).' '.rand(1000, 9999);
-            $cleanId = str_replace(' ', '', $meetingId);
-            $session->update([
-                'zoom_meeting_id' => $meetingId,
-                'zoom_link' => "https://zoom.us/j/{$cleanId}?pwd=Jago".rand(100, 999),
-                'zoom_passcode' => 'jago'.rand(1000, 9999),
-            ]);
-            $this->feedbackMessage = 'Tautan Zoom otomatis di-generate dan tersimpan untuk sesi: '.$session->title;
-        }
-    }
-
     public function openStatusModal(int $id): void
     {
         $session = CourseSession::with('batch.course', 'teacher')->find($id);
@@ -109,9 +89,9 @@ class Index extends Component
             default => 'completed',
         };
         $this->statusNote = '';
-        $this->confirmHostClosed = true;
-        $this->confirmMaterialFinished = true;
-        $this->confirmAttendanceNotified = true;
+        $this->confirmHostClosed = false;
+        $this->confirmMaterialFinished = false;
+        $this->confirmAttendanceNotified = false;
         $this->showStatusModal = true;
     }
 
@@ -127,16 +107,18 @@ class Index extends Component
             return;
         }
 
+        $this->validate([
+            'targetStatus' => ['required', 'in:scheduled,ongoing,completed,cancelled'],
+            'statusNote' => ['nullable', 'string', 'max:2000'],
+            'confirmHostClosed' => ['accepted_if:targetStatus,completed'],
+            'confirmMaterialFinished' => ['accepted_if:targetStatus,completed'],
+            'confirmAttendanceNotified' => ['accepted_if:targetStatus,completed'],
+        ]);
         $session = CourseSession::find($this->selectedSessionId);
         if (! $session) {
             $this->closeStatusModal();
 
             return;
-        }
-
-        $validStatuses = ['scheduled', 'ongoing', 'completed', 'cancelled'];
-        if (! in_array($this->targetStatus, $validStatuses, true)) {
-            $this->targetStatus = 'completed';
         }
 
         $notes = $session->internal_notes ?? '';
@@ -263,7 +245,7 @@ class Index extends Component
             'scheduledCount' => CourseSession::where('status', 'scheduled')->count(),
             'ongoingCount' => CourseSession::where('status', 'ongoing')->count(),
             'completedCount' => CourseSession::where('status', 'completed')->count(),
-        ])->layout('layouts.operator', [
+        ])->layout('layouts.'.auth()->user()->role, [
             'title' => 'Sesi & Jadwal | Kitajago',
             'headerTitle' => 'Sesi & Jadwal Pembelajaran',
         ]);

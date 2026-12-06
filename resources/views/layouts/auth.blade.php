@@ -123,14 +123,10 @@
             <p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">© {{ date('Y') }}
                 Kitajago
                 Education Platform. Seluruh hak cipta dilindungi undang-undang.</p>
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-gutter"><a
-                    class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
-                    href="#">Pusat Bantuan</a><a
-                    class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
-                    href="#">Kebijakan Privasi</a><a
-                    class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
-                    href="#">Syarat &amp; Ketentuan</a>
-            </div>
+            <div class="flex flex-wrap gap-3"><a href="{{ route('landing') }}#faq">Pusat bantuan</a>
+                @foreach($policyLinks ?? [] as $key => $content)
+                    @if(filled($content))<a href="{{ route('public.policy', $key) }}">{{ $key === 'privacy' ? 'Kebijakan privasi' : 'Syarat dan ketentuan' }}</a>@endif
+                @endforeach</div>
         </div>
     </footer>
     <x-sweet-alert />

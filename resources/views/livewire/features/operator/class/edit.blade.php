@@ -3,11 +3,11 @@
 
         {{-- Breadcrumb --}}
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 pt-2">
-            <a wire:navigate href="{{ route('operator.dashboard') }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('dashboard')) }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
                 Beranda
             </a>
             <span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
-            <a wire:navigate href="{{ route('operator.class.index') }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.index')) }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
                 Kelola Kelas
             </a>
             <span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
@@ -23,12 +23,12 @@
                 </p>
             </div>
             <div class="flex items-center gap-2 self-start sm:self-auto">
-                <a wire:navigate href="{{ route('operator.class.show', $course) }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.show'), $course) }}"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-blue font-label-md text-[13px] font-semibold transition-all">
                     <span class="material-symbols-outlined text-[18px]">visibility</span>
                     <span>Lihat Detail</span>
                 </a>
-                <a wire:navigate href="{{ route('operator.class.index') }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.index')) }}"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-[13px] font-semibold transition-all">
                     <span class="material-symbols-outlined text-[18px]">arrow_back</span>
                     <span>Kembali</span>
@@ -38,6 +38,8 @@
 
         {{-- Form Card --}}
         <form wire:submit="update" class="rounded-[24px] bg-surface-container-lowest shadow-sm p-6 sm:p-8 flex flex-col gap-6">
+            <div class="grid gap-4 md:grid-cols-2"><label>Format belajar<select wire:model="studyFormat" class="block w-full rounded-xl border p-2"><option value="">Belum ditentukan</option><option>Webinar</option><option>Private</option><option>Offline</option></select></label>
+            <label>Tingkat / jenjang<input wire:model="level" class="block w-full rounded-xl border p-2" maxlength="100"></label></div>
 
             {{-- Section 1: Informasi Dasar --}}
             <div class="flex flex-col gap-4">
@@ -170,7 +172,7 @@
 
             {{-- Form Footer Actions --}}
             <div class="pt-4 border-t border-surface-container flex items-center justify-end gap-3">
-                <a wire:navigate href="{{ route('operator.class.index') }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.index')) }}"
                    class="px-6 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-[14px] font-semibold transition-all">
                     Batal
                 </a>

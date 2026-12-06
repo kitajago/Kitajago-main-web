@@ -97,7 +97,7 @@
                                     @endif
                                 </td>
                                 <td class="py-4 px-4 whitespace-nowrap">
-                                    <span class="font-mono text-on-surface-variant">{{ $item->file_size ?: 'Eksternal' }}</span>
+                                    <span class="font-mono text-on-surface-variant">{{ $item->hasStoredFile() ? $item->file_size : ($item->external_link ? 'Eksternal' : 'Perlu unggah ulang') }}</span>
                                 </td>
                                 <td class="py-4 px-4 whitespace-nowrap">
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full {{ $item->statusBadgeClasses() }} text-[11px]">
@@ -106,6 +106,8 @@
                                 </td>
                                 <td class="py-4 px-6 text-right whitespace-nowrap">
                                     <div class="inline-flex items-center gap-1">
+                                        @if($item->hasStoredFile())<a class="text-jk-blue" href="{{ route('learning.material', $item) }}">Unduh</a>@endif
+                                        <a class="text-jk-blue" href="{{ route('teacher.material.create', ['material' => $item->id]) }}">Revisi</a>
                                         @if($item->external_link)
                                             <a href="{{ $item->external_link }}" target="_blank" rel="noopener" class="p-2 rounded-lg hover:bg-surface-container text-jk-blue no-underline" title="Buka Tautan">
                                                 <span class="material-symbols-outlined text-[18px]">open_in_new</span>

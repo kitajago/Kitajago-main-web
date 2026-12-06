@@ -1,13 +1,16 @@
 <div class="flex flex-col w-full">
+    @if(session('error'))<p role="alert" class="rounded-xl bg-error-container p-3">{{ session('error') }}</p>@endif
     <div class="w-full max-w-[1160px] mx-auto flex flex-col gap-6">
+        @if($course->level || $course->study_format)<p class="rounded-xl bg-white p-4">{{ collect([$course->level, $course->study_format])->filter()->join(' · ') }}</p>@endif
+
 
         {{-- Breadcrumb --}}
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 pt-2">
-            <a wire:navigate href="{{ route('operator.dashboard') }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('dashboard')) }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
                 Beranda
             </a>
             <span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
-            <a wire:navigate href="{{ route('operator.class.index') }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
+            <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.index')) }}" class="font-label-sm text-[13px] text-on-surface-variant hover:text-jk-blue transition-colors">
                 Kelola Kelas
             </a>
             <span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
@@ -42,12 +45,12 @@
             </div>
 
             <div class="flex items-center gap-2.5 flex-wrap">
-                <a wire:navigate href="{{ route('operator.class.index') }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.index')) }}"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-[13px] font-semibold transition-all">
                     <span class="material-symbols-outlined text-[18px]">arrow_back</span>
                     <span>Kembali</span>
                 </a>
-                <a wire:navigate href="{{ route('operator.class.edit', $course) }}"
+                <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.edit'), $course) }}"
                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md text-[13px] font-semibold transition-all shadow-sm">
                     <span class="material-symbols-outlined text-[18px]">edit</span>
                     <span>Edit Kelas</span>
@@ -166,7 +169,7 @@
                         <div class="p-4 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-2">
                             <span class="material-symbols-outlined text-[28px] text-on-surface-variant/50">person_off</span>
                             <span class="font-body-sm text-on-surface-variant text-[13px]">Belum ada guru yang ditugaskan</span>
-                            <a wire:navigate href="{{ route('operator.class.edit', $course) }}"
+                            <a wire:navigate href="{{ route(auth()->user()->managementRoute('class.edit'), $course) }}"
                                class="text-jk-blue hover:underline font-label-sm text-[12px] font-semibold mt-1">
                                 Tugaskan Guru Sekarang
                             </a>
@@ -205,11 +208,11 @@
                         Lanjutkan pengelolaan dengan membuka batch atau menjadwalkan sesi belajar untuk kelas ini.
                     </p>
                     <div class="flex flex-col gap-2 pt-1">
-                        <a wire:navigate href="{{ route('operator.batch.index') }}"
+                        <a wire:navigate href="{{ route(auth()->user()->managementRoute('batch.index')) }}"
                            class="w-full py-2.5 px-4 rounded-xl bg-jk-blue text-jk-white hover:bg-jk-navy font-label-md text-[13px] font-semibold transition-all shadow-sm text-center">
                             Lihat Batch Terdaftar
                         </a>
-                        <a wire:navigate href="{{ route('operator.session.create') }}"
+                        <a wire:navigate href="{{ route(auth()->user()->managementRoute('session.create')) }}"
                            class="w-full py-2.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-jk-navy font-label-md text-[13px] font-semibold transition-all text-center">
                             Jadwalkan Sesi Baru
                         </a>

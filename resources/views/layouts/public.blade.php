@@ -7,8 +7,8 @@
   <meta content="Program belajar Matematika &amp; Numerasi via webinar live dan private class intensif bersama Kitajago. Kuota terbatas 50 peserta per batch!" name="description"/>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}"/>
-  <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}"/>
+  <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}"/>
+  <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}"/>
 
   <!-- Google Fonts: Montserrat & Poppins -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -254,18 +254,10 @@
             Platform belajar terstruktur yang terus berkembang. Belajar sampai benar-benar jago, dimulai dari Matematika &amp; Numerasi.
           </p>
           <div class="flex gap-3 mt-2.5">
-            <!-- Instagram -->
-            <a aria-label="Instagram" class="w-10 h-10 rounded-[10px] bg-white/[0.08] flex items-center justify-center text-white transition-all duration-250 hover:bg-accent hover:text-primary hover:-translate-y-0.5" href="https://instagram.com/[INSTAGRAM_ACCOUNT]" rel="noopener noreferrer" target="_blank">
-              <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-            </a>
-            <!-- TikTok -->
-            <a aria-label="TikTok" class="w-10 h-10 rounded-[10px] bg-white/[0.08] flex items-center justify-center text-white transition-all duration-250 hover:bg-accent hover:text-primary hover:-translate-y-0.5" href="https://tiktok.com/@[TIKTOK_ACCOUNT]" rel="noopener noreferrer" target="_blank">
-              <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
-            </a>
             <!-- WhatsApp -->
-            <a aria-label="WhatsApp" class="w-10 h-10 rounded-[10px] bg-white/[0.08] flex items-center justify-center text-white transition-all duration-250 hover:bg-accent hover:text-primary hover:-translate-y-0.5" href="https://wa.me/{{ config('app.whatsapp_number') }}" rel="noopener noreferrer" target="_blank">
+            @if(config('app.whatsapp_number'))<a aria-label="WhatsApp" class="w-10 h-10 rounded-[10px] bg-white/[0.08] flex items-center justify-center text-white transition-all duration-250 hover:bg-accent hover:text-primary hover:-translate-y-0.5" href="https://wa.me/{{ config('app.whatsapp_number') }}" rel="noopener noreferrer" target="_blank">
               <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            </a>
+            </a>@endif
           </div>
         </div>
 
@@ -273,10 +265,7 @@
         <div>
           <h4 class="text-white text-[16px] mb-5 font-bold">Katalog Kelas</h4>
           <ul class="list-none flex flex-col gap-3">
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#program">Matematika &amp; Numerasi</a></li>
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#program">IT &amp; Pemrograman (Segera)</a></li>
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#program">Robotik &amp; Otomasi (Segera)</a></li>
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#cara-belajar">Metode 90 Menit</a></li>
+            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#program">Semua program</a></li>
           </ul>
         </div>
 
@@ -298,9 +287,9 @@
           <p class="text-[13.5px] text-white/70 mb-3">
             Ada pertanyaan atau ingin konsultasi materi kelas? Chat admin kami sekarang.
           </p>
-          <a class="inline-flex items-center justify-center gap-2.5 py-2.5 px-[18px] text-[13.5px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="https://wa.me/{{ config('app.whatsapp_number') }}" rel="noopener noreferrer" target="_blank">
+          @if(config('app.whatsapp_number'))<a class="inline-flex items-center justify-center gap-2.5 py-2.5 px-[18px] text-[13.5px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39]" href="https://wa.me/{{ config('app.whatsapp_number') }}" rel="noopener noreferrer" target="_blank">
             Hubungi WhatsApp
-          </a>
+          </a>@endif
         </div>
       </div>
 

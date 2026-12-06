@@ -5,7 +5,6 @@ namespace App\Livewire\Features\Operator\Attendance;
 use App\Models\Attendance;
 use App\Models\Batch;
 use App\Models\CourseSession;
-use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Url;
@@ -53,22 +52,6 @@ class Index extends Component
         $this->editingSession = CourseSession::with(['batch.students', 'attendances'])->findOrFail($sessionId);
 
         $students = $this->editingSession->batch->students;
-
-        // Auto-enroll participants if empty
-        if ($students->isEmpty()) {
-            $participants = User::where('role', 'participant')->get();
-            $enrollments = [];
-            foreach ($participants as $idx => $participant) {
-                $nisNumber = sprintf('JK-%d-%03d', date('Y'), $participant->id * 7 + $idx);
-                $enrollments[$participant->id] = [
-                    'student_id_number' => $nisNumber,
-                    'status' => 'active',
-                ];
-            }
-            $this->editingSession->batch->students()->syncWithoutDetaching($enrollments);
-            $this->editingSession->load('batch.students');
-            $students = $this->editingSession->batch->students;
-        }
 
         $existingAttendances = $this->editingSession->attendances->keyBy('user_id');
 
@@ -120,26 +103,7 @@ class Index extends Component
             return;
         }
 
-        foreach ($this->modalAttendances as $studentId => $item) {
-            Attendance::updateOrCreate(
-                [
-                    'course_session_id' => $this->editingSession->id,
-                    'user_id' => $studentId,
-                ],
-                [
-                    'batch_id' => $this->editingSession->batch_id,
-                    'status' => $item['status'] ?? 'hadir',
-                    'notes' => ! empty(trim($item['notes'] ?? '')) ? trim($item['notes']) : null,
-                    'recorded_by' => Auth::id(),
-                    'recorded_at' => now(),
-                ]
-            );
-        }
-
-        $this->editingSession->update([
-            'attendance_status' => 'filled',
-            'attendance_filled_at' => now(),
-        ]);
+        $this->editingSession->recordAttendance(Auth::user(), $this->modalAttendances);
 
         $this->dispatchToast('Presensi sesi berhasil diperbarui oleh Operator!');
         $this->closeEditModal();
@@ -166,11 +130,15 @@ class Index extends Component
 
     public function sendWhatsappReminder(?int $sessionId = null): void
     {
-        $session = $sessionId ? CourseSession::with('teacher')->find($sessionId) : null;
-        $teacherName = $session?->teacher?->name ?? 'Guru Pengampu';
-        $phone = $session?->teacher?->phone_number ?? '+62 812-9844-3112';
+        $session = $sessionId ? CourseSession::with('batch.teacher')->findOrFail($sessionId) : null;
+        $teacher = $session?->batch?->teacher ?? Batch::with('teacher')->find($this->selectedBatchId)?->teacher;
+        $phone = preg_replace('/^0/', '62', preg_replace('/\D/', '', (string) $teacher?->phone_number));
+        if (! $phone) {
+            $this->dispatchToast('Nomor WhatsApp guru belum tersedia.');
 
-        $this->dispatchToast("Pengingat SLA berhasil dikirimkan ke {$teacherName} ({$phone}) via WhatsApp.");
+            return;
+        }
+        $this->redirect('https://wa.me/'.$phone.'?text='.rawurlencode('Mohon lengkapi presensi '.($session?->title ?? 'batch Anda').'.'));
     }
 
     public function dispatchToast(string $message): void
@@ -260,9 +228,8 @@ class Index extends Component
                 }
             }
 
-            $rate = $completedSessions > 0
-                ? (int) round(($hadirCount / $completedSessions) * 100)
-                : 100;
+            $recorded = $hadirCount + $izinCount + $sakitCount + $alpaCount;
+            $rate = $recorded > 0 ? (int) round($hadirCount / $recorded * 100) : null;
 
             $studentStats[$student->id] = [
                 'hadir' => $hadirCount,
@@ -285,7 +252,7 @@ class Index extends Component
         }
 
         // Calculate summary metrics
-        $filledSessionsCount = $sessions->where('attendance_status', 'filled')->count();
+        $filledSessionsCount = $sessions->whereIn('attendance_status', ['filled', 'locked'])->count();
         $unfilledCompletedSession = $sessions->where('status', 'completed')
             ->filter(fn ($s) => $s->attendance_status === 'unfilled' || empty($s->attendance_status))
             ->sortBy('date')
@@ -296,17 +263,14 @@ class Index extends Component
             ->count();
 
         $lowAttendanceCount = 0;
-        $totalRateSum = 0;
         foreach ($studentStats as $st) {
-            if ($st['rate'] < 75) {
+            if ($st['rate'] !== null && $st['rate'] < 75) {
                 $lowAttendanceCount++;
             }
-            $totalRateSum += $st['rate'];
         }
 
-        $overallAverageRate = $students->count() > 0
-            ? round($totalRateSum / $students->count(), 1)
-            : 0;
+        $rates = collect($studentStats)->pluck('rate')->filter(fn ($rate) => $rate !== null);
+        $overallAverageRate = $rates->isEmpty() ? null : round($rates->avg(), 1);
 
         return view('livewire.features.operator.attendance.index', [
             'batches' => $batches,

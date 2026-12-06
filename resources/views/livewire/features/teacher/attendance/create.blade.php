@@ -1,4 +1,5 @@
 <div>
+    @if($errors->any())<p role="alert" class="bg-error-container p-3">{{ $errors->first() }}</p>@endif
     <div class="flex flex-col w-full max-w-[1160px] mx-auto pb-24">
         <!-- Toast Notification -->
         @if($showToast)<span data-swal-notification hidden>{{ $toastMessage }}</span>@endif
@@ -35,17 +36,7 @@
                     </div>
                 </div>
 
-                <!-- Mode Selector Toggle -->
-                <div class="flex items-center bg-surface-container-low p-1.5 rounded-xl self-start md:self-auto shadow-sm">
-                    <button wire:click="setMode('active')" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all {{ $mode === 'active' ? 'bg-jk-white text-jk-blue shadow-sm' : 'text-on-surface-variant hover:text-on-surface' }}">
-                        <span class="w-2 h-2 rounded-full bg-jk-lime"></span>
-                        <span>Mode Pengisian Aktif</span>
-                    </button>
-                    <button wire:click="setMode('locked')" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all {{ $mode === 'locked' ? 'bg-jk-white text-jk-blue shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface' }}">
-                        <span class="material-symbols-outlined text-[16px]">lock</span>
-                        <span>Mode Terkunci (🔒)</span>
-                    </button>
-                </div>
+                <span class="rounded-xl bg-surface-container-low p-2">{{ $session->isAttendanceLocked() ? 'Presensi terkunci' : 'Pengisian presensi' }}</span>
             </div>
 
             <!-- Session Meta Card & Notice -->
@@ -230,7 +221,7 @@
                             @forelse($students as $index => $student)
                                 @php
                                     $currentStatus = $attendances[$student->id]['status'] ?? 'hadir';
-                                    $studentNis = $student->pivot->student_id_number ?? ('STU-'.$student->id);
+                                    $studentNis = $student->pivot->student_id_number ?? '—';
                                     $initials = strtoupper(substr($student->name, 0, 2));
                                 @endphp
                                 <tr class="hover:bg-surface-container-low/60 transition-colors">
@@ -314,10 +305,7 @@
                                 <span>Simpan &amp; Kunci Sesi</span>
                             </button>
                         @else
-                            <button wire:click="setMode('active')" type="button" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-jk-blue hover:bg-primary text-white font-label-md text-xs font-semibold shadow-sm transition-all">
-                                <span class="material-symbols-outlined text-[18px]">lock_open</span>
-                                <span>Buka Mode Edit</span>
-                            </button>
+                            <span>Presensi terkunci. Hubungi operator untuk membukanya.</span>
                         @endif
                     </div>
                 </div>

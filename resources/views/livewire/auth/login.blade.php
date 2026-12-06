@@ -8,7 +8,15 @@
                 Silakan masukkan detail akun untuk mengakses ruang kelas dan rekaman sesi belajarmu.
             </p>
         </div>
-        <!-- Form Area -->
+        @if(session('message'))<p role="status">{{ session('message') }}</p>@endif
+        @if(session('login_challenge'))
+            <form wire:submit="verifyCode" class="space-y-4">
+                <label>Kode verifikasi dari email<input class="block rounded-xl border p-3" wire:model="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+                @error('code')<p role="alert">{{ $message }}</p>@enderror
+                <button class="rounded-xl bg-jk-blue px-4 py-2 text-white">Verifikasi</button>
+                <button type="button" wire:click="restart">Kembali ke login</button>
+            </form>
+        @else
         <form class="flex flex-col gap-space-md" wire:submit="login">
             <!-- Email / WhatsApp Input -->
             <div class="flex flex-col gap-space-xs">
@@ -39,7 +47,7 @@
                         Kata Sandi
                     </label>
                     <a class="font-label-sm text-label-sm text-jk-blue hover:underline font-semibold transition-colors"
-                        href="#">
+                        href="{{ route('password.request') }}">
                         Lupa Kata Sandi?
                     </a>
                 </div>
@@ -80,6 +88,8 @@
                 <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
             </button>
         </form>
+        @endif
+        @if(config('services.google.client_id') && config('services.google.client_secret') && !session('login_challenge'))
         <!-- Divider Atau -->
         <div class="relative flex items-center justify-center my-0.5">
             <div class="w-full h-px bg-surface-container-high"></div>
@@ -88,9 +98,9 @@
             </span>
         </div>
         <!-- Tombol Google Login -->
-        <button
+        <a href="{{ route('google.start') }}"
             class="w-full h-12 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-sm hover:bg-surface-container-low transition-all"
-            style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" type="button">
+            style="box-shadow: 0 0 0 1px rgba(27, 70, 109, 0.14);" >
             <svg class="w-5 h-5" viewbox="0 0 24 24">
                 <path
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -106,7 +116,8 @@
                     fill="#EA4335"></path>
             </svg>
             <span>Lanjutkan dengan Akun Google</span>
-        </button>
+        </a>
+        @endif
         <!-- Tautan Registrasi -->
         <div class="text-center pt-1">
             <p class="font-body-md text-body-md text-on-surface-variant">
@@ -125,11 +136,11 @@
                 <span class="font-label-sm text-label-sm text-on-surface">Butuh bantuan
                     login?</span>
             </div>
-            <a class="font-label-sm text-label-sm text-jk-blue font-semibold hover:text-jk-navy flex items-center gap-1 transition-colors"
+            @if(config('app.whatsapp_number'))<a class="font-label-sm text-label-sm text-jk-blue font-semibold hover:text-jk-navy flex items-center gap-1 transition-colors"
                 href="https://wa.me/{{ config('app.whatsapp_number') }}" rel="noopener noreferrer" target="_blank">
                 <span>Hubungi WA Admin</span>
                 <span class="material-symbols-outlined text-[14px]">open_in_new</span>
-            </a>
+            </a>@endif
         </div>
         <script>
             // Toggle Password Visibility

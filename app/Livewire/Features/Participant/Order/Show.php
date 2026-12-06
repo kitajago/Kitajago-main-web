@@ -2,23 +2,32 @@
 
 namespace App\Livewire\Features\Participant\Order;
 
+use App\Models\Order;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 use Livewire\Component;
 
 class Show extends Component
 {
-    public string $orderId = 'KJ-2025-0641';
+    public ?Order $order = null;
 
-    public function mount(?string $order = null): void
+    public function mount(?Order $order = null): void
     {
-        if ($order) {
-            $this->orderId = $order;
-        }
+        $orders = auth()->user()->orders();
+        $this->order = $order?->exists ? $orders->findOrFail($order->id) : $orders->latest('id')->first();
     }
 
-    public function render()
+    public function cancel(): void
     {
-        return view('livewire.features.participant.order.show')->layout('layouts.participant', [
-            'title' => 'Detail Order #'.$this->orderId.' | Kitajago',
-        ]);
+        abort_unless($this->order, 404);
+        $this->order->cancel(auth()->user());
+        $this->order->refresh();
+    }
+
+    public function render(): View
+    {
+        return view('livewire.features.participant.order.show', [
+            'instructions' => DB::table('portal_settings')->where('key', 'payment_instructions')->value('value'),
+        ])->layout('layouts.participant', ['title' => 'Detail Pesanan | Kitajago']);
     }
 }

@@ -42,7 +42,7 @@ Route::middleware(['auth', 'role:operator'])->prefix('operator')->name('operator
 
     Route::prefix('material')->name('material.')->group(function () {
         Route::livewire('/', Operator\Material\Index::class)->name('index');
-        Route::livewire('/detail', Operator\Material\Show::class)->name('show');
+        Route::livewire('/detail/{material?}', Operator\Material\Show::class)->name('show');
     });
 
     Route::prefix('attendance')->name('attendance.')->group(function () {

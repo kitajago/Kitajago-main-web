@@ -7,10 +7,12 @@ use App\Models\CourseSession;
 use App\Models\User;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class Form extends Component
 {
+    #[Locked]
     public ?int $sessionId = null;
 
     public ?int $batchId = null;
@@ -62,7 +64,7 @@ class Form extends Component
             $this->description = $session->description;
             $this->internalNotes = $session->internal_notes;
         } else {
-            $firstBatch = Batch::with('teacher')->first();
+            $firstBatch = request()->filled('batch_id') ? Batch::with('teacher')->findOrFail(request()->integer('batch_id')) : Batch::with('teacher')->first();
             if ($firstBatch) {
                 $this->batchId = $firstBatch->id;
                 $this->teacherId = $firstBatch->teacher_id;
@@ -147,15 +149,6 @@ class Form extends Component
         $this->checkScheduleConflict();
     }
 
-    public function generateZoomCredentials(): void
-    {
-        $meetingId = rand(800, 899).' '.rand(1000, 9999).' '.rand(1000, 9999);
-        $cleanId = str_replace(' ', '', $meetingId);
-        $this->zoomMeetingId = $meetingId;
-        $this->zoomPasscode = 'jago'.rand(1000, 9999);
-        $this->zoomLink = "https://zoom.us/j/{$cleanId}?pwd=JagoAuto".rand(100, 999);
-    }
-
     public function save(): void
     {
         $this->validate([
@@ -163,13 +156,13 @@ class Form extends Component
             'title' => ['required', 'string', 'max:255'],
             'sessionNumber' => ['required', 'integer', 'min:1', 'max:99'],
             'date' => ['required', 'date'],
-            'startTime' => ['required'],
-            'endTime' => ['required'],
-            'teacherId' => ['nullable', 'exists:users,id'],
-            'zoomLink' => ['nullable', 'url', 'max:255'],
+            'startTime' => ['required', 'date_format:H:i'],
+            'endTime' => ['required', 'date_format:H:i', 'after:startTime'],
+            'teacherId' => ['nullable', 'exists:users,id,role,teacher'],
+            'zoomLink' => ['nullable', 'url:http,https', 'max:255'],
             'zoomMeetingId' => ['nullable', 'string', 'max:100'],
             'zoomPasscode' => ['nullable', 'string', 'max:100'],
-            'recordingLink' => ['nullable', 'url', 'max:255'],
+            'recordingLink' => ['nullable', 'url:http,https', 'max:255'],
             'status' => ['required', Rule::in(['scheduled', 'ongoing', 'completed', 'cancelled'])],
             'description' => ['nullable', 'string', 'max:1500'],
             'internalNotes' => ['nullable', 'string', 'max:1500'],
@@ -182,6 +175,13 @@ class Form extends Component
             'zoomLink.url' => 'Format tautan Zoom tidak valid.',
         ]);
 
+        $this->teacherId = Batch::findOrFail($this->batchId)->teacher_id;
+        $this->checkScheduleConflict();
+        if ($this->conflictWarning && $this->status !== 'cancelled') {
+            $this->addError('startTime', $this->conflictWarning);
+
+            return;
+        }
         $data = [
             'batch_id' => $this->batchId,
             'title' => $this->title,
@@ -209,7 +209,7 @@ class Form extends Component
             session()->flash('message', "Sesi \"{$session->title}\" berhasil ditambahkan ke jadwal.");
         }
 
-        $this->redirect(route('operator.session.index'), navigate: true);
+        $this->redirect(route(auth()->user()->managementRoute('session.index')), navigate: true);
     }
 
     public function render(): View
@@ -225,7 +225,7 @@ class Form extends Component
             'selectedBatch' => $selectedBatch,
             'assignedTeacher' => $assignedTeacher,
             'isEdit' => (bool) $this->sessionId,
-        ])->layout('layouts.operator', [
+        ])->layout('layouts.'.auth()->user()->role, [
             'title' => ($this->sessionId ? 'Edit Sesi' : 'Tambah Sesi').' | Kitajago',
             'headerTitle' => $this->sessionId ? 'Edit Sesi Webinar' : 'Tambah Sesi Pembelajaran',
         ]);

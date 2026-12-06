@@ -2,14 +2,6 @@
 
 namespace App\Livewire\Features\Admin\Order;
 
-use Livewire\Component;
+use App\Livewire\Features\Operator\Order\Index as ManageOrders;
 
-class Index extends Component
-{
-    public function render()
-    {
-        return view('livewire.features.admin.order.index')->layout('layouts.admin', [
-            'title' => 'Order & Pembayaran | Kitajago Admin',
-        ]);
-    }
-}
+class Index extends ManageOrders {}

@@ -9,93 +9,18 @@ use Livewire\Component;
 
 class Index extends Component
 {
+    #[Url(as: 'batch_id')]
+    public ?int $batchId = null;
+
     #[Url(as: 'tab')]
     public string $activeTab = 'all'; // all, pending, approved, revision
 
     #[Url(as: 'q')]
     public string $search = '';
 
-    public bool $showReviewModal = false;
-
-    public ?CourseMaterial $reviewingMaterial = null;
-
-    public string $curatorNotes = '';
-
-    public string $toastMessage = '';
-
-    public bool $showToast = false;
-
-    public function setTab(string $tab): void
-    {
-        $this->activeTab = $tab;
-    }
-
-    public function openReviewModal(int $id): void
-    {
-        $this->reviewingMaterial = CourseMaterial::with(['batch.course', 'teacher', 'session'])->findOrFail($id);
-        $this->curatorNotes = (string) ($this->reviewingMaterial->curator_notes ?? '');
-        $this->showReviewModal = true;
-    }
-
-    public function closeReviewModal(): void
-    {
-        $this->showReviewModal = false;
-        $this->reviewingMaterial = null;
-        $this->curatorNotes = '';
-    }
-
-    public function approveMaterial(?int $id = null): void
-    {
-        $material = $id
-            ? CourseMaterial::findOrFail($id)
-            : $this->reviewingMaterial;
-
-        if (! $material) {
-            return;
-        }
-
-        $material->update([
-            'status' => 'approved',
-            'curator_notes' => ! empty(trim($this->curatorNotes)) ? trim($this->curatorNotes) : 'Disetujui oleh Operator.',
-        ]);
-
-        $this->dispatchToast("Materi '{$material->title}' berhasil disetujui!");
-        $this->closeReviewModal();
-    }
-
-    public function rejectMaterialWithRevision(?int $id = null): void
-    {
-        $material = $id
-            ? CourseMaterial::findOrFail($id)
-            : $this->reviewingMaterial;
-
-        if (! $material) {
-            return;
-        }
-
-        $material->update([
-            'status' => 'revision',
-            'curator_notes' => ! empty(trim($this->curatorNotes)) ? trim($this->curatorNotes) : 'Perlu revisi sesuai catatan kurasi operator.',
-        ]);
-
-        $this->dispatchToast("Catatan revisi untuk '{$material->title}' berhasil dikirim ke guru pengampu!");
-        $this->closeReviewModal();
-    }
-
-    public function dispatchToast(string $message): void
-    {
-        $this->toastMessage = $message;
-        $this->showToast = true;
-    }
-
-    public function closeToast(): void
-    {
-        $this->showToast = false;
-    }
-
     public function render(): View
     {
-        $query = CourseMaterial::with(['batch.course', 'teacher', 'session']);
+        $query = CourseMaterial::with(['batch.course', 'teacher', 'session'])->when($this->batchId, fn ($q) => $q->where('batch_id', $this->batchId));
 
         if ($this->activeTab === 'pending') {
             $query->where('status', 'pending');
@@ -121,7 +46,7 @@ class Index extends Component
 
         $materials = $query->latest()->get();
 
-        $allMaterials = CourseMaterial::all();
+        $allMaterials = CourseMaterial::when($this->batchId, fn ($q) => $q->where('batch_id', $this->batchId))->get(['status']);
         $totalCount = $allMaterials->count();
         $pendingCount = $allMaterials->where('status', 'pending')->count();
         $approvedCount = $allMaterials->where('status', 'approved')->count();
@@ -133,7 +58,7 @@ class Index extends Component
             'pendingCount' => $pendingCount,
             'approvedCount' => $approvedCount,
             'revisionCount' => $revisionCount,
-        ])->layout('layouts.operator', [
+        ])->layout('layouts.'.auth()->user()->role, [
             'title' => 'Review Materi Modul | Kitajago Operator',
             'headerTitle' => 'Review Materi Modul',
         ]);
