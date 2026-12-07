@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\DuitkuPaymentController;
 use App\Http\Controllers\LearningDocumentController;
 use App\Livewire\Public\Landing;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+
+Route::post('/payments/duitku/callback', DuitkuPaymentController::class)->name('duitku.callback');
 
 Route::livewire('/', Landing::class)->name('landing');
 

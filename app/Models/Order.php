@@ -117,7 +117,12 @@ class Order extends Model
     public function confirm(User $staff): void
     {
         abort_unless($staff->hasRole('admin', 'operator'), 403);
-        DB::transaction(function () use ($staff) {
+        $this->settle($staff->id);
+    }
+
+    public function settle(?int $confirmedBy): void
+    {
+        DB::transaction(function () use ($confirmedBy) {
             $batch = Batch::lockForUpdate()->findOrFail($this->batch_id);
             $order = self::lockForUpdate()->findOrFail($this->id);
             if ($order->status === 'paid') {
@@ -131,7 +136,7 @@ class Order extends Model
                 throw ValidationException::withMessages(['order' => 'Kuota peserta sudah penuh.']);
             }
 
-            $order->enroll($batch, $staff->id);
+            $order->enroll($batch, $confirmedBy);
         }, 3);
     }
 

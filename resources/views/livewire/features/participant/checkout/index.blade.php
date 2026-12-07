@@ -6,7 +6,9 @@
         <form class="rounded-2xl border border-jk-line bg-white p-5 shadow-sm space-y-4" wire:submit="checkout">@if ($errors->any())
         <div role="alert" class="rounded-xl bg-error-container p-3 text-on-error-container">{{ $errors->first() }}</div>
     @endif
-            @if ($batch->fee())<p>Pesanan menahan satu kursi selama 24 jam. Akses kelas dibuka setelah pembayaran dikonfirmasi oleh tim Kitajago.</p>
+            @if ($batch->fee() && filled(config('services.duitku.key')))
+                <p>Setelah membuat pesanan, kamu akan diarahkan ke Duitku Sandbox untuk simulasi pembayaran.</p>
+            @elseif ($batch->fee())<p>Pesanan menahan satu kursi selama 24 jam. Akses kelas dibuka setelah pembayaran dikonfirmasi oleh tim Kitajago.</p>
                 <p class="whitespace-pre-line">{{ $instructions ?: 'Hubungi tim Kitajago untuk petunjuk pembayaran manual.' }}</p>
             @endif
             <label class="block">Kode promo (opsional)<input wire:model="promoCode" class="w-full rounded-xl border border-jk-line bg-white px-3 py-2.5" maxlength="60"></label>

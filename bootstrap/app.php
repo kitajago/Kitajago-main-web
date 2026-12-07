@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->preventRequestForgery(except: ['payments/duitku/callback']);
         $middleware->web(append: [AuthenticateSession::class]);
         $middleware->alias([
             'role' => CheckRole::class,
