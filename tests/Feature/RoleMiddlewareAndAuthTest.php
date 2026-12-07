@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Livewire\Auth\Login;
+use App\Livewire\Auth\Register;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -12,6 +14,23 @@ use Tests\TestCase;
 class RoleMiddlewareAndAuthTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_new_participant_can_checkout_without_email_confirmation(): void
+    {
+        Notification::fake();
+        Livewire::test(Register::class)
+            ->set('name', 'Peserta Sandbox')
+            ->set('email', 'sandbox@example.org')
+            ->set('password', 'sandbox-password')
+            ->set('password_confirmation', 'sandbox-password')
+            ->set('terms', true)
+            ->call('register')
+            ->assertRedirect(route('participant.dashboard'));
+
+        $this->assertAuthenticated();
+        $this->get(route('participant.checkout.index'))->assertOk();
+        Notification::assertNothingSent();
+    }
 
     /**
      * @return array<string, array{0: string, 1: string}>

@@ -33,17 +33,22 @@ class Register extends Component
         $this->validate();
 
         $user = User::create([
+            'role' => 'participant',
             'name' => $this->name,
             'email' => $this->email,
             'phone_number' => $this->phone_number ?: null,
             'password' => $this->password,
         ]);
 
+        if (! config('auth.require_registration_email_verification')) {
+            $user->markEmailAsVerified();
+        }
+
         event(new Registered($user));
 
         Auth::login($user);
 
-        $this->redirect(route('verification.notice'));
+        $this->redirect(route($user->hasVerifiedEmail() ? $user->dashboardRoute() : 'verification.notice'));
     }
 
     public function render()

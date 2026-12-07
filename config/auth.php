@@ -4,6 +4,8 @@ use App\Models\User;
 
 return [
 
+    'require_registration_email_verification' => env('REQUIRE_REGISTRATION_EMAIL_VERIFICATION', false),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults
