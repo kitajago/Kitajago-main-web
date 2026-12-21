@@ -1,13 +1,17 @@
-name: Deploy Laravel Project on push to cPanel
+name: Deploy Kitajago over SSH
 
 on:
   push:
     branches:
       - main
 
+concurrency:
+  group: kitajago-production
+  cancel-in-progress: false
+
 jobs:
   web-deploy:
-    name: 🚀 Build & Deploy via Secure HTTPS Webhook
+    name: Build and deploy to kitajago.id
     runs-on: ubuntu-latest
 
     steps:
@@ -27,7 +31,7 @@ jobs:
         run: cp .env.example .env
 
       - name: 📦 Install Composer dependencies (production)
-        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress --ignore-platform-req=php+
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
         env:
           COMPOSER_MEMORY_LIMIT: -1
 
@@ -43,26 +47,70 @@ jobs:
       - name: 🏗 Build Vite assets
         run: npm run build
 
-      # ── Deploy via Webhook (Lightweight GET / No ModSecurity Block) ───
-      - name: 🚀 Trigger Deploy Webhook on Server
-        env:
-          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN || 'rapip_deploy_secret_key_884219' }}
+      - name: Prepare production files
         run: |
-          echo "Memicu Webhook Deploy di server..."
-          RESPONSE=$(curl -s -k "https://kitajago.rapipaja.my.id/public/deploy_hook.php?action=deploy&branch=${{ github.ref_name }}&token=$DEPLOY_TOKEN" 2>&1 || true)
-          echo "Response dari server:"
-          echo "$RESPONSE"
+          mkdir release
+          git archive HEAD | tar -x -C release
+          cp -a vendor release/vendor
+          mkdir -p release/public/build
+          cp -a public/build/. release/public/build/
 
-          if ! echo "$RESPONSE" | grep -q '"status":"success"'; then
-            echo "Mencoba fallback via HTTP..."
-            RESPONSE=$(curl -s "http://kitajago.rapipaja.my.id/public/deploy_hook.php?action=deploy&branch=${{ github.ref_name }}&token=$DEPLOY_TOKEN" 2>&1 || true)
-            echo "Response fallback:"
-            echo "$RESPONSE"
-          fi
+      - name: Install SSH deployment tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sshpass rsync
 
-          if echo "$RESPONSE" | grep -q '"status":"success"'; then
-            echo "✅ DEPLOYMENT BERHASIL 100%!"
-          else
-            echo "❌ Response belum success, cek pesan di atas."
+      - name: Deploy to kitajago.id
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          SSH_HOST_KEY: ${{ vars.SSH_HOST_KEY }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$SSH_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ || ! "$SSH_USERNAME" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$ || -z "$SSHPASS" ]]; then
+            echo "::error::Set SSH_HOST, SSH_USERNAME and SSH_PASSWORD in repository secrets."
             exit 1
           fi
+          if [[ ! "$SSH_PORT" =~ ^[0-9]{1,5}$ ]] || (( 10#$SSH_PORT < 1 || 10#$SSH_PORT > 65535 )); then
+            echo "::error::SSH_PORT must be a port number from 1 to 65535."
+            exit 1
+          fi
+          if [[ ! "$SSH_HOST_KEY" =~ ^ssh-ed25519[[:blank:]]+[A-Za-z0-9+/=]+([[:blank:]]+[^[:cntrl:]]*)?$ ]]; then
+            echo "::error::Set SSH_HOST_KEY to the hosting provider's verified Ed25519 SSH host public key."
+            exit 1
+          fi
+
+          umask 077
+          known_hosts=$(mktemp)
+          trap 'rm -f "$known_hosts"' EXIT
+          read -r key_type key_body _ <<< "$SSH_HOST_KEY"
+          printf 'kitajago-deploy %s %s\n' "$key_type" "$key_body" > "$known_hosts"
+          ssh-keygen -lf "$known_hosts" >/dev/null
+          ssh_options=(-p "$SSH_PORT" -o "UserKnownHostsFile=$known_hosts" -o HostKeyAlias=kitajago-deploy -o HostKeyAlgorithms=ssh-ed25519 -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o NumberOfPasswordPrompts=1)
+          destination="$SSH_USERNAME@$SSH_HOST"
+          deploy_dir="domains/kitajago.id/public_html"
+
+          sshpass -e ssh "${ssh_options[@]}" "$destination" 'sh -s' <<'REMOTE'
+          set -eu
+          cd "$HOME/domains/kitajago.id/public_html"
+          test -f .env || { echo "Production .env is missing."; exit 1; }
+          command -v rsync >/dev/null || { echo "rsync is required on the hosting server."; exit 1; }
+          php -r 'exit(PHP_VERSION_ID < 80400 ? 1 : 0);' || { echo "The hosting SSH CLI must use PHP 8.4 or newer."; exit 1; }
+          REMOTE
+
+          printf -v rsync_shell '%q ' sshpass -e ssh "${ssh_options[@]}"
+          rsync -rlt --delay-updates --omit-dir-times \
+            --exclude='.env' --exclude='.env.*' --exclude='/storage/' \
+            --exclude='/database/*.sqlite*' --exclude='/public/storage' \
+            --exclude='/public/deploy_hook.php' \
+            -e "$rsync_shell" release/ "$destination:$deploy_dir/"
+
+          sshpass -e ssh "${ssh_options[@]}" "$destination" 'sh -s' <<'REMOTE'
+          set -eu
+          cd "$HOME/domains/kitajago.id/public_html"
+          mkdir -p bootstrap/cache storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs
+          php artisan optimize:clear --no-interaction
+          php artisan migrate --force --no-interaction
+          REMOTE
