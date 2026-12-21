@@ -51,6 +51,8 @@ class Landing extends Component
 
     public string $phone = '';
 
+    public string $message = '';
+
     public function mount(?string $program = null): void
     {
         $this->program = $program;
@@ -61,26 +63,60 @@ class Landing extends Component
     {
         $formats = self::Programs[$this->program]['services'] ?? [...array_keys(Course::PrivateServices), 'Offline'];
 
-        $this->validate([
+        $contact = $this->validate([
             'format' => ['required', Rule::in($formats)],
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:20'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:20', 'regex:/^\+?\d[\d ().-]*$/'],
+            'message' => ['nullable', 'string', 'max:1000'],
+        ], [
+            'name.required' => 'Nama wajib diisi.',
+            'phone.required' => 'Nomor WhatsApp wajib diisi.',
+            'phone.regex' => 'Masukkan nomor WhatsApp yang valid.',
+        ], [
+            'message' => 'pesan',
+            'phone' => 'nomor WhatsApp',
         ]);
-        $key = 'program-interest:'.request()->ip();
-        if (RateLimiter::tooManyAttempts($key, 5)) {
-            $this->addError('email', 'Tunggu sebentar sebelum mengirim kembali.');
+
+        $adminNumber = ltrim((string) config('app.whatsapp_number'), '+');
+        if (! ctype_digit($adminNumber)) {
+            $this->addError('contact', 'Nomor WhatsApp admin belum tersedia.');
 
             return;
         }
 
+        $key = 'program-interest:'.request()->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $this->addError('contact', 'Tunggu sebentar sebelum mengirim kembali.');
+
+            return;
+        }
+
+        $programLabel = Course::PrivateServices[$contact['format']]['label'] ?? $contact['format'];
+        $name = trim($contact['name']);
+        $email = strtolower(trim($contact['email'] ?? ''));
+        $phone = trim($contact['phone']);
+        $message = trim($contact['message'] ?? '');
+
         RateLimiter::hit($key);
         DB::table('program_interests')->insertOrIgnore([
-            'format' => $this->format, 'name' => trim($this->name), 'email' => strtolower(trim($this->email)),
-            'phone' => $this->phone ?: null, 'created_at' => now(), 'updated_at' => now(),
+            'format' => $contact['format'],
+            'name' => $name,
+            'email' => $email === '' ? null : $email,
+            'phone' => $phone,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
-        $this->reset('name', 'email', 'phone');
-        session()->flash('interest', 'Terima kasih. Admin KitaJago akan menghubungi Anda.');
+
+        $chat = "Halo Admin KitaJago, saya ingin bertanya tentang program berikut.\n\nProgram: {$programLabel}\nNama: {$name}\nWhatsApp: {$phone}";
+        if ($email !== '') {
+            $chat .= "\nEmail: {$email}";
+        }
+        if ($message !== '') {
+            $chat .= "\n\nPesan:\n{$message}";
+        }
+
+        $this->redirect('https://wa.me/'.$adminNumber.'?text='.rawurlencode($chat));
     }
 
     public function render(): View

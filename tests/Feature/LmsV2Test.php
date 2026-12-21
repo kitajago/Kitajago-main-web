@@ -54,11 +54,26 @@ class LmsV2Test extends TestCase
 
     public function test_guest_can_send_a_visit_enquiry_from_its_program_page(): void
     {
+        config(['app.whatsapp_number' => '+6281234567890']);
+        $chat = "Halo Admin KitaJago, saya ingin bertanya tentang program berikut.\n\nProgram: KitaJago Visit / Panggilan\nNama: Calon siswa\nWhatsApp: 081234567891\n\nPesan:\nBisa datang Sabtu & Minggu?\nLokasi: Bandung.";
+
         Livewire::test(Landing::class, ['program' => 'visit'])->assertSet('format', 'visit')->set('name', 'Calon siswa')
-            ->set('email', 'visit@example.test')->call('joinList')->assertHasNoErrors();
+            ->set('phone', '081234567891')->set('message', "Bisa datang Sabtu & Minggu?\nLokasi: Bandung.")
+            ->call('joinList')->assertHasNoErrors()->assertRedirect('https://wa.me/6281234567890?text='.rawurlencode($chat));
+
+        $this->assertDatabaseHas('program_interests', ['format' => 'visit', 'email' => null, 'phone' => '081234567891']);
 
         $operator = User::factory()->create(['role' => 'operator']);
-        Livewire::actingAs($operator)->test(ProgramInterests::class)->assertSee('visit@example.test')->assertSee('Visit / Panggilan');
+        Livewire::actingAs($operator)->test(ProgramInterests::class)->assertSee('081234567891')->assertSee('Visit / Panggilan');
+    }
+
+    public function test_guest_must_provide_a_name_and_whatsapp_number(): void
+    {
+        Livewire::test(Landing::class)->call('joinList')
+            ->assertHasErrors(['name' => 'required', 'phone' => 'required'])
+            ->assertNoRedirect();
+
+        $this->assertDatabaseCount('program_interests', 0);
     }
 
     public function test_landing_links_each_program_logo_to_its_public_page(): void

@@ -155,13 +155,12 @@
     @unless ($isFlex)
         <section id="cara-daftar" class="scroll-mt-24 py-14 md:py-20">
             <div class="mx-auto grid max-w-[1200px] gap-8 px-6 md:grid-cols-[0.75fr_1.25fr]">
-                <div><h2 class="text-3xl text-[color:var(--program-color,#03359a)]">Hubungi Admin</h2><p class="mt-3 max-w-sm">@if ($programDetails){{ $program === 'visit' ? 'Ceritakan kebutuhan dan lokasi belajar kamu untuk meminta penawaran.' : 'Tanyakan jadwal dan informasi pendaftaran kepada Admin KitaJago.' }}@else Tanyakan jadwal kelas privat atau minta penawaran Visit. Admin akan menindaklanjuti melalui kontak yang Anda kirim.@endif</p>
+                <div><h2 class="text-3xl text-[color:var(--program-color,#03359a)]">Hubungi Admin</h2><p class="mt-3 max-w-sm">@if ($programDetails){{ $program === 'visit' ? 'Ceritakan kebutuhan dan lokasi belajar kamu untuk meminta penawaran.' : 'Tanyakan jadwal dan informasi pendaftaran kepada Admin KitaJago.' }}@else Tanyakan jadwal kelas privat atau minta penawaran Visit.@endif Pesan dari form ini akan otomatis terisi di WhatsApp.</p>
                     @if (config('app.whatsapp_number'))
-                        <a href="https://wa.me/{{ config('app.whatsapp_number') }}" rel="noopener noreferrer" target="_blank" class="mt-4 inline-block font-bold text-primary hover:underline">Chat WhatsApp →</a>
+                        <a href="https://wa.me/{{ ltrim((string) config('app.whatsapp_number'), '+') }}" rel="noopener noreferrer" target="_blank" class="mt-4 inline-block font-bold text-primary hover:underline">Chat WhatsApp →</a>
                     @endif
                 </div>
                 <form wire:submit="joinList" class="grid gap-3 rounded-3xl border border-primary/10 bg-white p-5 shadow-custom-sm sm:grid-cols-2 sm:p-6">
-                    @if (session('interest')) <p role="status" class="rounded-xl bg-accent/20 p-3 text-primary sm:col-span-2">{{ session('interest') }}</p> @endif
                     @if ($errors->any()) <p role="alert" class="rounded-xl bg-red-50 p-3 text-red-700 sm:col-span-2">{{ $errors->first() }}</p> @endif
                     <label class="block text-sm font-semibold">Program
                         <select class="mt-1 block w-full rounded-xl border border-border-light p-2.5" wire:model.live="format">
@@ -171,9 +170,12 @@
                         </select>
                     </label>
                     <label class="block text-sm font-semibold">Nama<input class="mt-1 block w-full rounded-xl border border-border-light p-2.5" wire:model="name" autocomplete="name" required></label>
-                    <label class="block text-sm font-semibold">Email<input class="mt-1 block w-full rounded-xl border border-border-light p-2.5" type="email" wire:model="email" autocomplete="email" required></label>
-                    <label class="block text-sm font-semibold">WhatsApp (opsional)<input class="mt-1 block w-full rounded-xl border border-border-light p-2.5" type="tel" wire:model="phone" autocomplete="tel"></label>
-                    <button type="submit" wire:loading.attr="disabled" class="mt-2 w-fit rounded-full bg-accent px-5 py-2.5 font-bold text-primary disabled:opacity-60">{{ $format === 'visit' ? 'Minta penawaran Visit' : 'Kirim permintaan' }}</button>
+                    <label class="block text-sm font-semibold">Email (opsional)<input class="mt-1 block w-full rounded-xl border border-border-light p-2.5" type="email" wire:model="email" autocomplete="email"></label>
+                    <label class="block text-sm font-semibold">Nomor WhatsApp<input class="mt-1 block w-full rounded-xl border border-border-light p-2.5" type="tel" wire:model="phone" autocomplete="tel" maxlength="20" required></label>
+                    <label class="block text-sm font-semibold sm:col-span-2">Pesan (opsional)
+                        <textarea class="mt-1 block w-full rounded-xl border border-border-light p-2.5" wire:model="message" rows="3" maxlength="1000" placeholder="Contoh: Apakah ada jadwal kelas pada akhir pekan?"></textarea>
+                    </label>
+                    <button type="submit" wire:loading.attr="disabled" class="mt-2 w-fit rounded-full bg-accent px-5 py-2.5 font-bold text-primary disabled:opacity-60">Buka WhatsApp</button>
                 </form>
             </div>
         </section>

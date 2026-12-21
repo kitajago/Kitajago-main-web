@@ -134,8 +134,10 @@ class PortalFeaturesTest extends TestCase
 
     public function test_public_interest_teacher_grade_and_opt_in_testimonial_persist(): void
     {
+        config(['app.whatsapp_number' => '6281234567890']);
+
         Livewire::test(Landing::class)->set('name', 'Peminat Program')->set('email', 'peminat@example.test')
-            ->set('format', 'Offline')->call('joinList')->assertHasNoErrors();
+            ->set('phone', '081234567891')->set('format', 'Offline')->call('joinList')->assertHasNoErrors();
         $this->assertDatabaseHas('program_interests', ['format' => 'Offline', 'email' => 'peminat@example.test']);
         $teacher = User::factory()->create(['role' => 'teacher']);
         $student = User::factory()->create(['role' => 'participant']);
