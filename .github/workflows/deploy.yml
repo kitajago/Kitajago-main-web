@@ -51,7 +51,6 @@ jobs:
         run: |
           mkdir release
           git archive HEAD | tar -x -C release
-          cp -a vendor release/vendor
           mkdir -p release/public/build
           cp -a public/build/. release/public/build/
 
@@ -65,7 +64,6 @@ jobs:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
-          PRODUCTION_ENV: ${{ secrets.PRODUCTION_ENV }}
           SSH_HOST_KEY: ${{ vars.SSH_HOST_KEY || secrets.SSH_HOST_KEY }}
           SSH_PORT: ${{ vars.SSH_PORT || '22' }}
           HOSTING_PHP_BIN: ${{ vars.HOSTING_PHP_BIN }}
@@ -106,7 +104,6 @@ jobs:
             exit 1
           fi
 
-          preflight_status=0
           preflight_output=$(sshpass -e ssh "${ssh_options[@]}" "$destination" "sh -s -- '$HOSTING_PHP_BIN'" <<'REMOTE'
           set -eu
           cd "$HOME/domains/kitajago.id/public_html"
@@ -139,34 +136,18 @@ jobs:
           fi
           printf 'Using PHP CLI %s (%s)\n' "$php_bin" "$("$php_bin" -r 'echo PHP_VERSION;')" >&2
           printf 'KITAJAGO_PHP_BIN=%s\n' "$php_bin"
-          if [ ! -e .env ] && [ ! -L .env ]; then
-            exit 42
-          fi
-          test -s .env || { echo "Production .env exists but cannot be used. Check it in the hosting panel."; exit 1; }
+          test -s .env || { echo "Production .env is missing or empty. Set it up in the hosting panel." >&2; exit 1; }
+          test -f vendor/autoload.php || { echo "Production vendor/autoload.php is missing. Install Composer dependencies on the hosting server first." >&2; exit 1; }
           REMOTE
-          ) || preflight_status=$?
+          )
 
-          case "$preflight_status" in
-            0) ;;
-            42)
-              if [[ -z "$PRODUCTION_ENV" ]]; then
-                echo "::error::Production .env is missing. Upload the production .env to public_html once, or set the PRODUCTION_ENV repository secret."
-                exit 1
-              fi
-              printf '%s\n' "$PRODUCTION_ENV" | sshpass -e ssh "${ssh_options[@]}" "$destination" \
-                'set -euC; umask 077; cd "$HOME/domains/kitajago.id/public_html"; cat > .env; test -s .env'
-              echo "Production .env installed."
-              ;;
-            *) exit "$preflight_status" ;;
-          esac
-          unset PRODUCTION_ENV
           php_bin=$(printf '%s\n' "$preflight_output" | sed -n 's/^KITAJAGO_PHP_BIN=//p')
           if [[ ! "$php_bin" =~ ^/[a-zA-Z0-9_./-]+$ ]]; then
             echo "::error::Could not determine the remote PHP CLI path."
             exit 1
           fi
 
-          tar -C release --exclude='./.env' --exclude='./.env.*' --exclude='./storage' \
+          tar -C release --exclude='./.env' --exclude='./.env.*' --exclude='./vendor' --exclude='./storage' \
             --exclude='./database/*.sqlite*' --exclude='./public/storage' \
             --exclude='./public/deploy_hook.php' -czf "$RUNNER_TEMP/kitajago-release.tar.gz" .
           echo "Uploading Kitajago release over SSH..."
