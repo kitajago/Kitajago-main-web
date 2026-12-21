@@ -68,6 +68,7 @@ jobs:
           PRODUCTION_ENV: ${{ secrets.PRODUCTION_ENV }}
           SSH_HOST_KEY: ${{ vars.SSH_HOST_KEY || secrets.SSH_HOST_KEY }}
           SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          HOSTING_PHP_BIN: ${{ vars.HOSTING_PHP_BIN }}
         run: |
           set -euo pipefail
           if [[ ! "$SSH_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ || ! "$SSH_USERNAME" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$ || -z "$SSHPASS" ]]; then
@@ -100,18 +101,47 @@ jobs:
           fi
           destination="$SSH_USERNAME@$SSH_HOST"
 
+          if [[ -n "$HOSTING_PHP_BIN" && ! "$HOSTING_PHP_BIN" =~ ^/[a-zA-Z0-9_./-]+$ ]]; then
+            echo "::error::HOSTING_PHP_BIN must be the absolute path to the hosting PHP CLI."
+            exit 1
+          fi
+
           preflight_status=0
-          sshpass -e ssh "${ssh_options[@]}" "$destination" 'sh -s' <<'REMOTE' || preflight_status=$?
+          preflight_output=$(sshpass -e ssh "${ssh_options[@]}" "$destination" "sh -s -- '$HOSTING_PHP_BIN'" <<'REMOTE'
           set -eu
           cd "$HOME/domains/kitajago.id/public_html"
-          printf 'Connected to deployment directory: %s\n' "$PWD"
-          command -v tar >/dev/null || { echo "tar is required on the hosting server."; exit 1; }
-          php -r 'exit(PHP_VERSION_ID < 80400 ? 1 : 0);' || { echo "The hosting SSH CLI must use PHP 8.4 or newer."; exit 1; }
+          printf 'Connected to deployment directory: %s\n' "$PWD" >&2
+          command -v tar >/dev/null || { echo "tar is required on the hosting server." >&2; exit 1; }
+
+          select_php() {
+            for candidate do
+              if [ -n "$candidate" ] && [ -x "$candidate" ] && "$candidate" -r 'exit(PHP_SAPI === "cli" && PHP_VERSION_ID >= 80401 ? 0 : 1);'; then
+                printf '%s\n' "$candidate"
+                return 0
+              fi
+            done
+            return 1
+          }
+
+          if [ -n "$1" ]; then
+            php_bin=$(select_php "$1") || { echo "HOSTING_PHP_BIN does not point to PHP CLI 8.4.1 or newer." >&2; exit 1; }
+          else
+            php_bin=$(select_php \
+              "$(command -v php || true)" "$(command -v php8.4 || true)" \
+              /opt/cpanel/ea-php84/root/usr/bin/php /opt/alt/php84/usr/bin/php \
+              /usr/local/php84/bin/php /usr/local/bin/php84 /usr/bin/php8.4) || {
+                echo "PHP CLI 8.4.1 or newer was not found. Enable it in hosting or set HOSTING_PHP_BIN." >&2
+                exit 1
+              }
+          fi
+          printf 'Using PHP CLI %s (%s)\n' "$php_bin" "$("$php_bin" -r 'echo PHP_VERSION;')" >&2
+          printf 'KITAJAGO_PHP_BIN=%s\n' "$php_bin"
           if [ ! -e .env ] && [ ! -L .env ]; then
             exit 42
           fi
           test -s .env || { echo "Production .env exists but cannot be used. Check it in the hosting panel."; exit 1; }
           REMOTE
+          ) || preflight_status=$?
 
           case "$preflight_status" in
             0) ;;
@@ -127,6 +157,11 @@ jobs:
             *) exit "$preflight_status" ;;
           esac
           unset PRODUCTION_ENV
+          php_bin=$(printf '%s\n' "$preflight_output" | sed -n 's/^KITAJAGO_PHP_BIN=//p')
+          if [[ ! "$php_bin" =~ ^/[a-zA-Z0-9_./-]+$ ]]; then
+            echo "::error::Could not determine the remote PHP CLI path."
+            exit 1
+          fi
 
           tar -C release --exclude='./.env' --exclude='./.env.*' --exclude='./storage' \
             --exclude='./database/*.sqlite*' --exclude='./public/storage' \
@@ -145,11 +180,11 @@ jobs:
             printf "Release files installed in %s\n" "$PWD"
           ' < "$RUNNER_TEMP/kitajago-release.tar.gz"
 
-          sshpass -e ssh "${ssh_options[@]}" "$destination" 'sh -s' <<'REMOTE'
+          sshpass -e ssh "${ssh_options[@]}" "$destination" "sh -s -- '$php_bin'" <<'REMOTE'
           set -eu
           cd "$HOME/domains/kitajago.id/public_html"
           mkdir -p bootstrap/cache storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs
-          php artisan optimize:clear --no-interaction
-          php artisan migrate --force --no-interaction
+          "$1" artisan optimize:clear --no-interaction
+          "$1" artisan migrate --force --no-interaction
           printf 'Deployment completed in %s\n' "$PWD"
           REMOTE
