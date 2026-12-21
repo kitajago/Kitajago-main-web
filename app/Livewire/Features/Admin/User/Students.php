@@ -76,6 +76,10 @@ class Students extends Component
         abort_unless(auth()->user()->hasRole('admin'), 403);
         DB::transaction(function () use ($id) {
             $student = User::where('role', 'participant')->lockForUpdate()->findOrFail($id);
+            if (count($student->availableRoles()) > 1) {
+                throw ValidationException::withMessages(['delete' => 'Akun memiliki beberapa peran. Kelola akses akun dari Kelola User.']);
+            }
+
             if ($student->enrolledBatches()->exists() || $student->orders()->exists() || $student->attendances()->exists()
                 || DB::table('assessment_attempts')->where('user_id', $student->id)->exists()) {
                 throw ValidationException::withMessages(['delete' => 'Akun memiliki riwayat belajar. Nonaktifkan akun dari Kelola User.']);

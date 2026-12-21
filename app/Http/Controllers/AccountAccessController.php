@@ -40,7 +40,7 @@ class AccountAccessController extends Controller
         $result = Password::reset($request->only('email', 'password', 'password_confirmation', 'token'), function (User $user, string $password) use ($request) {
             $user->password = $password;
             $user->setRememberToken(Str::random(60));
-            if ($user->hasRole('teacher') && $user->invited_at && ! $user->activated_at) {
+            if (in_array('teacher', $user->availableRoles(), true) && $user->invited_at && ! $user->activated_at) {
                 $user->activated_at = now();
                 $user->email_verified_at = now();
                 $user->name = $request->input('name', $user->name);

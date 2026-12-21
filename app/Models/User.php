@@ -6,15 +6,20 @@ use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 
 #[Fillable(['name', 'email', 'phone_number', 'password', 'role', 'education', 'birth_date', 'guardian_name', 'guardian_phone', 'avatar_path', 'invited_at', 'activated_at'])]
 #[Hidden(['password', 'remember_token'])]
@@ -23,12 +28,45 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_LABELS = [
+        'participant' => 'Peserta Belajar',
+        'teacher' => 'Guru / Pengajar',
+        'admin' => 'Admin Kitajago',
+        'operator' => 'Operator Operasional',
+    ];
+
+    /** @return list<string> */
+    public function availableRoles(): array
+    {
+        return array_values(array_intersect(array_keys(self::ROLE_LABELS), [$this->role, ...($this->additional_roles ?? [])]));
+    }
+
+    #[Scope]
+    protected function withRole(Builder $query, string $role): void
+    {
+        $query->where(fn (Builder $users) => $users->where($users->qualifyColumn('role'), $role)
+            ->orWhereJsonContains($users->qualifyColumn('additional_roles'), $role));
+    }
+
+    public static function existsWithRole(string $role): Exists
+    {
+        return Rule::exists(self::class, 'id')
+            ->where(fn ($users) => $users->whereIn('id', self::query()->withRole($role)->select('id')));
+    }
+
+    public function activeRole(): string
+    {
+        $role = session('active_role.'.$this->getKey());
+
+        return in_array($role, $this->availableRoles(), true) ? $role : ($this->role ?? 'participant');
+    }
+
     /**
-     * Check whether the user has one of the given roles.
+     * Check the active role for authorization.
      */
     public function hasRole(string ...$roles): bool
     {
-        return in_array($this->role, $roles, true);
+        return in_array($this->activeRole(), $roles, true);
     }
 
     /**
@@ -36,12 +74,23 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function dashboardRoute(): string
     {
-        return match ($this->role) {
-            'admin' => 'admin.dashboard',
-            'teacher' => 'teacher.dashboard',
-            'operator' => 'operator.dashboard',
-            default => 'participant.dashboard',
-        };
+        $role = $this->activeRole();
+
+        return isset(self::ROLE_LABELS[$role]) ? $role.'.dashboard' : 'participant.dashboard';
+    }
+
+    public function loginRedirect(): RedirectResponse
+    {
+        session()->forget('active_role.'.$this->getKey());
+        $dashboard = route($this->dashboardRoute());
+
+        if (count($this->availableRoles()) > 1) {
+            session()->forget('url.intended');
+
+            return redirect($dashboard)->with('show_modules', true);
+        }
+
+        return $this->hasRole('participant') ? redirect()->intended($dashboard) : redirect($dashboard);
     }
 
     /**
@@ -49,12 +98,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function roleLabel(): string
     {
-        return match ($this->role) {
-            'admin' => 'Admin Kitajago',
-            'teacher' => 'Guru / Pengajar',
-            'operator' => 'Operator Operasional',
-            default => 'Peserta Belajar',
-        };
+        return self::ROLE_LABELS[$this->activeRole()] ?? self::ROLE_LABELS['participant'];
     }
 
     public function batches(): HasMany
@@ -79,7 +123,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function managementRoute(string $screen): string
     {
-        return $this->role === 'admin' ? 'admin.'.str_replace('class.', 'course.', $screen) : 'operator.'.$screen;
+        return $this->hasRole('admin') ? 'admin.'.str_replace('class.', 'course.', $screen) : 'operator.'.$screen;
     }
 
     public function sendLoginChallenge(bool $remember): void
@@ -111,6 +155,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected function casts(): array
     {
         return [
+            'additional_roles' => 'array',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];

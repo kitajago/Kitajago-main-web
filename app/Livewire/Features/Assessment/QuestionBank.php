@@ -133,6 +133,6 @@ class QuestionBank extends Component
             'questions' => Question::with('creator')->when($actor->hasRole('teacher'), fn (Builder $query) => $query
                 ->where(fn (Builder $scope) => $scope->where('status', 'approved')->orWhere('created_by', $actor->id)))
                 ->orderByRaw("CASE WHEN status = 'pending' THEN 0 ELSE 1 END")->latest('id')->paginate(12),
-        ])->layout('layouts.'.$actor->role, ['headerTitle' => 'Bank Soal']);
+        ])->layout('layouts.'.$actor->activeRole(), ['headerTitle' => 'Bank Soal']);
     }
 }

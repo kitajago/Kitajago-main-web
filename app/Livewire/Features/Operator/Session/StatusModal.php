@@ -93,7 +93,7 @@ class StatusModal extends Component
 
         return view('livewire.features.operator.session.status-modal', [
             'session' => $session,
-        ])->layout('layouts.'.auth()->user()->role, [
+        ])->layout('layouts.'.auth()->user()->activeRole(), [
             'title' => 'Update Status Sesi | Kitajago',
             'headerTitle' => 'Update Status Sesi Webinar',
         ]);

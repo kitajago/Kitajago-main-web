@@ -30,7 +30,7 @@ class Create extends Component
     #[Validate('nullable|string|max:2000')]
     public string $description = '';
 
-    #[Validate('nullable|exists:users,id,role,teacher')]
+    #[Validate]
     public ?int $teacherId = null;
 
     #[Validate('required|integer|min:1|max:200')]
@@ -45,7 +45,14 @@ class Create extends Component
     #[Computed]
     public function teachers(): Collection
     {
-        return User::where('role', 'teacher')->orderBy('name')->get(['id', 'name']);
+        return User::withRole('teacher')->orderBy('name')->get(['id', 'name']);
+    }
+
+    protected function rules(): array
+    {
+        return [
+            'teacherId' => ['nullable', User::existsWithRole('teacher')],
+        ];
     }
 
     public function save(): void
@@ -73,7 +80,7 @@ class Create extends Component
     public function render(): View
     {
         return view('livewire.features.operator.class.create')
-            ->layout('layouts.'.auth()->user()->role, [
+            ->layout('layouts.'.auth()->user()->activeRole(), [
                 'title' => 'Tambah Kelas Baru | Kitajago',
                 'headerTitle' => 'Tambah Kelas',
             ]);

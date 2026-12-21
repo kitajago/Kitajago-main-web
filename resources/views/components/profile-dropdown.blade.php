@@ -44,7 +44,7 @@
             @if(config('services.google.client_id') && config('services.google.client_secret') && !$user->google_id)
                 <a href="{{ route('google.start') }}" class="block rounded-xl px-3 py-2 text-jk-blue">Tautkan akun Google</a>
             @endif
-            @if ($user->role === 'participant' && Route::has('participant.profile.index'))
+            @if ($user->hasRole('participant') && Route::has('participant.profile.index'))
                 <a
                     href="{{ route('participant.profile.index') }}"
                     x-on:click="open = false"

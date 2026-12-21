@@ -137,7 +137,7 @@ class Manage extends Component
         $product = $this->product();
         abort_unless($product->published_at, 403);
         $data = $this->validate([
-            'studentId' => ['required', 'integer', 'exists:users,id,role,participant'],
+            'studentId' => ['required', 'integer', User::existsWithRole('participant')],
             'accessDays' => ['nullable', 'integer', 'between:1,3650'],
         ]);
         $product->accessRecords()->upsert([[
@@ -184,7 +184,7 @@ class Manage extends Component
             'assets' => $product?->assets()->orderBy('id')->get() ?? collect(),
             'requests' => $product?->accessRecords()->join('users', 'users.id', '=', 'learning_product_access.user_id')
                 ->latest('learning_product_access.created_at')->get(['learning_product_access.*', 'users.name', 'users.email']) ?? collect(),
-            'students' => $product?->published_at ? User::where('role', 'participant')->orderBy('name')->get(['id', 'name', 'email']) : collect(),
-        ])->layout('layouts.'.auth()->user()->role, ['headerTitle' => 'Paket Belajar Mandiri']);
+            'students' => $product?->published_at ? User::withRole('participant')->orderBy('name')->get(['id', 'name', 'email']) : collect(),
+        ])->layout('layouts.'.auth()->user()->activeRole(), ['headerTitle' => 'Paket Belajar Mandiri']);
     }
 }

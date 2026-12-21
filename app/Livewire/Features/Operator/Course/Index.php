@@ -66,7 +66,7 @@ class Index extends Component
     #[Computed]
     public function teachers(): Collection
     {
-        return User::where('role', 'teacher')->orderBy('name')->get(['id', 'name']);
+        return User::withRole('teacher')->orderBy('name')->get(['id', 'name']);
     }
 
     // ─── Open create modal ─────────────────────────────────────────

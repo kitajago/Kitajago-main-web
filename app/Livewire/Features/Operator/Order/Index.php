@@ -97,6 +97,6 @@ class Index extends Component
     public function render(): View
     {
         return view('livewire.features.operator.order.index', ['orders' => $this->orders()->paginate(20)])
-            ->layout('layouts.'.auth()->user()->role, ['title' => 'Order & Pembayaran | Kitajago', 'headerTitle' => 'Order & Pembayaran']);
+            ->layout('layouts.'.auth()->user()->activeRole(), ['title' => 'Order & Pembayaran | Kitajago', 'headerTitle' => 'Order & Pembayaran']);
     }
 }

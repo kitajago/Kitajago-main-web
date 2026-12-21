@@ -89,6 +89,6 @@ class GoogleLoginController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return $user->hasRole('participant') ? redirect()->intended(route($user->dashboardRoute())) : redirect()->route($user->dashboardRoute());
+        return $user->loginRedirect();
     }
 }

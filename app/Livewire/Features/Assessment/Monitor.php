@@ -48,6 +48,6 @@ class Monitor extends Component
             'average' => $finished->avg(fn ($attempt) => $attempt->correct_count * 100 / max(1, $attempt->total_questions)),
             'students' => $this->assessment->participants()->orderBy('name')->get(),
             'total' => $this->assessment->questions()->count(),
-        ])->layout('layouts.'.auth()->user()->role, ['headerTitle' => 'Monitoring Tryout']);
+        ])->layout('layouts.'.auth()->user()->activeRole(), ['headerTitle' => 'Monitoring Tryout']);
     }
 }

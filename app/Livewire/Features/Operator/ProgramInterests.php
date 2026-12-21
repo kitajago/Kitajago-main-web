@@ -26,6 +26,6 @@ class ProgramInterests extends Component
         return view('livewire.features.operator.program-interests', [
             'leads' => DB::table('program_interests')->orderByRaw('CASE WHEN contacted_at IS NULL THEN 0 ELSE 1 END')->latest()->paginate(20),
             'services' => Course::PrivateServices,
-        ])->layout('layouts.'.auth()->user()->role, ['headerTitle' => 'Permintaan Program']);
+        ])->layout('layouts.'.auth()->user()->activeRole(), ['headerTitle' => 'Permintaan Program']);
     }
 }

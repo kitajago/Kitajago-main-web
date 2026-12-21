@@ -91,7 +91,7 @@ class Manage extends Component
                 'participantMode' => ['required', 'in:batch,manual'],
                 'examBatch' => ['required', 'integer'],
                 'studentIds' => ['array', 'required_if:participantMode,manual', 'max:500'],
-                'studentIds.*' => ['required', 'integer', 'distinct', 'exists:users,id,role,participant'],
+                'studentIds.*' => ['required', 'integer', 'distinct', User::existsWithRole('participant')],
             ] : [
                 'batchIds' => ['array', 'max:100', 'required_without:courseIds'],
                 'batchIds.*' => ['required', 'integer', 'distinct'],
@@ -185,7 +185,7 @@ class Manage extends Component
             throw ValidationException::withMessages(['deadline' => 'Tenggat tryout harus di masa depan.']);
         }
         $batch = $assessment->batches()->lockForUpdate()->firstOrFail();
-        $eligible = $batch->students()->where('users.role', 'participant')->pluck('users.id');
+        $eligible = $batch->students()->withRole('participant')->pluck('users.id');
         $selected = $assessment->participants()->pluck('users.id');
         if ($eligible->isEmpty() || ($assessment->participant_mode === 'manual' && ($selected->isEmpty() || $selected->diff($eligible)->isNotEmpty()))) {
             throw ValidationException::withMessages(['studentIds' => 'Tryout wajib memiliki peserta dari batch terpilih.']);
@@ -196,7 +196,7 @@ class Manage extends Component
     {
         if ($assessment->participant_mode === 'batch') {
             $assessment->participants()->sync($assessment->batches()->firstOrFail()->students()
-                ->where('users.role', 'participant')->pluck('users.id'));
+                ->withRole('participant')->pluck('users.id'));
         }
 
         $assessment->update([
@@ -237,7 +237,7 @@ class Manage extends Component
             'questions' => Question::usable($this->kind)->latest('id')->get(),
             'batches' => $batches->with('course')->orderBy('name')->get(),
             'courses' => $actor->hasRole('teacher') ? collect() : Course::orderBy('name')->get(),
-            'students' => $selectedBatch?->students()->where('users.role', 'participant')->orderBy('users.name')->get() ?? collect(),
-        ])->layout('layouts.'.$actor->role, ['headerTitle' => $this->kind === 'exam' ? 'Tryout' : 'Bank Package']);
+            'students' => $selectedBatch?->students()->withRole('participant')->orderBy('users.name')->get() ?? collect(),
+        ])->layout('layouts.'.$actor->activeRole(), ['headerTitle' => $this->kind === 'exam' ? 'Tryout' : 'Bank Package']);
     }
 }

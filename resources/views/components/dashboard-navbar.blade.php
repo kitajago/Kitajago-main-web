@@ -7,7 +7,8 @@
         </a>
 
         <div class="flex items-center gap-2 sm:gap-5">
-<x-profile-dropdown />
+            <x-module-switcher :user="auth()->user()" />
+            <x-profile-dropdown />
         </div>
     </div>
 </header>

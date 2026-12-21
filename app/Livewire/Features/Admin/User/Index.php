@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Livewire\Component;
@@ -31,7 +32,7 @@ class Index extends Component
         $this->terms = $policies['terms'] ?? '';
         $this->privacy = $policies['privacy'] ?? '';
         if ($id = request()->integer('student')) {
-            $this->selectUser(User::where('role', 'participant')->findOrFail($id)->id);
+            $this->selectUser(User::withRole('participant')->findOrFail($id)->id);
         }
     }
 
@@ -57,6 +58,9 @@ class Index extends Component
 
     public string $newRole = '';
 
+    /** @var list<string> */
+    public array $additionalRoles = [];
+
     public ?int $privateBatchId = null;
 
     private function privateBatches(): Builder
@@ -71,7 +75,7 @@ class Index extends Component
 
         DB::transaction(function () {
             $batch = $this->privateBatches()->lockForUpdate()->find($this->privateBatchId);
-            $student = User::where('role', 'participant')->whereNull('disabled_at')->lockForUpdate()->findOrFail($this->selected->id);
+            $student = User::withRole('participant')->whereNull('disabled_at')->lockForUpdate()->findOrFail($this->selected->id);
 
             if ($batch?->students()->whereKey($student->id)->exists()) {
                 return;
@@ -102,13 +106,14 @@ class Index extends Component
         $this->reset('privateBatchId');
         $this->selected = User::findOrFail($id);
         $this->newRole = $this->selected->role;
+        $this->additionalRoles = $this->selected->additional_roles ?? [];
     }
 
     public function verifyEmail(): void
     {
         abort_unless(auth()->user()->hasRole('admin') && $this->selected, 403);
         $user = $this->selected->fresh();
-        abort_unless($user->hasRole('participant') && ! $user->disabled_at, 403);
+        abort_unless(in_array('participant', $user->availableRoles(), true) && ! $user->disabled_at, 403);
         if (! $user->hasVerifiedEmail() && $user->markEmailAsVerified()) {
             event(new Verified($user));
         }
@@ -119,18 +124,34 @@ class Index extends Component
     public function updateAccess(): void
     {
         abort_unless(auth()->user()->hasRole('admin') && $this->selected && $this->selected->id !== auth()->id(), 403);
-        $this->validate(['newRole' => ['required', 'in:participant,teacher,operator,admin']]);
+        $roles = array_keys(User::ROLE_LABELS);
+        $this->validate([
+            'newRole' => ['required', Rule::in($roles)],
+            'additionalRoles' => ['array', 'list', 'max:4'],
+            'additionalRoles.*' => ['required', 'string', 'distinct', Rule::in($roles)],
+        ]);
         $user = $this->selected->fresh();
-        if ($user->enrolledBatches()->exists() || $user->orders()->exists() || $user->batches()->exists() || $user->courseMaterials()->exists() ||
-            Course::where('teacher_id', $user->id)->exists() || $user->courseSessions()->exists() ||
-            Batch::where('operator_id', $user->id)->exists() || ($user->invited_at && ! $user->activated_at)) {
-            $this->addError('newRole', 'Selesaikan penugasan atau gunakan akun terpisah untuk menjaga riwayat peran.');
+        $removedRoles = array_diff($user->availableRoles(), [$this->newRole, ...$this->additionalRoles]);
+        if ($this->hasRoleAssignments($user, $removedRoles)) {
+            $this->addError('newRole', 'Peran yang masih memiliki penugasan atau riwayat belajar harus dipertahankan.');
 
             return;
         }
-        $user->update(['role' => $this->newRole]);
+        $user->role = $this->newRole;
+        $user->additional_roles = $this->additionalRoles = array_values(array_diff($this->additionalRoles, [$this->newRole]));
+        $user->save();
         $this->selected = $user;
         session()->flash('message', 'Hak akses diperbarui.');
+    }
+
+    /** @param array<int, string> $roles */
+    private function hasRoleAssignments(User $user, array $roles): bool
+    {
+        return (in_array('participant', $roles, true) && ($user->enrolledBatches()->exists() || $user->orders()->exists()))
+            || (in_array('teacher', $roles, true) && ($user->batches()->exists() || $user->courseMaterials()->exists()
+                || $user->courseSessions()->exists() || Course::where('teacher_id', $user->id)->exists()
+                || ($user->invited_at && ! $user->activated_at)))
+            || (in_array('operator', $roles, true) && Batch::where('operator_id', $user->id)->exists());
     }
 
     public function toggleAccess(): void
@@ -169,7 +190,7 @@ class Index extends Component
 
     private function users(): Builder
     {
-        return User::where('role', $this->role)->when(trim($this->search) !== '', function ($q) {
+        return User::withRole($this->role)->when(trim($this->search) !== '', function ($q) {
             $term = '%'.trim($this->search).'%';
             $q->where(fn ($q) => $q->where('name', 'like', $term)->orWhere('email', 'like', $term)->orWhere('phone_number', 'like', $term));
         })->orderBy('name');
@@ -177,7 +198,10 @@ class Index extends Component
 
     public function export(): StreamedResponse
     {
-        return LearningDocumentController::csv('pengguna', ['Nama', 'Email', 'Nomor HP', 'Peran'], $this->users()->lazy(200)->map(fn ($u) => [$u->name, $u->email, $u->phone_number, $u->roleLabel()]));
+        return LearningDocumentController::csv('pengguna', ['Nama', 'Email', 'Nomor HP', 'Peran'], $this->users()->lazy(200)->map(fn (User $user) => [
+            $user->name, $user->email, $user->phone_number,
+            implode(', ', array_map(fn (string $role): string => User::ROLE_LABELS[$role], $user->availableRoles())),
+        ]));
     }
 
     public function render(): View

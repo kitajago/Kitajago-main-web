@@ -163,7 +163,7 @@ class Form extends Component
             'date' => ['required', 'date'],
             'startTime' => ['required', 'date_format:H:i'],
             'endTime' => ['required', 'date_format:H:i', 'after:startTime'],
-            'teacherId' => ['nullable', 'exists:users,id,role,teacher'],
+            'teacherId' => ['nullable', User::existsWithRole('teacher')],
             'zoomLink' => ['nullable', 'url:http,https', 'max:255'],
             'location' => ['nullable', 'string', 'max:255'],
             'zoomMeetingId' => ['nullable', 'string', 'max:100'],
@@ -229,7 +229,7 @@ class Form extends Component
     public function render(): View
     {
         $batches = Batch::with(['course', 'teacher'])->orderBy('name')->get();
-        $teachers = User::where('role', 'teacher')->orderBy('name')->get();
+        $teachers = User::withRole('teacher')->orderBy('name')->get();
         $selectedBatch = $this->batchId ? Batch::with('course', 'teacher')->find($this->batchId) : null;
         $assignedTeacher = $this->teacherId ? User::find($this->teacherId) : $selectedBatch?->teacher;
 
@@ -239,7 +239,7 @@ class Form extends Component
             'selectedBatch' => $selectedBatch,
             'assignedTeacher' => $assignedTeacher,
             'isEdit' => (bool) $this->sessionId,
-        ])->layout('layouts.'.auth()->user()->role, [
+        ])->layout('layouts.'.auth()->user()->activeRole(), [
             'title' => ($this->sessionId ? 'Edit Sesi' : 'Tambah Sesi').' | Kitajago',
             'headerTitle' => $this->sessionId ? 'Edit Sesi Webinar' : 'Tambah Sesi Pembelajaran',
         ]);

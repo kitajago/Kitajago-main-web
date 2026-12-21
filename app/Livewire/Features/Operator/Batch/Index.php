@@ -98,7 +98,7 @@ class Index extends Component
         ];
 
         return view('livewire.features.operator.batch.index', compact('batches', 'stats'))
-            ->layout('layouts.'.auth()->user()->role, [
+            ->layout('layouts.'.auth()->user()->activeRole(), [
                 'title' => 'Batch Ditugaskan | Kitajago',
                 'headerTitle' => 'Batch Ditugaskan',
             ]);

@@ -104,7 +104,7 @@ class Index extends Component
         ];
 
         return view('livewire.features.operator.class.index', compact('courses', 'stats'))
-            ->layout('layouts.'.auth()->user()->role, [
+            ->layout('layouts.'.auth()->user()->activeRole(), [
                 'title' => 'Kelola Kelas | Kitajago',
                 'headerTitle' => 'Kelola Kelas',
             ]);

@@ -50,7 +50,7 @@ class Show extends Component
     public function enroll(): void
     {
         abort_unless(auth()->user()->hasRole('admin', 'operator'), 403);
-        $this->validate(['studentId' => ['required', 'exists:users,id,role,participant']]);
+        $this->validate(['studentId' => ['required', User::existsWithRole('participant')]]);
 
         DB::transaction(function () {
             $batch = Batch::lockForUpdate()->findOrFail($this->batch->id);
@@ -74,11 +74,11 @@ class Show extends Component
     {
         return view('livewire.features.operator.batch.view', [
             'enrolled' => $this->batch->students()->orderBy('name')->get(['users.id', 'users.name']),
-            'availableStudents' => $this->batch->status === 'completed' ? collect() : User::where('role', 'participant')
+            'availableStudents' => $this->batch->status === 'completed' ? collect() : User::withRole('participant')
                 ->whereDoesntHave('enrolledBatches', fn ($query) => $query->whereKey($this->batch->id))
                 ->orderBy('name')->get(['id', 'name', 'email']),
         ])
-            ->layout('layouts.'.auth()->user()->role, [
+            ->layout('layouts.'.auth()->user()->activeRole(), [
                 'title' => "Detail Batch: {$this->batch->name} | Kitajago",
                 'headerTitle' => "Detail Batch: {$this->batch->name}",
             ]);
