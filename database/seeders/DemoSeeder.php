@@ -25,6 +25,9 @@ class DemoSeeder extends Seeder
             CourseSessionSeeder::class,
             CourseMaterialSeeder::class,
             AttendanceSeeder::class,
+            QuestionSeeder::class,
+            AssessmentSeeder::class,
+            LearningProductSeeder::class,
         ]);
     }
 }

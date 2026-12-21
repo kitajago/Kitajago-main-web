@@ -5,6 +5,7 @@ namespace App\Livewire\Features\Operator\Class;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
@@ -14,6 +15,8 @@ class Create extends Component
 {
     #[Validate('nullable|in:Webinar,Private,Offline')]
     public string $studyFormat = '';
+
+    public string $serviceType = '';
 
     #[Validate('nullable|string|max:100')]
     public string $level = '';
@@ -47,11 +50,13 @@ class Create extends Component
 
     public function save(): void
     {
-        $this->validate();
+        $this->validate(['serviceType' => ['nullable', Rule::in(array_keys(Course::PrivateServices))]] + $this->getRules());
+        Course::validateCapacity($this->serviceType, $this->quota);
 
         Course::create([
             'name' => $this->name, 'level' => $this->level ?: null, 'study_format' => $this->studyFormat ?: null,
             'category' => $this->category,
+            'service_type' => $this->serviceType ?: null,
             'description' => $this->description ?: null,
             'teacher_id' => $this->teacherId,
             'created_by' => auth()->id(),

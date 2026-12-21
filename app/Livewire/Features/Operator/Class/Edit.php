@@ -5,6 +5,9 @@ namespace App\Livewire\Features\Operator\Class;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
@@ -16,6 +19,8 @@ class Edit extends Component
 
     #[Validate('nullable|in:Webinar,Private,Offline')]
     public string $studyFormat = '';
+
+    public string $serviceType = '';
 
     #[Validate('nullable|string|max:100')]
     public string $level = '';
@@ -46,6 +51,7 @@ class Edit extends Component
         $this->course = $course;
         $this->name = $course->name;
         $this->studyFormat = $course->study_format ?? '';
+        $this->serviceType = $course->service_type ?? '';
         $this->level = $course->level ?? '';
         $this->category = $course->category;
         $this->description = $course->description ?? '';
@@ -63,17 +69,31 @@ class Edit extends Component
 
     public function update(): void
     {
-        $this->validate();
+        $this->validate(['serviceType' => ['nullable', Rule::in(array_keys(Course::PrivateServices))]] + $this->getRules());
 
-        $this->course->update([
-            'name' => $this->name, 'level' => $this->level ?: null, 'study_format' => $this->studyFormat ?: null,
-            'category' => $this->category,
-            'description' => $this->description ?: null,
-            'teacher_id' => $this->teacherId,
-            'quota' => $this->quota,
-            'price' => $this->price,
-            'status' => $this->status,
-        ]);
+        DB::transaction(function () {
+            $course = Course::lockForUpdate()->findOrFail($this->course->id);
+            $serviceType = $this->serviceType ?: null;
+            $serviceChanged = $course->service_type !== $serviceType;
+            if ($serviceChanged || $course->quota !== $this->quota) {
+                Course::validateCapacity($serviceType, $this->quota);
+            }
+            $range = Course::PrivateServices[$serviceType]['capacity'] ?? null;
+            if ($serviceChanged && $range && $course->batches()->where(fn ($query) => $query->where('quota', '<', $range[0])->orWhere('quota', '>', $range[1]))->exists()) {
+                throw ValidationException::withMessages(['serviceType' => 'Sesuaikan kuota batch yang sudah ada sebelum mengubah layanan.']);
+            }
+
+            $course->update([
+                'name' => $this->name, 'level' => $this->level ?: null, 'study_format' => $this->studyFormat ?: null,
+                'category' => $this->category,
+                'service_type' => $serviceType,
+                'description' => $this->description ?: null,
+                'teacher_id' => $this->teacherId,
+                'quota' => $this->quota,
+                'price' => $this->price,
+                'status' => $this->status,
+            ]);
+        });
 
         session()->flash('success', 'Data kelas berhasil diperbarui.');
 

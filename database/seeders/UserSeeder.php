@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
         $roles = [
             'admin' => ['label' => 'Admin', 'count' => 1],
             'teacher' => ['label' => 'Teacher', 'count' => 5],
-            'operator' => ['label' => 'Operator', 'count' => 2],
+            'operator' => ['label' => 'Operator', 'count' => 3],
             'participant' => ['label' => 'Participant', 'count' => 10],
         ];
 

@@ -5,7 +5,9 @@ namespace App\Livewire\Features\Operator\Session;
 use App\Models\Batch;
 use App\Models\CourseSession;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -30,6 +32,8 @@ class Form extends Component
     public string $endTime = '17:30';
 
     public ?string $zoomLink = '';
+
+    public ?string $location = '';
 
     public ?string $zoomMeetingId = '';
 
@@ -57,6 +61,7 @@ class Form extends Component
             $this->startTime = substr((string) $session->start_time, 0, 5);
             $this->endTime = substr((string) $session->end_time, 0, 5);
             $this->zoomLink = $session->zoom_link;
+            $this->location = $session->location;
             $this->zoomMeetingId = $session->zoom_meeting_id;
             $this->zoomPasscode = $session->zoom_passcode;
             $this->recordingLink = $session->recording_link;
@@ -154,12 +159,13 @@ class Form extends Component
         $this->validate([
             'batchId' => ['required', 'exists:batches,id'],
             'title' => ['required', 'string', 'max:255'],
-            'sessionNumber' => ['required', 'integer', 'min:1', 'max:99'],
+            'sessionNumber' => ['required', 'integer', 'between:1,32767'],
             'date' => ['required', 'date'],
             'startTime' => ['required', 'date_format:H:i'],
             'endTime' => ['required', 'date_format:H:i', 'after:startTime'],
             'teacherId' => ['nullable', 'exists:users,id,role,teacher'],
             'zoomLink' => ['nullable', 'url:http,https', 'max:255'],
+            'location' => ['nullable', 'string', 'max:255'],
             'zoomMeetingId' => ['nullable', 'string', 'max:100'],
             'zoomPasscode' => ['nullable', 'string', 'max:100'],
             'recordingLink' => ['nullable', 'url:http,https', 'max:255'],
@@ -190,6 +196,7 @@ class Form extends Component
             'start_time' => $this->startTime,
             'end_time' => $this->endTime,
             'zoom_link' => $this->zoomLink ?: null,
+            'location' => $this->location ?: null,
             'zoom_meeting_id' => $this->zoomMeetingId ?: null,
             'zoom_passcode' => $this->zoomPasscode ?: null,
             'recording_link' => $this->recordingLink ?: null,
@@ -200,8 +207,15 @@ class Form extends Component
         ];
 
         if ($this->sessionId) {
-            $session = CourseSession::findOrFail($this->sessionId);
-            $session->update($data);
+            $session = DB::transaction(function () use ($data) {
+                $session = CourseSession::lockForUpdate()->findOrFail($this->sessionId);
+                if ($session->batch_id !== $this->batchId && ($session->status === 'completed' || $session->materials()->exists() || $session->attendances()->exists())) {
+                    throw ValidationException::withMessages(['batchId' => 'Sesi yang sudah memiliki histori tidak bisa dipindahkan.']);
+                }
+                $session->update($data);
+
+                return $session;
+            });
             session()->flash('message', "Sesi \"{$session->title}\" berhasil diperbarui.");
         } else {
             $data['created_by'] = auth()->id();

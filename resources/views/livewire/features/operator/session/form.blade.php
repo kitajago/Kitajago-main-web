@@ -76,7 +76,7 @@
                     Pertemuan Ke- <span class="text-error font-bold">*</span>
                 </label>
                 <div class="relative">
-                    <input wire:model="sessionNumber" id="sessionNumber" type="number" min="1" max="99" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm font-bold"/>
+                    <input wire:model="sessionNumber" id="sessionNumber" type="number" min="1" max="32767" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-jk-blue shadow-sm font-bold"/>
                 </div>
                 @error('sessionNumber') <span data-swal-validation hidden style="display: none" class="text-error font-label-sm text-xs">{{ $message }}</span> @enderror
             </div>
@@ -151,14 +151,19 @@
             </div>
         @endif
 
-        <!-- Field 6: Konfigurasi Zoom Webinar -->
+        <label class="block font-semibold text-jk-navy">Lokasi sesi (tatap muka atau Visit)
+            <input wire:model="location" maxlength="255" class="mt-1 block h-12 w-full rounded-xl border border-jk-line p-3">
+            @error('location') <span class="text-error">{{ $message }}</span> @enderror
+        </label>
+
+        <!-- Konfigurasi pertemuan online -->
         <div class="flex flex-col gap-4 p-5 rounded-2xl bg-surface-container-low border border-surface-container-high">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-lg bg-jk-blue text-on-primary flex items-center justify-center">
                         <span class="material-symbols-outlined text-[18px]">videocam</span>
                     </div>
-                    <span class="font-headline-sm text-jk-navy font-bold text-sm">Konfigurasi Zoom Webinar</span>
+                    <span class="font-headline-sm text-jk-navy font-bold text-sm">Pertemuan online</span>
                 </div>
 
             </div>
@@ -166,7 +171,7 @@
             <!-- Zoom URL Field -->
             <div class="flex flex-col gap-1.5">
                 <label for="zoomLink" class="font-label-sm text-xs text-on-surface-variant font-medium">
-                    Tautan Zoom Meeting / Webinar URL
+                    Tautan pertemuan online
                 </label>
                 <div class="relative flex items-center">
                     <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[18px]">link</span>

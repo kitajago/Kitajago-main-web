@@ -1,8 +1,17 @@
 <?php
 
+use App\Models\AssessmentAttempt;
 use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
+
+Artisan::command('kitajago:finalize-tryouts', function (): void {
+    AssessmentAttempt::query()->whereNull('submitted_at')->where('expires_at', '<=', now())
+        ->eachById(fn (AssessmentAttempt $attempt) => $attempt->finalizeExpired());
+})->purpose('Rekap jawaban tryout yang sudah habis waktunya');
+
+Schedule::command('kitajago:finalize-tryouts')->everyMinute();
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

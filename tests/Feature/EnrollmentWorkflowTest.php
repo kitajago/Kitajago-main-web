@@ -36,7 +36,7 @@ class EnrollmentWorkflowTest extends TestCase
 
     public function test_manual_confirmation_grants_access_once_at_the_original_price(): void
     {
-        $this->get(route('landing'))->assertSee($this->batch->name);
+        $this->get(route('landing'))->assertDontSee($this->batch->name);
         $this->actingAs($this->participant)->get(route('participant.checkout.index', $this->batch))->assertOk()->assertSee('245.000');
         Livewire::test(Checkout::class, ['batch' => $this->batch])->call('checkout')->assertHasErrors('accepted')
             ->set('accepted', true)->call('checkout')->assertHasNoErrors();

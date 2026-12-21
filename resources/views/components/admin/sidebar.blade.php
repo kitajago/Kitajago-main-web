@@ -1,84 +1,57 @@
 @php
-    $navItems = [
+    $groups = [
         [
-            'title' => 'Dashboard',
-            'route' => 'admin.dashboard',
-            'icon'  => 'grid_view',
+            'title' => 'Kelas & Jadwal',
+            'icon' => 'school',
+            'items' => [
+                ['title' => 'Kelola Kelas', 'route' => 'admin.course.index', 'icon' => 'auto_stories', 'matches' => ['admin.course.*']],
+                ['title' => 'Kelola Batch', 'route' => 'admin.batch.index', 'icon' => 'event_available', 'matches' => ['admin.batch.*']],
+                ['title' => 'Jadwal Sesi', 'route' => 'admin.session.index', 'icon' => 'calendar_month', 'matches' => ['admin.session.*']],
+            ],
         ],
         [
-            'title' => 'Kelola Course',
-            'route' => 'admin.course.index',
-            'icon'  => 'auto_stories',
+            'title' => 'Evaluasi',
+            'icon' => 'assignment',
+            'items' => [
+                ['title' => 'Bank Soal', 'route' => 'lms.questions', 'icon' => 'quiz'],
+                ['title' => 'Bank Package', 'route' => 'lms.packages', 'icon' => 'library_books'],
+                ['title' => 'Tryout', 'route' => 'lms.exams', 'icon' => 'timer', 'matches' => ['lms.exams', 'lms.monitor']],
+            ],
         ],
         [
-            'title' => 'Kelola Batch',
-            'route' => 'admin.batch.index',
-            'icon'  => 'event_available',
+            'title' => 'Program & Transaksi',
+            'icon' => 'storefront',
+            'items' => [
+                ['title' => 'Belajar Mandiri', 'route' => 'lms.product.manage', 'icon' => 'play_lesson'],
+                ['title' => 'Permintaan Program', 'route' => 'lms.interests', 'icon' => 'contact_phone'],
+                ['title' => 'Order & Pembayaran', 'route' => 'admin.order.index', 'icon' => 'receipt_long', 'matches' => ['admin.order.*']],
+            ],
         ],
         [
-            'title' => 'Order & Pembayaran',
-            'route' => 'admin.order.index',
-            'icon'  => 'receipt_long',
-        ],
-        [
-            'title' => 'Kelola User',
-            'route' => 'admin.user.index',
-            'icon'  => 'group',
-        ],
-        [
-            'title' => 'Laporan',
-            'route' => 'admin.report.index',
-            'icon'  => 'analytics',
-        ],
-        [
-            'title' => 'Pengaturan',
-            'route' => null,
-            'url'   => '#',
-            'icon'  => 'settings',
+            'title' => 'Administrasi',
+            'icon' => 'admin_panel_settings',
+            'items' => [
+                ['title' => 'Akun Siswa', 'route' => 'admin.user.students', 'icon' => 'school', 'matches' => ['admin.user.students']],
+                ['title' => 'Kelola User', 'route' => 'admin.user.index', 'icon' => 'group', 'matches' => ['admin.user.index']],
+                ['title' => 'Laporan', 'route' => 'admin.report.index', 'icon' => 'analytics', 'matches' => ['admin.report.*']],
+            ],
         ],
     ];
 @endphp
 
-<aside id="dashboard-navigation" x-bind:class="{ '-translate-x-full': !navOpen }" class="-translate-x-full lg:!translate-x-0 transition-transform overflow-y-auto print:hidden fixed left-0 top-20 h-[calc(100vh-5rem)] w-72 bg-jk-white shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between p-space-md select-none">
-    <div class="flex flex-col gap-space-lg">
-
-        <!-- Navigation Menu -->
-        <nav class="flex flex-col gap-1">
-            @foreach ($navItems as $item)
-                @php
-                    $isActive = $item['route'] ? request()->routeIs($item['route'].'*') : false;
-                    $href = $item['route'] ? route($item['route']) : ($item['url'] ?? '#');
-                @endphp
-
-                @if ($isActive)
-                    <a aria-current="page"
-                       class="flex items-center gap-space-sm px-space-md py-3 rounded-xl transition-all bg-primary-container text-on-primary font-label-lg shadow-[0_4px_12px_rgba(3,53,154,0.15)]"
-                       href="{{ $href }}">
-                        <span class="material-symbols-outlined text-[20px]">{{ $item['icon'] }}</span>
-                        <span>{{ $item['title'] }}</span>
-                    </a>
-                @else
-                    <a class="flex items-center gap-space-sm px-space-md py-3 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all"
-                       href="{{ $href }}">
-                        <span class="material-symbols-outlined text-[20px]">{{ $item['icon'] }}</span>
-                        <span>{{ $item['title'] }}</span>
-                    </a>
-                @endif
-            @endforeach
-        </nav>
-    </div>
-
-    <!-- Bottom Action & Badge -->
-    <div class="flex flex-col gap-space-sm pt-space-md">
-        <a class="w-full flex items-center justify-center gap-space-xs bg-jk-lime text-primary px-space-md py-3 rounded-xl font-label-lg text-label-lg shadow-[0_8px_20px_rgba(151,222,46,0.30)] hover:brightness-105 active:scale-[0.99] transition-all no-underline"
-           href="{{ route('landing') }}"
-           target="_blank">
-            <span class="material-symbols-outlined text-[20px]">open_in_new</span>
-            <span>Lihat Website</span>
-        </a>
-        <div class="flex items-center justify-between px-space-xs pt-space-xs">
-            <span class="font-label-sm text-label-sm text-outline">Platform Belajar</span>
-            <span class="font-label-sm text-label-sm text-jk-navy bg-jk-lime-20 px-2 py-0.5 rounded-full font-medium">v1.4 Admin Panel</span>
+<x-dashboard-sidebar dashboard-route="admin.dashboard" :groups="$groups">
+    <x-slot:footer>
+        <div class="flex flex-col gap-space-sm pt-space-md">
+            <a class="w-full flex items-center justify-center gap-space-xs bg-jk-lime text-primary px-space-md py-3 rounded-xl font-label-lg text-label-lg shadow-[0_8px_20px_rgba(151,222,46,0.30)] hover:brightness-105 active:scale-[0.99] transition-all no-underline"
+               href="{{ route('landing') }}"
+               target="_blank">
+                <span class="material-symbols-outlined text-[20px]">open_in_new</span>
+                <span>Lihat Website</span>
+            </a>
+            <div class="flex items-center justify-between px-space-xs pt-space-xs">
+                <span class="font-label-sm text-label-sm text-outline">Platform Belajar</span>
+                <span class="font-label-sm text-label-sm text-jk-navy bg-jk-lime-20 px-2 py-0.5 rounded-full font-medium">v1.4 Admin Panel</span>
+            </div>
         </div>
-    </div>
-</aside>
+    </x-slot:footer>
+</x-dashboard-sidebar>

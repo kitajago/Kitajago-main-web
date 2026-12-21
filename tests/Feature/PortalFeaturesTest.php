@@ -51,6 +51,8 @@ class PortalFeaturesTest extends TestCase
         $this->app['session']->flush();
         $this->actingAs($student)->get(route('learning.material', $material))->assertForbidden();
         $this->get(route('participant.class-detail.index', $batch))->assertOk()->assertDontSee('Modul pecahan');
+        Livewire::actingAs(User::factory()->create(['role' => 'admin']))->test(Review::class, ['material' => $material])
+            ->assertDontSee('Setujui dan publikasikan')->call('review', 'approved')->assertForbidden();
         Livewire::actingAs(User::factory()->create(['role' => 'operator']))->test(Review::class, ['material' => $material])
             ->call('review', 'revision')->assertHasErrors('notes')->call('review', 'approved')->assertHasNoErrors();
         $this->actingAs($student)->get(route('learning.material', $material))->assertDownload('pecahan.pdf');

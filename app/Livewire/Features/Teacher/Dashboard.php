@@ -14,7 +14,7 @@ class Dashboard extends Component
         $batches = $user->batches()->with(['course', 'sessions'])->withCount('students')->orderBy('start_date')->get();
         $sessions = CourseSession::with('batch')->whereIn('batch_id', $batches->modelKeys())
             ->whereIn('status', ['scheduled', 'ongoing'])->whereDate('date', '>=', today())->orderBy('date')->orderBy('start_time')->limit(10)->get();
-        $unfilled = CourseSession::with('batch')->whereIn('batch_id', $batches->modelKeys())
+        $unfilled = CourseSession::with('batch')->whereIn('batch_id', $batches->where('requires_attendance', true)->modelKeys())
             ->where('status', 'completed')->where('attendance_status', 'unfilled')->latest('date')->limit(5)->get();
 
         return view('livewire.features.teacher.dashboard', [

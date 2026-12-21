@@ -43,7 +43,7 @@ class Create extends Component
         // If no session specified, pick teacher's latest session needing attendance or first session
         if (! $this->session) {
             $this->session = CourseSession::whereHas('batch', function ($q) use ($teacher) {
-                $q->where('teacher_id', $teacher->id);
+                $q->where('teacher_id', $teacher->id)->where('requires_attendance', true);
             })->where('status', 'completed')
                 ->where(function ($q) {
                     $q->whereNull('attendance_status')->orWhere('attendance_status', 'unfilled');
@@ -53,7 +53,7 @@ class Create extends Component
 
             if (! $this->session) {
                 $this->session = CourseSession::whereHas('batch', function ($q) use ($teacher) {
-                    $q->where('teacher_id', $teacher->id);
+                    $q->where('teacher_id', $teacher->id)->where('requires_attendance', true);
                 })->orderBy('date', 'desc')->first();
             }
 
@@ -67,6 +67,7 @@ class Create extends Component
             if ($this->session->batch->teacher_id !== $teacher->id) {
                 abort(403, 'Akses tidak diizinkan. Sesi ini bukan milik batch Anda.');
             }
+            abort_unless($this->session->batch->requires_attendance, 403, 'Presensi tidak diwajibkan untuk batch ini.');
 
             if ($this->session->isAttendanceLocked()) {
                 $this->mode = 'locked';

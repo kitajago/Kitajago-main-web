@@ -156,8 +156,13 @@ class Index extends Component
             $session = CourseSession::find($this->deletingSessionId);
             if ($session) {
                 $title = $session->title;
-                $session->delete();
-                $this->feedbackMessage = "Sesi \"{$title}\" berhasil dihapus dari jadwal.";
+                if ($session->status === 'completed' || $session->materials()->exists() || $session->attendances()->exists()) {
+                    $session->update(['status' => 'cancelled']);
+                    $this->feedbackMessage = "Sesi \"{$title}\" dibatalkan. Riwayat sesi tetap tersedia.";
+                } else {
+                    $session->delete();
+                    $this->feedbackMessage = "Sesi \"{$title}\" berhasil dihapus dari jadwal.";
+                }
             }
         }
         $this->showDeleteModal = false;

@@ -4,7 +4,6 @@ namespace App\Livewire\Features\Teacher\Batch;
 
 use App\Models\Batch;
 use App\Models\CourseMaterial;
-use App\Models\CourseSession;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Livewire\Component;
@@ -20,29 +19,6 @@ class Show extends Component
     public ?Batch $batch = null;
 
     public string $activeTab = 'tab-ringkasan';
-
-    // Session Modal State
-    public bool $showSessionModal = false;
-
-    public ?int $editingSessionId = null;
-
-    public int $sessionNumber = 1;
-
-    public string $sessionTitle = '';
-
-    public string $sessionDate = '';
-
-    public string $sessionStartTime = '16:00';
-
-    public string $sessionEndTime = '17:30';
-
-    public ?string $sessionZoomLink = '';
-
-    public ?string $sessionMeetingId = '';
-
-    public ?string $sessionPasscode = '';
-
-    public ?string $sessionDescription = '';
 
     // Material Modal State
     public bool $showMaterialModal = false;
@@ -60,10 +36,6 @@ class Show extends Component
     public ?string $materialLink = '';
 
     // Delete Modals
-    public bool $showDeleteSessionModal = false;
-
-    public ?int $deletingSessionId = null;
-
     public bool $showDeleteMaterialModal = false;
 
     public ?int $deletingMaterialId = null;
@@ -95,6 +67,8 @@ class Show extends Component
         }
 
         $this->loadBatchRelations();
+        $this->coursePlanUrl = $this->batch->course_plan_url;
+        $this->recordingLinks = $this->batch->sessions->pluck('recording_link', 'id')->all();
     }
 
     public function hydrate(): void
@@ -116,6 +90,27 @@ class Show extends Component
         ]);
     }
 
+    public ?string $coursePlanUrl = null;
+
+    public array $recordingLinks = [];
+
+    public function saveCoursePlan(): void
+    {
+        $batch = Batch::where('teacher_id', auth()->id())->findOrFail($this->batch?->id);
+        $this->validate(['coursePlanUrl' => ['nullable', 'url:http,https', 'max:255']]);
+        $batch->update(['course_plan_url' => $this->coursePlanUrl ?: null]);
+        $this->feedbackMessage = 'Course Plan tersimpan.';
+    }
+
+    public function saveRecording(int $sessionId): void
+    {
+        $batch = Batch::where('teacher_id', auth()->id())->findOrFail($this->batch?->id);
+        $session = $batch->sessions()->findOrFail($sessionId);
+        $this->validate(["recordingLinks.$sessionId" => ['present', 'nullable', 'url:http,https', 'max:255']]);
+        $session->update(['recording_link' => $this->recordingLinks[$sessionId] ?: null]);
+        $this->feedbackMessage = 'Tautan rekaman tersimpan.';
+    }
+
     public array $scores = [];
 
     public function saveScore(int $studentId): void
@@ -131,122 +126,6 @@ class Show extends Component
     public function switchTab(string $tab): void
     {
         $this->activeTab = $tab;
-    }
-
-    // SESSION MANAGEMENT
-    public function openCreateSessionModal(): void
-    {
-        $this->editingSessionId = null;
-        $maxNum = $this->batch->sessions->max('session_number') ?? 0;
-        $this->sessionNumber = $maxNum + 1;
-        $this->sessionTitle = '';
-        $this->sessionDate = now()->addDays(1)->format('Y-m-d');
-        $this->sessionStartTime = '16:00';
-        $this->sessionEndTime = '17:30';
-        $this->sessionZoomLink = $this->batch->zoom_link ?? '';
-        $this->sessionMeetingId = '';
-        $this->sessionPasscode = '';
-        $this->sessionDescription = '';
-        $this->showSessionModal = true;
-    }
-
-    public function openEditSessionModal(int $id): void
-    {
-        $session = CourseSession::where('batch_id', $this->batch->id)->findOrFail($id);
-
-        $this->editingSessionId = $session->id;
-        $this->sessionNumber = $session->session_number;
-        $this->sessionTitle = $session->title;
-        $this->sessionDate = $session->date ? $session->date->format('Y-m-d') : '';
-        $this->sessionStartTime = substr((string) $session->start_time, 0, 5);
-        $this->sessionEndTime = substr((string) $session->end_time, 0, 5);
-        $this->sessionZoomLink = $session->zoom_link;
-        $this->sessionMeetingId = $session->zoom_meeting_id;
-        $this->sessionPasscode = $session->zoom_passcode;
-        $this->sessionDescription = $session->description;
-        $this->showSessionModal = true;
-    }
-
-    public function closeSessionModal(): void
-    {
-        $this->showSessionModal = false;
-        $this->editingSessionId = null;
-    }
-
-    public function saveSession(): void
-    {
-        abort_unless($this->batch->fresh()->teacher_id === auth()->id(), 403);
-        $this->validate([
-            'sessionTitle' => ['required', 'string', 'max:255'],
-            'sessionNumber' => ['required', 'integer', 'min:1', 'max:99'],
-            'sessionDate' => ['required', 'date'],
-            'sessionStartTime' => ['required', 'date_format:H:i'],
-            'sessionEndTime' => ['required', 'date_format:H:i', 'after:sessionStartTime'],
-            'sessionZoomLink' => ['nullable', 'url:http,https', 'max:255'],
-            'sessionMeetingId' => ['nullable', 'string', 'max:100'],
-            'sessionPasscode' => ['nullable', 'string', 'max:100'],
-            'sessionDescription' => ['nullable', 'string', 'max:1000'],
-        ], [
-            'sessionTitle.required' => 'Materi / Topik sesi wajib diisi.',
-            'sessionNumber.required' => 'Nomor pertemuan wajib diisi.',
-            'sessionDate.required' => 'Tanggal pelaksanaan sesi wajib ditentukan.',
-            'sessionStartTime.required' => 'Jam mulai sesi wajib diisi.',
-            'sessionEndTime.required' => 'Jam selesai sesi wajib diisi.',
-        ]);
-
-        $data = [
-            'batch_id' => $this->batch->id,
-            'title' => $this->sessionTitle,
-            'session_number' => $this->sessionNumber,
-            'date' => $this->sessionDate,
-            'start_time' => $this->sessionStartTime,
-            'end_time' => $this->sessionEndTime,
-            'zoom_link' => $this->sessionZoomLink ?: null,
-            'zoom_meeting_id' => $this->sessionMeetingId ?: null,
-            'zoom_passcode' => $this->sessionPasscode ?: null,
-            'description' => $this->sessionDescription ?: null,
-            'teacher_id' => auth()->id(),
-        ];
-
-        if ($this->editingSessionId) {
-            $session = CourseSession::where('batch_id', $this->batch->id)->findOrFail($this->editingSessionId);
-            $session->update($data);
-            $this->feedbackMessage = "Sesi #{$session->session_number} (\"{$session->title}\") berhasil diperbarui.";
-        } else {
-            $data['created_by'] = auth()->id();
-            $data['status'] = 'scheduled';
-            CourseSession::create($data);
-            $this->feedbackMessage = 'Sesi pembelajaran baru berhasil ditambahkan ke jadwal batch.';
-        }
-
-        $this->closeSessionModal();
-        $this->loadBatchRelations();
-    }
-
-    public function confirmDeleteSession(int $id): void
-    {
-        $this->deletingSessionId = $id;
-        $this->showDeleteSessionModal = true;
-    }
-
-    public function cancelDeleteSession(): void
-    {
-        $this->showDeleteSessionModal = false;
-        $this->deletingSessionId = null;
-    }
-
-    public function deleteSession(): void
-    {
-        if ($this->deletingSessionId) {
-            $session = CourseSession::where('batch_id', $this->batch->id)->find($this->deletingSessionId);
-            if ($session) {
-                $session->delete();
-                $this->feedbackMessage = 'Sesi pembelajaran berhasil dihapus.';
-            }
-        }
-        $this->showDeleteSessionModal = false;
-        $this->deletingSessionId = null;
-        $this->loadBatchRelations();
     }
 
     // MATERIAL MANAGEMENT

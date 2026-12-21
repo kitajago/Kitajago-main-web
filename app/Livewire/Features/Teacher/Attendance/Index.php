@@ -31,6 +31,7 @@ class Index extends Component
 
         // Batches assigned to this teacher
         $batches = Batch::where('teacher_id', $teacher->id)
+            ->where('requires_attendance', true)
             ->withCount('sessions')
             ->orderBy('name')
             ->get();

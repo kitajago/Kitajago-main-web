@@ -1,73 +1,37 @@
 @php
-    $navItems = [
+    $groups = [
         [
-            'title' => 'Dashboard',
-            'route' => 'participant.dashboard',
-            'icon'  => 'grid_view',
+            'title' => 'Pembelajaran',
+            'icon' => 'school',
+            'items' => [
+                ['title' => 'Kelas Saya', 'route' => 'participant.my-class.index', 'icon' => 'menu_book', 'matches' => ['participant.my-class.*', 'participant.class-detail.*', 'lms.student', 'lms.runner', 'lms.discussion']],
+                ['title' => 'Kelas Selesai', 'route' => 'participant.completed-class.index', 'icon' => 'workspace_premium', 'matches' => ['participant.completed-class.*']],
+                ['title' => 'Produk Belajar Saya', 'route' => 'lms.product.student', 'icon' => 'play_lesson', 'matches' => ['lms.product.student', 'lms.product.show']],
+            ],
         ],
         [
-            'title' => 'Kelas Saya',
-            'route' => 'participant.my-class.index',
-            'icon'  => 'menu_book',
-        ],
-        [
-            'title' => 'Riwayat Order',
-            'route' => 'participant.order.index',
-            'icon'  => 'receipt_long',
-        ],
-        [
-            'title' => 'Kelas Selesai',
-            'route' => 'participant.completed-class.index',
-            'icon'  => 'workspace_premium',
-        ],
-        [
-            'title' => 'Profil',
-            'route' => 'participant.profile.index',
-            'icon'  => 'person',
+            'title' => 'Akun & Transaksi',
+            'icon' => 'manage_accounts',
+            'items' => [
+                ['title' => 'Riwayat Order', 'route' => 'participant.order.index', 'icon' => 'receipt_long', 'matches' => ['participant.order.*', 'participant.checkout.*', 'participant.payment-status.*']],
+                ['title' => 'Profil', 'route' => 'participant.profile.index', 'icon' => 'person', 'matches' => ['participant.profile.*']],
+            ],
         ],
     ];
 @endphp
 
-<aside id="dashboard-navigation" x-bind:class="{ '-translate-x-full': !navOpen }" class="-translate-x-full lg:!translate-x-0 transition-transform overflow-y-auto print:hidden fixed left-0 top-20 h-[calc(100vh-5rem)] w-72 bg-jk-white shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between p-space-md select-none">
-    <div class="flex flex-col gap-space-lg">
-
-        <!-- Navigation Menu -->
-        <nav class="flex flex-col gap-1">
-            @foreach ($navItems as $item)
-                @php
-                    $isActive = $item['route'] ? request()->routeIs($item['route'].'*') : false;
-                    $href = $item['route'] ? route($item['route']) : '#';
-                @endphp
-
-                @if ($isActive)
-                    <a aria-current="page"
-                       class="flex items-center gap-space-sm px-space-md py-3 rounded-xl transition-all bg-primary-container text-on-primary font-label-lg shadow-[0_4px_12px_rgba(3,53,154,0.15)]"
-                       href="{{ $href }}">
-                        <span class="material-symbols-outlined text-[20px]">{{ $item['icon'] }}</span>
-                        <span>{{ $item['title'] }}</span>
-                    </a>
-                @else
-                    <a class="flex items-center gap-space-sm px-space-md py-3 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all"
-                       href="{{ $href }}">
-                        <span class="material-symbols-outlined text-[20px]">{{ $item['icon'] }}</span>
-                        <span>{{ $item['title'] }}</span>
-                    </a>
-                @endif
-            @endforeach
-        </nav>
-    </div>
-
-    <!-- Bottom Action & Badge -->
-    <div class="flex flex-col gap-space-sm pt-space-md">
-        <a class="w-full flex items-center justify-center gap-space-xs bg-jk-lime text-primary px-space-md py-3 rounded-xl font-label-lg text-label-lg shadow-[0_8px_20px_rgba(151,222,46,0.30)] hover:brightness-105 active:scale-[0.99] transition-all no-underline"
-           href="{{ route('landing') }}#program">
-            <span class="material-symbols-outlined text-[20px]">explore</span>
-            <span>Jelajahi Kelas</span>
-        </a>
-        <div class="flex items-center justify-between px-space-xs pt-space-xs">
-            <span class="font-label-sm text-label-sm text-outline">Platform Belajar</span>
-            <span class="font-label-sm text-label-sm text-jk-navy bg-jk-lime-20 px-2 py-0.5 rounded-full font-medium">v1.4 Portal Siswa</span>
+<x-dashboard-sidebar dashboard-route="participant.dashboard" :groups="$groups">
+    <x-slot:footer>
+        <div class="flex flex-col gap-space-sm pt-space-md">
+            <a class="w-full flex items-center justify-center gap-space-xs bg-jk-lime text-primary px-space-md py-3 rounded-xl font-label-lg text-label-lg shadow-[0_8px_20px_rgba(151,222,46,0.30)] hover:brightness-105 active:scale-[0.99] transition-all no-underline"
+               href="{{ route('landing') }}#program">
+                <span class="material-symbols-outlined text-[20px]">explore</span>
+                <span>Jelajahi Kelas</span>
+            </a>
+            <div class="flex items-center justify-between px-space-xs pt-space-xs">
+                <span class="font-label-sm text-label-sm text-outline">Platform Belajar</span>
+                <span class="font-label-sm text-label-sm text-jk-navy bg-jk-lime-20 px-2 py-0.5 rounded-full font-medium">v1.4 Portal Siswa</span>
+            </div>
         </div>
-    </div>
-</aside>
-
+    </x-slot:footer>
+</x-dashboard-sidebar>

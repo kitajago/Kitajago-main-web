@@ -25,7 +25,7 @@ class Show extends Component
 
     public function review(string $status): void
     {
-        abort_unless(auth()->user()->hasRole('admin', 'operator') && $this->material, 403);
+        abort_unless(auth()->user()->hasRole('operator') && $this->material, 403);
         abort_unless(in_array($status, ['approved', 'revision'], true), 422);
         $this->validate(['notes' => [$status === 'revision' ? 'required' : 'nullable', 'string', 'max:2000']]);
         $this->material->update(['status' => $status, 'curator_notes' => trim($this->notes) ?: null]);

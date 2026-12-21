@@ -14,6 +14,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::livewire('/course', Admin\Course\Index::class)->name('course.index');
     Route::livewire('/batch', Admin\Batch\Index::class)->name('batch.index');
     Route::livewire('/order', Admin\Order\Index::class)->name('order.index');
+    Route::livewire('/user/students', Admin\User\Students::class)->name('user.students');
     Route::livewire('/user', Admin\User\Index::class)->name('user.index');
     Route::livewire('/report', Admin\Report\Index::class)->name('report.index');
     Route::livewire('/batch/create', Operator\Batch\Create::class)->name('batch.create');

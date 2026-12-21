@@ -12,7 +12,9 @@ use App\Models\CourseMaterial;
 use App\Models\CourseSession;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Exceptions\MethodNotFoundException;
 use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class TeacherBatchTest extends TestCase
@@ -248,113 +250,42 @@ class TeacherBatchTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_teacher_can_create_session_for_their_batch(): void
+    public function test_teacher_can_see_assigned_sessions_but_cannot_open_staff_schedule_forms(): void
     {
-        $operator = User::factory()->create(['role' => 'operator']);
-        $teacher = User::factory()->create(['role' => 'teacher', 'name' => 'Budi Santoso']);
-        $course = Course::factory()->create(['teacher_id' => $teacher->id, 'created_by' => $operator->id]);
-        $batch = Batch::factory()->create([
-            'course_id' => $course->id,
-            'teacher_id' => $teacher->id,
-            'created_by' => $operator->id,
-        ]);
-
-        $this->actingAs($teacher);
-
-        Livewire::test(Show::class, ['batch' => $batch])
-            ->call('openCreateSessionModal')
-            ->assertSet('showSessionModal', true)
-            ->set('sessionNumber', 1)
-            ->set('sessionTitle', 'Pengenalan HTML Semantik & CSS Modern')
-            ->set('sessionDate', '2026-11-25')
-            ->set('sessionStartTime', '16:00')
-            ->set('sessionEndTime', '17:30')
-            ->set('sessionZoomLink', 'https://zoom.us/j/88219204410')
-            ->set('sessionMeetingId', '882 1920 4410')
-            ->set('sessionDescription', 'Materi fondasi web development.')
-            ->call('saveSession')
-            ->assertHasNoErrors()
-            ->assertSet('showSessionModal', false);
-
-        $this->assertDatabaseHas('course_sessions', [
-            'batch_id' => $batch->id,
-            'teacher_id' => $teacher->id,
-            'title' => 'Pengenalan HTML Semantik & CSS Modern',
-            'session_number' => 1,
-            'zoom_meeting_id' => '882 1920 4410',
-        ]);
-    }
-
-    public function test_teacher_can_edit_session_for_their_batch(): void
-    {
-        $operator = User::factory()->create(['role' => 'operator']);
-        $teacher = User::factory()->create(['role' => 'teacher', 'name' => 'Budi Santoso']);
-        $course = Course::factory()->create(['teacher_id' => $teacher->id, 'created_by' => $operator->id]);
-        $batch = Batch::factory()->create([
-            'course_id' => $course->id,
-            'teacher_id' => $teacher->id,
-            'created_by' => $operator->id,
-        ]);
-
-        $session = CourseSession::factory()->create([
-            'batch_id' => $batch->id,
-            'teacher_id' => $teacher->id,
-            'title' => 'Judul Awal',
-            'session_number' => 1,
-            'start_time' => '16:00',
-            'end_time' => '17:30',
-            'created_by' => $operator->id,
-        ]);
-
-        $this->actingAs($teacher);
-
-        Livewire::test(Show::class, ['batch' => $batch])
-            ->call('openEditSessionModal', $session->id)
-            ->assertSet('showSessionModal', true)
-            ->assertSet('editingSessionId', $session->id)
-            ->set('sessionTitle', 'Judul Sesi yang Diubah oleh Guru')
-            ->set('sessionStartTime', '19:00')
-            ->set('sessionEndTime', '20:30')
-            ->call('saveSession')
-            ->assertHasNoErrors()
-            ->assertSet('showSessionModal', false);
-
-        $this->assertDatabaseHas('course_sessions', [
-            'id' => $session->id,
-            'title' => 'Judul Sesi yang Diubah oleh Guru',
-            'start_time' => '19:00',
-            'end_time' => '20:30',
-        ]);
-    }
-
-    public function test_teacher_can_delete_session_for_their_batch(): void
-    {
-        $operator = User::factory()->create(['role' => 'operator']);
         $teacher = User::factory()->create(['role' => 'teacher']);
-        $course = Course::factory()->create(['teacher_id' => $teacher->id, 'created_by' => $operator->id]);
-        $batch = Batch::factory()->create([
-            'course_id' => $course->id,
-            'teacher_id' => $teacher->id,
-            'created_by' => $operator->id,
-        ]);
+        $batch = Batch::factory()->create(['teacher_id' => $teacher->id]);
+        $session = CourseSession::factory()->create(['batch_id' => $batch->id, 'title' => 'Sesi yang ditetapkan operator']);
 
-        $session = CourseSession::factory()->create([
-            'batch_id' => $batch->id,
-            'teacher_id' => $teacher->id,
-            'created_by' => $operator->id,
-        ]);
+        Livewire::actingAs($teacher)->test(Show::class, ['batch' => $batch])
+            ->call('switchTab', 'tab-jadwal')
+            ->assertSee($session->title)
+            ->assertDontSee('Tambah Sesi')
+            ->assertDontSee('Edit Sesi')
+            ->assertDontSee('Hapus Sesi');
 
-        $this->actingAs($teacher);
+        $this->get(route('operator.session.create'))->assertForbidden();
+        $this->get(route('operator.session.edit', $session))->assertForbidden();
+        $this->get(route('admin.session.edit', $session))->assertForbidden();
+    }
 
-        Livewire::test(Show::class, ['batch' => $batch])
-            ->call('confirmDeleteSession', $session->id)
-            ->assertSet('showDeleteSessionModal', true)
-            ->call('deleteSession')
-            ->assertSet('showDeleteSessionModal', false);
+    #[DataProvider('retiredTeacherSessionActions')]
+    public function test_teacher_session_mutations_are_unavailable(string $action): void
+    {
+        $teacher = User::factory()->create(['role' => 'teacher']);
+        $batch = Batch::factory()->create(['teacher_id' => $teacher->id]);
 
-        $this->assertDatabaseMissing('course_sessions', [
-            'id' => $session->id,
-        ]);
+        $this->expectException(MethodNotFoundException::class);
+
+        Livewire::actingAs($teacher)->test(Show::class, ['batch' => $batch])->call($action);
+    }
+
+    public static function retiredTeacherSessionActions(): array
+    {
+        return [
+            'create form' => ['openCreateSessionModal'],
+            'save' => ['saveSession'],
+            'delete' => ['deleteSession'],
+        ];
     }
 
     public function test_teacher_can_add_and_delete_material_for_their_batch(): void

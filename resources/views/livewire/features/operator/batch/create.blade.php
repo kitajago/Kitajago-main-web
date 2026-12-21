@@ -31,6 +31,7 @@
 
         {{-- Form Card --}}
         <form wire:submit="save" class="rounded-[24px] bg-surface-container-lowest shadow-sm p-6 sm:p-8 flex flex-col gap-6">
+            @include('livewire.features.operator.batch.learning-fields')
             <div class="grid gap-4 md:grid-cols-3">
                 <label>Operator teknis<select wire:model="operatorId" class="block w-full rounded-xl border p-2"><option value="">Belum ditugaskan</option>@foreach($this->operators as $operator)<option value="{{ $operator->id }}">{{ $operator->name }}</option>@endforeach</select></label>
                 <label>Harga khusus batch (Rp)<input wire:model="price" type="number" min="0" placeholder="Ikuti harga program" class="block w-full rounded-xl border p-2"></label>
@@ -55,7 +56,7 @@
                             class="h-11 px-4 rounded-xl bg-surface-container-low border {{ $errors->has('courseId') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all">
                         <option value="">— Pilih Program Kelas —</option>
                         @foreach ($this->courses as $c)
-                            <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->category }})</option>
+                            <option value="{{ $c->id }}">{{ $c->name }} · {{ $c->serviceLabel() }}</option>
                         @endforeach
                     </select>
                     @error('courseId')

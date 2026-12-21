@@ -61,13 +61,12 @@ class Index extends Component
     {
         if ($this->deletingId) {
             $model = Batch::findOrFail($this->deletingId);
-            if ($model->orders()->exists() || $model->students()->exists()) {
-                session()->flash('error', 'Data dengan peserta atau riwayat pesanan harus dipertahankan. Ubah statusnya menjadi selesai.');
+            if (! $model->deleteIfUnused()) {
+                session()->flash('error', 'Batch ini memiliki histori. Ubah statusnya menjadi selesai.');
                 $this->showDeleteModal = false;
 
                 return;
             }
-            $model->delete();
         }
 
         $this->deletingId = null;

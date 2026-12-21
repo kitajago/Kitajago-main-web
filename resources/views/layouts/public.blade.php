@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>{{ $title ?? 'Kitajago — Program Belajar Matematika & Numerasi Interaktif' }}</title>
-  <meta content="Program belajar Matematika &amp; Numerasi via webinar live dan private class intensif bersama Kitajago. Kuota terbatas 50 peserta per batch!" name="description"/>
+  <title>{{ $title ?? 'KitaJago — Privat dan Belajar Mandiri' }}</title>
+  <meta content="{{ $description ?? 'Kelas privat online, offline, Visit, dan paket Belajar Mandiri dari KitaJago.' }}" name="description"/>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}"/>
@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 
   <!-- Tailwind CSS CDN & Custom Configuration -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -65,17 +67,6 @@
       }
     }
 
-    /* Animasi Scroll Fade-In */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* State Scrolled Navbar */
     #navbar.scrolled {
       box-shadow: 0 4px 20px rgba(3, 53, 154, 0.08);
@@ -86,21 +77,6 @@
       display: flex;
     }
 
-    /* State Accordion FAQ */
-    .faq-item.active {
-      @apply border-primary shadow-custom-sm;
-    }
-    .faq-item.active .faq-icon-cross {
-      transform: rotate(180deg);
-    }
-    .faq-item.active .faq-icon-cross::after {
-      transform: rotate(90deg);
-      opacity: 0;
-    }
-    .faq-item.active .faq-body {
-      padding-bottom: 22px;
-      max-height: 300px;
-    }
   </style>
   @livewireStyles
 </head>
@@ -120,12 +96,8 @@
       <!-- Desktop Navigation Menu -->
       <nav aria-label="Navigasi Utama" class="hidden md:block">
         <ul class="flex items-center gap-8 list-none">
-          <li><a class="font-medium text-[15px] text-text-dark hover:text-primary transition-colors duration-200 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:-bottom-1 after:left-0 after:bg-accent after:transition-all after:duration-250 after:rounded-[2px] hover:after:w-full" href="{{ route('landing') }}#program">Program</a></li>
-          <li><a class="font-medium text-[15px] text-text-dark hover:text-primary transition-colors duration-200 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:-bottom-1 after:left-0 after:bg-accent after:transition-all after:duration-250 after:rounded-[2px] hover:after:w-full" href="{{ route('landing') }}#keunggulan">Keunggulan</a></li>
-          <li><a class="font-medium text-[15px] text-text-dark hover:text-primary transition-colors duration-200 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:-bottom-1 after:left-0 after:bg-accent after:transition-all after:duration-250 after:rounded-[2px] hover:after:w-full" href="{{ route('landing') }}#cara-belajar">Cara Belajar</a></li>
-          <li><a class="font-medium text-[15px] text-text-dark hover:text-primary transition-colors duration-200 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:-bottom-1 after:left-0 after:bg-accent after:transition-all after:duration-250 after:rounded-[2px] hover:after:w-full" href="{{ route('landing') }}#jadwal">Jadwal</a></li>
-          <li><a class="font-medium text-[15px] text-text-dark hover:text-primary transition-colors duration-200 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:-bottom-1 after:left-0 after:bg-accent after:transition-all after:duration-250 after:rounded-[2px] hover:after:w-full" href="{{ route('landing') }}#cara-daftar">Cara Daftar</a></li>
-          <li><a class="font-medium text-[15px] text-text-dark hover:text-primary transition-colors duration-200 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:-bottom-1 after:left-0 after:bg-accent after:transition-all after:duration-250 after:rounded-[2px] hover:after:w-full" href="{{ route('landing') }}#faq">FAQ</a></li>
+          <li><x-program-menu /></li>
+          <li><a class="font-medium text-[15px] text-text-dark hover:text-primary transition-colors duration-200 relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:-bottom-1 after:left-0 after:bg-accent after:transition-all after:duration-250 after:rounded-[2px] hover:after:w-full" href="{{ route('landing') }}#cara-daftar">Kontak</a></li>
         </ul>
       </nav>
 
@@ -150,7 +122,7 @@
             </a>
           </div>
         @endauth
-        <button aria-label="Buka Menu" class="flex md:hidden flex-col gap-[5px] cursor-pointer p-1.5" id="mobileToggle">
+        <button type="button" aria-label="Menu navigasi" aria-expanded="false" aria-controls="mobileDrawer" class="flex md:hidden flex-col gap-[5px] cursor-pointer p-1.5" id="mobileToggle">
           <span class="w-6 h-[3px] bg-primary rounded-[3px] transition-all duration-300"></span>
           <span class="w-6 h-[3px] bg-primary rounded-[3px] transition-all duration-300"></span>
           <span class="w-6 h-[3px] bg-primary rounded-[3px] transition-all duration-300"></span>
@@ -159,13 +131,9 @@
     </div>
 
     <!-- Mobile Drawer Menu -->
-    <div class="hidden fixed top-[78px] left-0 right-0 bg-white p-6 shadow-[0_20px_30px_rgba(0,0,0,0.1)] flex-col gap-[18px] border-b-2 border-border-light" id="mobileDrawer">
-      <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#program">Program Belajar</a>
-      <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#keunggulan">Keunggulan</a>
-      <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#cara-belajar">Cara Belajar</a>
-      <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#jadwal">Jadwal &amp; Biaya</a>
-      <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#cara-daftar">Cara Daftar</a>
-      <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#faq">FAQ</a>
+    <nav aria-label="Navigasi ponsel" class="hidden fixed top-[78px] left-0 right-0 max-h-[calc(100dvh-78px)] overflow-y-auto bg-white p-4 shadow-custom-lg flex-col gap-3 border-b-2 border-border-light md:!hidden" id="mobileDrawer">
+      <x-program-menu :mobile="true" />
+      <a class="mobile-nav-link text-[16px] font-semibold text-text-dark py-2" href="{{ route('landing') }}#cara-daftar">Kontak</a>
       @auth
         <div class="flex flex-col gap-3 mt-2.5">
           <a class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-bold rounded-full transition-all duration-250 cursor-pointer text-center bg-accent text-primary shadow-[0_4px_14px_rgba(151,222,46,0.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(151,222,46,0.55)] hover:bg-[#a4eb39] w-full" href="{{ route(auth()->user()->dashboardRoute()) }}">
@@ -185,7 +153,7 @@
           </a>
         </div>
       @endauth
-    </div>
+    </nav>
 
     @auth
       <template x-teleport="body">
@@ -251,7 +219,7 @@
             <div class="tracking-[-0.5px] text-white">Kita<span class="text-accent">jago</span></div>
           </div>
           <p class="text-[14px] text-white/70 mt-4 max-w-[320px] leading-[1.6]">
-            Platform belajar terstruktur yang terus berkembang. Belajar sampai benar-benar jago, dimulai dari Matematika &amp; Numerasi.
+            Kelas privat dan paket belajar mandiri untuk kebutuhan belajar yang berbeda.
           </p>
           <div class="flex gap-3 mt-2.5">
             <!-- WhatsApp -->
@@ -273,11 +241,9 @@
         <div>
           <h4 class="text-white text-[16px] mb-5 font-bold">Informasi</h4>
           <ul class="list-none flex flex-col gap-3">
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#tentang">Mengenal Kitajago</a></li>
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#keunggulan">Keunggulan Kami</a></li>
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#jadwal">Jadwal &amp; Biaya Batch</a></li>
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#cara-daftar">Alur Pendaftaran</a></li>
-            <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('landing') }}#faq">FAQ</a></li>
+            @foreach (\App\Livewire\Public\Landing::Programs as $slug => $programLink)
+              <li><a class="text-[14px] text-white/75 transition-colors duration-200 hover:text-accent" href="{{ route('program.show', $slug) }}">{{ $programLink['name'] }}</a></li>
+            @endforeach
           </ul>
         </div>
 
@@ -294,7 +260,7 @@
       </div>
 
       <div class="border-t border-white/10 pt-[26px] text-center text-[13px] text-white/55">
-        <p>© {{ date('Y') }} Kitajago. Seluruh hak cipta dilindungi. Program Belajar Matematika &amp; Numerasi Terpercaya.</p>
+        <p>© {{ date('Y') }} Kitajago. Seluruh hak cipta dilindungi.</p>
       </div>
     </div>
   </footer>
@@ -307,42 +273,34 @@
       // 1. Mobile Menu Toggle
       const mobileToggle = document.getElementById('mobileToggle');
       const mobileDrawer = document.getElementById('mobileDrawer');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
       if (mobileToggle && mobileDrawer) {
+        const closeDrawer = () => {
+          mobileDrawer.classList.remove('active');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          mobileDrawer.querySelector('details').open = false;
+        };
+
         mobileToggle.addEventListener('click', () => {
-          mobileDrawer.classList.toggle('active');
-        });
-
-        mobileLinks.forEach(link => {
-          link.addEventListener('click', () => {
-            mobileDrawer.classList.remove('active');
-          });
-        });
-      }
-
-      // 2. FAQ Accordion Sederhana
-      const faqHeaders = document.querySelectorAll('.faq-header');
-      faqHeaders.forEach(header => {
-        header.addEventListener('click', () => {
-          const item = header.parentElement;
-          const isActive = item.classList.contains('active');
-
-          document.querySelectorAll('.faq-item').forEach(otherItem => {
-            otherItem.classList.remove('active');
-            const otherHeader = otherItem.querySelector('.faq-header');
-            if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
-          });
-
-          if (!isActive) {
-            item.classList.add('active');
-            header.setAttribute('aria-expanded', 'true');
+          if (mobileDrawer.classList.contains('active')) {
+            closeDrawer();
           } else {
-            item.classList.remove('active');
-            header.setAttribute('aria-expanded', 'false');
+            mobileDrawer.classList.add('active');
+            mobileToggle.setAttribute('aria-expanded', 'true');
           }
         });
-      });
+
+        mobileDrawer.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', closeDrawer);
+        });
+
+        mobileDrawer.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            closeDrawer();
+            mobileToggle.focus();
+          }
+        });
+      }
 
       // 3. Navbar Scrolled Shadow Effect
       const navbar = document.getElementById('navbar');
@@ -354,25 +312,6 @@
         }
       });
 
-      // 4. Scroll Reveal Animation (Fade-up)
-      const fadeElements = document.querySelectorAll('.fade-up');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px'
-        });
-
-        fadeElements.forEach(el => observer.observe(el));
-      } else {
-        fadeElements.forEach(el => el.classList.add('visible'));
-      }
     });
   </script>
   <x-sweet-alert />

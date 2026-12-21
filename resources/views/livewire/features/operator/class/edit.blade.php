@@ -38,7 +38,15 @@
 
         {{-- Form Card --}}
         <form wire:submit="update" class="rounded-[24px] bg-surface-container-lowest shadow-sm p-6 sm:p-8 flex flex-col gap-6">
-            <div class="grid gap-4 md:grid-cols-2"><label>Format belajar<select wire:model="studyFormat" class="block w-full rounded-xl border p-2"><option value="">Belum ditentukan</option><option>Webinar</option><option>Private</option><option>Offline</option></select></label>
+            <div class="grid gap-4 md:grid-cols-2"><label class="block font-semibold">Layanan privat
+                <select wire:model.live="serviceType" class="mt-1 block w-full rounded-xl border border-jk-line p-2" >
+                    <option value="">Kelas historis</option>
+                    @foreach (\App\Models\Course::PrivateServices as $key => $service)
+                        <option wire:key="class-service-{{ $key }}" value="{{ $key }}">{{ $service['label'] }}</option>
+                    @endforeach
+                </select>
+                @error('serviceType') <span class="text-error">{{ $message }}</span> @enderror
+            </label>
             <label>Tingkat / jenjang<input wire:model="level" class="block w-full rounded-xl border p-2" maxlength="100"></label></div>
 
             {{-- Section 1: Informasi Dasar --}}

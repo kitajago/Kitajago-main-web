@@ -1,4 +1,4 @@
-<div class="mx-auto flex w-full max-w-6xl flex-col gap-6"><a class="font-semibold text-jk-blue hover:underline" href="{{ route('landing') }}#jadwal">← Pilih batch</a><h1 class="font-headline-md text-3xl font-bold tracking-tight text-jk-navy">Konfirmasi pesanan</h1>
+<div class="mx-auto flex w-full max-w-6xl flex-col gap-6"><a class="font-semibold text-jk-blue hover:underline" href="{{ route('landing') }}#program">← Lihat program</a><h1 class="font-headline-md text-3xl font-bold tracking-tight text-jk-navy">Konfirmasi pesanan</h1>
     @if ($batch)
         <section class="rounded-2xl border border-jk-line bg-white p-5 shadow-sm space-y-4"><h2 class="font-title-md text-lg font-bold text-jk-navy">{{ $batch->course->name }}</h2><p>{{ $batch->name }} · {{ $batch->formattedPeriod() }}</p>
             <p>{{ $batch->schedule_info }} · {{ $batch->availableSeats() }} kursi tersedia</p><strong>Rp {{ number_format($batch->fee(), 0, ',', '.') }}</strong>

@@ -6,6 +6,8 @@ use App\Models\Batch;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
@@ -21,6 +23,10 @@ class Create extends Component
 
     #[Validate('nullable|string|max:50')]
     public string $batchCode = '';
+
+    public ?int $batchNumber = null;
+
+    public bool $requiresAttendance = true;
 
     #[Validate('nullable|exists:users,id,role,teacher')]
     public ?int $teacherId = null;
@@ -52,6 +58,9 @@ class Create extends Component
     #[Validate('nullable|url:http,https|max:255')]
     public ?string $groupUrl = null;
 
+    #[Validate('nullable|url:http,https|max:255')]
+    public ?string $coursePlanUrl = null;
+
     #[Validate('nullable|integer|min:0')]
     public ?int $price = null;
 
@@ -80,7 +89,7 @@ class Create extends Component
             if ($course && ! $this->teacherId) {
                 $this->teacherId = $course->teacher_id;
             }
-            if ($course && $this->quota === 30) {
+            if ($course && ($this->quota === 30 || $course->service_type)) {
                 $this->quota = $course->quota;
             }
         }
@@ -89,7 +98,7 @@ class Create extends Component
     #[Computed]
     public function courses(): Collection
     {
-        return Course::orderBy('name')->get(['id', 'name', 'category', 'quota', 'teacher_id']);
+        return Course::orderBy('name')->get(['id', 'name', 'category', 'quota', 'teacher_id', 'service_type', 'study_format']);
     }
 
     #[Computed]
@@ -100,25 +109,34 @@ class Create extends Component
 
     public function save(): void
     {
-        $this->validate();
+        $this->validate(['batchNumber' => ['nullable', 'integer', 'between:1,1000000']] + $this->getRules());
 
-        Batch::create([
-            'course_id' => $this->courseId,
-            'name' => $this->name,
-            'batch_code' => $this->batchCode ?: null,
-            'teacher_id' => $this->teacherId,
-            'created_by' => auth()->id(),
-            'start_date' => $this->startDate ?: null,
-            'end_date' => $this->endDate ?: null,
-            'quota' => $this->quota,
-            'group_url' => $this->groupUrl ?: null,
-            'price' => $this->price,
-            'operator_id' => $this->operatorId,
-            'status' => $this->status,
-            'zoom_link' => $this->zoomLink ?: null,
-            'schedule_info' => $this->scheduleInfo ?: null,
-            'description' => $this->description ?: null,
-        ]);
+        DB::transaction(function () {
+            $course = Course::lockForUpdate()->findOrFail($this->courseId);
+            Course::validateCapacity($course->service_type, $this->quota);
+            $this->validate(['batchNumber' => [Rule::unique('batches', 'batch_number')->where('course_id', $course->id)]]);
+
+            Batch::create([
+                'course_id' => $this->courseId,
+                'name' => $this->name,
+                'batch_code' => $this->batchCode ?: null,
+                'batch_number' => $this->batchNumber ?? (($course->batches()->max('batch_number') ?? 0) + 1),
+                'requires_attendance' => $this->requiresAttendance,
+                'teacher_id' => $this->teacherId,
+                'created_by' => auth()->id(),
+                'start_date' => $this->startDate ?: null,
+                'end_date' => $this->endDate ?: null,
+                'quota' => $this->quota,
+                'group_url' => $this->groupUrl ?: null,
+                'course_plan_url' => $this->coursePlanUrl ?: null,
+                'price' => $this->price,
+                'operator_id' => $this->operatorId,
+                'status' => $this->status,
+                'zoom_link' => $this->zoomLink ?: null,
+                'schedule_info' => $this->scheduleInfo ?: null,
+                'description' => $this->description ?: null,
+            ]);
+        }, attempts: 5);
 
         session()->flash('success', 'Batch baru berhasil ditambahkan.');
 

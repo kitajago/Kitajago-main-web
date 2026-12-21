@@ -110,7 +110,7 @@
             </label>
             <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3.5 text-[18px] text-on-surface-variant">link</span>
-                <input wire:model="externalLink" id="externalLink" type="text" placeholder="https://drive.google.com/... atau https://github.com/..." class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                <input wire:model="externalLink" id="externalLink" type="text" placeholder="https://www.youtube.com/watch?v=..." class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
             </div>
             @error('externalLink') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
         </div>

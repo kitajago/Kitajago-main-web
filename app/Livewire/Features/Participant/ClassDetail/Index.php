@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Features\Participant\ClassDetail;
 
+use App\Models\Assessment;
 use App\Models\Batch;
 use Illuminate\View\View;
 use Livewire\Attributes\Locked;
@@ -11,6 +12,16 @@ class Index extends Component
 {
     #[Locked]
     public ?int $batchId = null;
+
+    #[Locked]
+    public ?int $assessmentId = null;
+
+    public function selectPractice(int $id): void
+    {
+        $student = auth()->user();
+        $batch = $student->enrolledBatches()->findOrFail($this->batchId);
+        $this->assessmentId = Assessment::forStudent($student, $batch)->where('kind', 'practice')->findOrFail($id)->id;
+    }
 
     public string $testimonial = '';
 
@@ -46,6 +57,12 @@ class Index extends Component
             'attendances' => fn ($q) => $q->where('user_id', auth()->id()),
         ])->findOrFail($this->batchId) : null;
 
-        return view('livewire.features.participant.class-detail.index', compact('batch'))->layout('layouts.participant');
+        $practices = $batch ? Assessment::forStudent(auth()->user(), $batch)->where('kind', 'practice')
+            ->withCount('questions')
+            ->withExists(['attempts as submitted' => fn ($query) => $query->where('user_id', auth()->id())->whereNotNull('submitted_at')])
+            ->orderBy('title')->get() : collect();
+        $selectedPractice = $practices->find($this->assessmentId);
+
+        return view('livewire.features.participant.class-detail.index', compact('batch', 'practices', 'selectedPractice'))->layout('layouts.participant');
     }
 }

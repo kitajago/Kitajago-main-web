@@ -43,13 +43,12 @@ class Index extends Component
     {
         if ($this->deletingId) {
             $model = Course::findOrFail($this->deletingId);
-            if ($model->batches()->where(fn ($q) => $q->has('orders')->orHas('students'))->exists()) {
-                session()->flash('error', 'Data dengan peserta atau riwayat pesanan harus dipertahankan. Ubah statusnya menjadi selesai.');
+            if (! $model->deleteIfUnused()) {
+                session()->flash('error', 'Kelas ini memiliki histori. Ubah statusnya menjadi selesai.');
                 $this->showDeleteModal = false;
 
                 return;
             }
-            $model->delete();
         }
 
         $this->deletingId = null;

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable([
     'course_id',
@@ -24,11 +25,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'zoom_link',
     'schedule_info',
     'description', 'price', 'group_url', 'operator_id',
+    'batch_number', 'requires_attendance', 'course_plan_url',
 ])]
 class Batch extends Model
 {
     /** @use HasFactory<BatchFactory> */
     use HasFactory;
+
+    protected $attributes = ['requires_attendance' => true];
 
     /**
      * @return array<string, string>
@@ -39,6 +43,8 @@ class Batch extends Model
             'start_date' => 'date',
             'end_date' => 'date',
             'quota' => 'integer',
+            'batch_number' => 'integer',
+            'requires_attendance' => 'boolean',
         ];
     }
 
@@ -46,14 +52,15 @@ class Batch extends Model
     {
         return $query->whereIn('status', ['upcoming', 'active'])
             ->where(fn ($q) => $q->whereNull('end_date')->orWhereDate('end_date', '>=', now('Asia/Jakarta')->toDateString()))
-            ->whereHas('course', fn ($q) => $q->where('status', 'active'));
+            ->whereHas('course', fn ($q) => $q->where('status', 'active')
+                ->where(fn ($service) => $service->whereNull('service_type')->orWhere('service_type', '!=', 'visit')));
     }
 
     public function isOpenForEnrollment(): bool
     {
         return in_array($this->status, ['upcoming', 'active'], true)
             && (! $this->end_date || $this->end_date->toDateString() >= now('Asia/Jakarta')->toDateString())
-            && $this->course->status === 'active';
+            && $this->course->status === 'active' && $this->course->service_type !== 'visit';
     }
 
     public function orders(): HasMany
@@ -116,6 +123,23 @@ class Batch extends Model
         return $this->hasMany(Attendance::class, 'batch_id');
     }
 
+    public function hasLearningHistory(): bool
+    {
+        return $this->orders()->exists() || $this->students()->exists() || $this->materials()->exists()
+            || $this->attendances()->exists() || $this->sessions()->where('status', 'completed')->exists()
+            || DB::table('assessment_batch')->where('batch_id', $this->id)->exists()
+            || DB::table('assessment_attempts')->where('batch_id', $this->id)->exists();
+    }
+
+    public function deleteIfUnused(): bool
+    {
+        return DB::transaction(function () {
+            $batch = self::lockForUpdate()->findOrFail($this->id);
+
+            return ! $batch->hasLearningHistory() && $batch->delete();
+        }, attempts: 5);
+    }
+
     public function averageAttendanceRate(): int
     {
         $total = $this->attendances()->count();
@@ -130,6 +154,10 @@ class Batch extends Model
 
     public function unfilledCompletedSessionsCount(): int
     {
+        if (! $this->requires_attendance) {
+            return 0;
+        }
+
         return $this->sessions()
             ->where('status', 'completed')
             ->where(function ($q) {

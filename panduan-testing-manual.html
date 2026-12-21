@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panduan Tes Manual Kitajago</title>
+  <style>
+    body { margin: 0; background: #f2f5fa; color: #182641; font: 1rem/1.6 system-ui, sans-serif; }
+    header { background: #142b50; color: white; }
+    header div, main { max-width: 48rem; margin: auto; padding: 1.5rem; }
+    header p { margin-bottom: 0; }
+    h1, h2 { line-height: 1.25; margin: 0 0 .7rem; }
+    h1 { font-size: clamp(1.85rem, 5vw, 2.65rem); }
+    h2 { font-size: 1.25rem; }
+    section { background: white; border: 1px solid #d5dfed; border-radius: .8rem; padding: 1.15rem; margin-bottom: .85rem; }
+    section > :last-child { margin-bottom: 0; }
+    li + li { margin-top: .4rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { border-bottom: 1px solid #d5dfed; padding: .45rem; }
+    code { overflow-wrap: anywhere; font-size: .95em; }
+    .result { background: #eaf4ee; border-left: .25rem solid #34744d; padding: .55rem .7rem; }
+    @media print {
+      body, header { background: white; color: black; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<header><div>
+  <h1>Panduan Tes Manual Kitajago</h1>
+  <p>Ikuti satu alur dari membuat kelas sampai peserta bisa membaca materi dan admin bisa melihat laporannya.</p>
+</div></header>
+<main>
+  <section>
+    <h2>Akun demo</h2>
+    <p>Gunakan akun berikut di lingkungan lokal atau pengujian yang sudah memuat data demo. Kata sandi keempat akun adalah <code>password</code>.</p>
+    <table>
+      <thead><tr><th scope="col">Peran</th><th scope="col">Email</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Operator</th><td><code>operator1@kitajago.id</code></td></tr>
+        <tr><th scope="row">Guru</th><td><code>teacher1@kitajago.id</code></td></tr>
+        <tr><th scope="row">Peserta</th><td><code>participant1@kitajago.id</code></td></tr>
+        <tr><th scope="row">Admin</th><td><code>admin@kitajago.id</code></td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>Jika akun demo belum tersedia</summary>
+      <p>Di database lokal khusus tes, jalankan migrasi jika belum dilakukan, lalu siapkan data demo.</p>
+      <pre><code>php artisan migrate --no-interaction
+php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
+    </details>
+    <p>Dari beranda, klik <strong>Masuk</strong>, isi email dan kata sandi, lalu klik <strong>Masuk ke Ruang Belajar</strong>. Untuk berganti akun, klik profil → <strong>Keluar</strong> → <strong>Ya, Keluar</strong>.</p>
+  </section>
+
+  <section>
+    <h2>1. Operator membuat kelas</h2>
+    <ol>
+      <li>Masuk sebagai <code>operator1@kitajago.id</code>.</li>
+      <li>Buka <strong>Kelas &amp; Pembelajaran → Kelola Kelas → Tambah Kelas</strong>.</li>
+      <li>Isi <strong>Nama Kelas</strong> dengan <code>QA Matematika Dasar</code>. Pilih <strong>Layanan privat</strong> <em>Privat Online · Basic</em>, <strong>Kategori Program</strong> <em>Matematika</em>, dan <strong>Status Awal</strong> <em>Aktif (Sedang Berjalan / Dibuka)</em>.</li>
+      <li>Pilih <strong>Guru Pengampu Utama</strong> <em>Teacher 1</em>. Isi kuota <code>7</code> dan harga <code>0</code>. Klik <strong>Simpan Kelas</strong>.</li>
+    </ol>
+    <p class="result"><strong>Cek</strong> — <em>QA Matematika Dasar</em> muncul di daftar kelas.</p>
+  </section>
+
+  <section>
+    <h2>2. Operator membuat batch dan menambah peserta</h2>
+    <ol>
+      <li>Buka <strong>Kelas &amp; Pembelajaran → Batch Ditugaskan → Tambah Batch</strong>.</li>
+      <li>Pilih program <em>QA Matematika Dasar</em>. Isi nama <code>QA Batch Matematika</code>, pilih status <em>Berjalan (Aktif)</em>, dan pilih <em>Teacher 1</em> di <strong>Guru Pengampu Batch</strong>.</li>
+      <li>Isi kuota <code>7</code>, pilih <em>Operator 1</em> sebagai operator teknis, centang <strong>Presensi diwajibkan pada batch ini</strong>, lalu klik <strong>Simpan Batch</strong>.</li>
+      <li>Cari batch tersebut dan klik <strong>Lihat Batch</strong>. Di kolom <strong>Tambahkan siswa</strong>, pilih <em>Participant 1</em> (<code>participant1@kitajago.id</code>) lalu klik <strong>Tambahkan peserta</strong>.</li>
+    </ol>
+    <p class="result"><strong>Cek</strong> — <em>Participant 1</em> muncul di daftar peserta batch.</p>
+  </section>
+
+  <section>
+    <h2>3. Operator menambahkan sesi</h2>
+    <ol>
+      <li>Buka <strong>Kelas &amp; Pembelajaran → Sesi &amp; Jadwal → + Tambah Sesi</strong>.</li>
+      <li>Pilih <em>QA Batch Matematika</em>. Isi pertemuan ke-<code>1</code> dan judul <code>Pengenalan Pecahan</code>.</li>
+      <li>Pilih tanggal dan jam yang tidak bentrok, misalnya hari ini pukul <code>16:00–17:00 WIB</code>. Pilih status <strong>Selesai</strong> untuk menyimulasikan pertemuan yang sudah berlangsung. Klik <strong>Simpan Jadwal Sesi</strong>.</li>
+    </ol>
+    <p class="result"><strong>Cek</strong> — Sesi <em>Pengenalan Pecahan</em> muncul di daftar. Keluar dari akun operator.</p>
+  </section>
+
+  <section>
+    <h2>4. Guru mengunggah materi dan mengisi presensi</h2>
+    <ol>
+      <li>Masuk sebagai <code>teacher1@kitajago.id</code>. Buka <strong>Kelas &amp; Pembelajaran → Batch Saya</strong> dan pastikan <em>QA Batch Matematika</em> terlihat.</li>
+      <li>Buka <strong>Kelas &amp; Pembelajaran → Materi &amp; Modul → + Unggah Materi Baru</strong>.</li>
+      <li>Pilih <em>QA Batch Matematika</em> dan sesi <em>Pengenalan Pecahan</em>. Isi judul <code>Modul Pecahan</code>, pilih tipe dokumen, lalu unggah satu PDF dari komputer (maks. 12 MB). Klik <strong>Unggah &amp; Simpan Materi</strong>.</li>
+      <li>Buka <strong>Kelas &amp; Pembelajaran → Absensi</strong>. Pilih sesi <em>Pengenalan Pecahan</em>, ubah presensi <em>Participant 1</em> menjadi <strong>Hadir</strong>, lalu klik <strong>Simpan Presensi</strong>.</li>
+    </ol>
+    <p class="result"><strong>Cek</strong> — Materi berstatus <strong>Menunggu Review</strong> dan riwayat absensi mencatat satu peserta hadir. Keluar dari akun guru.</p>
+  </section>
+
+  <section>
+    <h2>5. Operator menyetujui materi</h2>
+    <ol>
+      <li>Masuk lagi sebagai <code>operator1@kitajago.id</code>.</li>
+      <li>Buka <strong>Kelas &amp; Pembelajaran → Review Materi</strong>. Cari <em>Modul Pecahan</em> dari <em>QA Batch Matematika</em>, lalu klik <strong>Tinjau materi</strong>.</li>
+      <li>Buka berkas untuk memastikan PDF benar, lalu klik <strong>Setujui dan publikasikan</strong>.</li>
+    </ol>
+    <p class="result"><strong>Cek</strong> — Status materi berubah menjadi <strong>Disetujui</strong>. Keluar dari akun operator.</p>
+  </section>
+
+  <section>
+    <h2>6. Peserta membuka materi</h2>
+    <ol>
+      <li>Masuk sebagai <code>participant1@kitajago.id</code>. Buka <strong>Pembelajaran → Kelas Saya</strong>.</li>
+      <li>Pada <em>QA Batch Matematika</em>, klik <strong>Lihat kelas dan materi</strong>.</li>
+      <li>Di <strong>Materi kelas</strong>, buka <em>Modul Pecahan</em> dan coba unduh PDF.</li>
+    </ol>
+    <p class="result"><strong>Cek</strong> — Batch dan materi tampil. Berkas bisa dibuka dan sama dengan yang diunggah guru. Keluar dari akun peserta.</p>
+  </section>
+
+  <section>
+    <h2>7. Admin melihat laporan kelas</h2>
+    <ol>
+      <li>Masuk sebagai <code>admin@kitajago.id</code>. Buka <strong>Administrasi → Kelola User</strong> dan cari <em>Participant 1</em> pada daftar peserta.</li>
+      <li>Buka <strong>Administrasi → Laporan</strong> dan pilih program <em>QA Matematika Dasar</em>.</li>
+      <li>Di baris <em>QA Batch Matematika</em>, klik <strong>Detail presensi</strong>. Klik <strong>Ekspor CSV untuk Excel</strong> dan buka file yang terunduh.</li>
+    </ol>
+    <p class="result"><strong>Cek</strong> — Laporan dan CSV memuat batch dengan 1 peserta, 1 sesi selesai, dan 1 presensi hadir jika langkah sebelumnya dijalankan sekali.</p>
+  </section>
+
+  <section>
+    <h2>Tiga percobaan tambahan</h2>
+    <ul>
+      <li><strong>Kata sandi salah.</strong> Coba masuk dengan email demo dan sandi <code>salah123</code>. Pesan kesalahan muncul dan dashboard tetap tertutup.</li>
+      <li><strong>Nama kelas kosong.</strong> Saat menambah kelas sebagai operator, kosongkan <strong>Nama Kelas</strong> lalu klik <strong>Simpan Kelas</strong>. Formulir menolak penyimpanan.</li>
+      <li><strong>Materi belum disetujui.</strong> Ulangi unggah dengan judul <code>Modul Pecahan 2</code>, lalu masuk sebagai peserta sebelum operator menyetujui. Judul kedua belum muncul di <strong>Materi kelas</strong>.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

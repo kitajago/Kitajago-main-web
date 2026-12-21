@@ -30,13 +30,12 @@ class Show extends Component
     public function delete(): void
     {
         $model = $this->course;
-        if ($model->batches()->where(fn ($q) => $q->has('orders')->orHas('students'))->exists()) {
-            session()->flash('error', 'Data dengan peserta atau riwayat pesanan harus dipertahankan. Ubah statusnya menjadi selesai.');
+        if (! $model->deleteIfUnused()) {
+            session()->flash('error', 'Kelas ini memiliki histori. Ubah statusnya menjadi selesai.');
             $this->showDeleteModal = false;
 
             return;
         }
-        $model->delete();
 
         session()->flash('success', 'Kelas berhasil dihapus.');
 

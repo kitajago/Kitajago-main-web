@@ -11,6 +11,6 @@
             @endif
         </article>
     @empty
-        <p class="rounded-xl bg-surface-container-low p-4 text-on-surface-variant">Belum ada kelas dalam daftar ini. <a class="font-semibold text-jk-blue hover:underline" href="{{ route('landing') }}#jadwal">Jelajahi kelas</a></p>
+        <p class="rounded-xl bg-surface-container-low p-4 text-on-surface-variant">Belum ada kelas dalam daftar ini. <a class="font-semibold text-jk-blue hover:underline" href="{{ route('landing') }}#program">Jelajahi kelas</a></p>
     @endforelse
 </div>

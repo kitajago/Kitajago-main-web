@@ -25,6 +25,28 @@
             </a>
         </div>
 
+        <details class="mb-5 space-y-4 rounded-2xl border border-jk-line bg-white p-5">
+            <summary class="cursor-pointer font-semibold text-jk-navy">Kelola Course Plan dan rekaman</summary>
+            <form wire:submit="saveCoursePlan" class="space-y-2">
+                <label class="block font-semibold">Tautan Course Plan
+                    <input wire:model="coursePlanUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." class="mt-1 block w-full rounded-xl border border-jk-line p-2">
+                </label>
+                @error('coursePlanUrl') <p role="alert" class="text-error">{{ $message }}</p> @enderror
+                <button wire:loading.attr="disabled" class="rounded-xl bg-jk-blue px-4 py-2 font-semibold text-white">Simpan Course Plan</button>
+            </form>
+            @forelse ($sessions as $session)
+                <form wire:key="recording-editor-{{ $session->id }}" wire:submit="saveRecording({{ $session->id }})" class="space-y-2 border-t border-jk-line pt-4">
+                    <label class="block font-semibold">Rekaman · {{ $session->title }}
+                        <input wire:model="recordingLinks.{{ $session->id }}" type="url" placeholder="https://www.youtube.com/watch?v=..." class="mt-1 block w-full rounded-xl border border-jk-line p-2">
+                    </label>
+                    @error('recordingLinks.'.$session->id) <p role="alert" class="text-error">{{ $message }}</p> @enderror
+                    <button wire:loading.attr="disabled" class="rounded-xl bg-jk-blue px-4 py-2 font-semibold text-white">Simpan rekaman</button>
+                </form>
+            @empty
+                <p>Belum ada pertemuan untuk ditambahkan rekaman.</p>
+            @endforelse
+        </details>
+
         <!-- Top Context Header Card -->
         <div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm mb-space-lg relative overflow-hidden">
             <div class="absolute -right-16 -top-16 w-64 h-64 bg-jk-blue-08 rounded-full pointer-events-none blur-2xl"></div>
@@ -260,10 +282,6 @@
                                     <span>Masuk Zoom Sesi Ini</span>
                                 </a>
                             @endif
-                            <button wire:click="openEditSessionModal({{ $nextSession->id }})" type="button" class="inline-flex items-center justify-center gap-space-xs px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-navy font-label-md text-xs font-semibold transition-colors">
-                                <span class="material-symbols-outlined text-[16px]">edit</span>
-                                <span>Edit Sesi Ini</span>
-                            </button>
                             <button wire:click="switchTab('tab-jadwal')" type="button" class="inline-flex items-center justify-center gap-space-sm px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-jk-navy font-label-md text-xs font-semibold transition-colors">
                                 <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
                                 <span>Lihat Seluruh Sesi</span>
@@ -273,22 +291,17 @@
                 @endif
             </div>
         @elseif($activeTab === 'tab-jadwal')
-            <!-- TAB 2: JADWAL & SESI PEMBELAJARAN (Teacher can add/edit sessions) -->
+            <!-- TAB 2: JADWAL & SESI PEMBELAJARAN -->
             <div class="bg-surface-container-lowest rounded-[20px] p-space-lg shadow-sm flex flex-col gap-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-surface-container-high">
                     <div>
                         <div class="flex items-center gap-2">
                             <h3 class="font-headline-sm text-base font-bold text-jk-blue">Jadwal &amp; Sesi Pembelajaran</h3>
-                            <span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-[11px] font-bold">Akses Penuh Guru</span>
                         </div>
                         <p class="font-body-sm text-xs text-on-surface-variant mt-0.5">
-                            Sebagai guru pengampu, Anda dapat menambahkan sesi baru, mengatur materi apa saja yang diajarkan, menentukan jam dan tanggal pertemuan.
+                            Jadwal dikelola oleh Admin dan Operator.
                         </p>
                     </div>
-                    <button wire:click="openCreateSessionModal" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-jk-lime hover:bg-secondary-fixed text-primary font-headline-sm text-xs font-bold shadow-sm transition-all shrink-0">
-                        <span class="material-symbols-outlined text-[18px]">add_circle</span>
-                        <span>+ Tambah Sesi</span>
-                    </button>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -305,7 +318,7 @@
                         </thead>
                         <tbody class="divide-y divide-surface-container-high font-body-sm text-on-surface text-xs">
                             @forelse($sessions as $session)
-                                <tr class="hover:bg-surface-container-low/50 transition-colors">
+                                <tr wire:key="teacher-session-{{ $session->id }}" class="hover:bg-surface-container-low/50 transition-colors">
                                     <td class="py-4 px-4 font-bold text-jk-navy">
                                         <div class="w-8 h-8 rounded-lg bg-primary/10 text-primary font-headline-sm text-xs font-bold flex items-center justify-center">
                                             #{{ $session->session_number }}
@@ -329,6 +342,7 @@
                                         <div class="flex flex-col">
                                             <span class="font-semibold text-jk-navy">{{ $session->date ? $session->date->isoFormat('dddd, D MMM Y') : '-' }}</span>
                                             <span class="text-on-surface-variant">{{ $session->formattedTime() }}</span>
+                                            @if ($session->location) <span class="text-on-surface-variant">{{ $session->location }}</span> @endif
                                         </div>
                                     </td>
                                     <td class="py-4 px-4 whitespace-nowrap">
@@ -348,15 +362,13 @@
                                     </td>
                                     <td class="py-4 px-4 text-right whitespace-nowrap">
                                         <div class="inline-flex items-center gap-1">
-                                            <a wire:navigate href="{{ route('teacher.attendance.create', $session) }}" class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-jk-blue transition-colors no-underline" title="Presensi Sesi">
+                                            @if ($batch->requires_attendance)
+                                                <a wire:navigate href="{{ route('teacher.attendance.create', $session) }}" class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-jk-blue transition-colors no-underline" title="Presensi Sesi">
                                                 <span class="material-symbols-outlined text-[18px]">checklist</span>
                                             </a>
-                                            <button wire:click="openEditSessionModal({{ $session->id }})" type="button" class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Edit Sesi &amp; Jam">
-                                                <span class="material-symbols-outlined text-[18px]">edit</span>
-                                            </button>
-                                            <button wire:click="confirmDeleteSession({{ $session->id }})" type="button" class="p-1.5 rounded-lg hover:bg-error/10 text-on-surface-variant hover:text-error transition-colors" title="Hapus Sesi">
-                                                <span class="material-symbols-outlined text-[18px]">delete</span>
-                                            </button>
+                                            @else
+                                                <span class="text-on-surface-variant">Sesi tanpa presensi</span>
+                                            @endif
                                         </div>
                                     </td>
                                 </tr>
@@ -367,7 +379,7 @@
                                             <span class="material-symbols-outlined text-[32px] text-on-surface-variant">calendar_today</span>
                                             <p class="font-title-md text-on-surface font-semibold text-sm">Belum ada sesi di batch ini</p>
                                             <p class="font-body-sm text-xs text-on-surface-variant max-w-sm">
-                                                Klik tombol "+ Tambah Sesi" di atas untuk mulai mengisi materi ajar, nomor sesi, dan jam pelaksanaan.
+                                                Hubungi Admin atau Operator untuk informasi jadwal.
                                             </p>
                                         </div>
                                     </td>
@@ -488,97 +500,6 @@
     <livewire:batch-news :batch="$batch"/>
     @endif
 
-        <!-- MODAL: TAMBAH / EDIT SESI PEMBELAJARAN (Teacher) -->
-        @if($showSessionModal)
-            <div class="fixed inset-0 z-50 bg-[#0f172a]/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-                <div class="relative w-full max-w-2xl bg-surface-container-lowest rounded-[24px] shadow-2xl my-auto overflow-hidden flex flex-col border border-surface-container-high">
-                    <!-- Top Stripe -->
-                    <div class="h-1.5 w-full bg-gradient-to-r from-jk-blue via-jk-navy to-jk-lime"></div>
-
-                    <!-- Header -->
-                    <div class="px-7 pt-6 pb-4 flex items-start justify-between bg-surface-container-lowest">
-                        <div class="flex flex-col gap-1">
-                            <span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-[11px] font-bold uppercase tracking-wider self-start">
-                                {{ $editingSessionId ? 'Edit Jadwal & Materi' : 'Tambah Sesi Baru' }}
-                            </span>
-                            <h3 class="font-headline-sm text-lg font-bold text-jk-blue">
-                                {{ $editingSessionId ? 'Perbarui Sesi Pembelajaran' : 'Atur Jadwal & Materi Sesi' }}
-                            </h3>
-                            <p class="font-body-sm text-xs text-on-surface-variant">Batch: {{ $batch->name }}</p>
-                        </div>
-                        <button wire:click="closeSessionModal" type="button" class="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant">
-                            <span class="material-symbols-outlined text-[20px]">close</span>
-                        </button>
-                    </div>
-
-                    <!-- Body Form -->
-                    <form wire:submit="saveSession" class="px-7 py-4 flex flex-col gap-4 max-h-[70vh] overflow-y-auto">
-                        <!-- Sesi Number & Title -->
-                        <div class="grid grid-cols-12 gap-3">
-                            <div class="col-span-12 sm:col-span-3 flex flex-col gap-1.5">
-                                <label class="font-label-md text-xs font-semibold text-jk-navy">Sesi Ke- *</label>
-                                <input wire:model="sessionNumber" type="number" min="1" max="99" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface font-bold text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionNumber') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="col-span-12 sm:col-span-9 flex flex-col gap-1.5">
-                                <label class="font-label-md text-xs font-semibold text-jk-navy">Topik / Materi Pembelajaran *</label>
-                                <input wire:model="sessionTitle" type="text" placeholder="Contoh: CSS Flexbox & Responsive Layout" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionTitle') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-
-                        <!-- Date, Start Time, End Time -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div class="flex flex-col gap-1.5">
-                                <label class="font-label-md text-xs font-semibold text-jk-navy">Tanggal Pertemuan *</label>
-                                <input wire:model="sessionDate" type="date" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionDate') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="flex flex-col gap-1.5">
-                                <label class="font-label-md text-xs font-semibold text-jk-navy">Jam Mulai (WIB) *</label>
-                                <input wire:model="sessionStartTime" type="time" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionStartTime') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="flex flex-col gap-1.5">
-                                <label class="font-label-md text-xs font-semibold text-jk-navy">Jam Selesai (WIB) *</label>
-                                <input wire:model="sessionEndTime" type="time" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionEndTime') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-
-                        <!-- Zoom URL & Meeting ID -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="flex flex-col gap-1.5">
-                                <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan Zoom (Opsional)</label>
-                                <input wire:model="sessionZoomLink" type="text" placeholder="https://zoom.us/j/..." class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                                @error('sessionZoomLink') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="flex flex-col gap-1.5">
-                                <label class="font-label-md text-xs font-semibold text-jk-navy">Meeting ID (Opsional)</label>
-                                <input wire:model="sessionMeetingId" type="text" placeholder="882 1920 4410" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
-                            </div>
-                        </div>
-
-                        <!-- Description -->
-                        <div class="flex flex-col gap-1.5">
-                            <label class="font-label-md text-xs font-semibold text-jk-navy">Ringkasan Materi / Instruksi Sesi (Opsional)</label>
-                            <textarea wire:model="sessionDescription" rows="2" placeholder="Tuliskan persiapan murid, modul yang akan dibahas..." class="w-full p-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue resize-none"></textarea>
-                        </div>
-
-                        <!-- Footer -->
-                        <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container-high">
-                            <button wire:click="closeSessionModal" type="button" class="px-5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-xs font-semibold">
-                                Batal
-                            </button>
-                            <button type="submit" class="px-6 py-2 rounded-xl bg-jk-lime text-primary font-headline-sm text-xs font-bold shadow-sm hover:shadow-md transition-all">
-                                {{ $editingSessionId ? 'Simpan Perubahan' : 'Tambahkan Sesi' }}
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        @endif
-
         <!-- MODAL: UNGGAH / TAMBAH MATERI AJAR (Teacher) -->
         @if($showMaterialModal)
             <div class="fixed inset-0 z-50 bg-[#0f172a]/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
@@ -648,31 +569,6 @@
                             </button>
                         </div>
                     </form>
-                </div>
-            </div>
-        @endif
-
-        <!-- MODAL: KONFIRMASI HAPUS SESI -->
-        @if($showDeleteSessionModal)
-            <div class="fixed inset-0 z-50 bg-[#0f172a]/60 backdrop-blur-md flex items-center justify-center p-4">
-                <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-error/10 text-error flex items-center justify-center">
-                        <span class="material-symbols-outlined text-[28px]">delete_forever</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <h3 class="font-headline-sm text-on-surface font-bold text-base">Hapus Sesi Pembelajaran?</h3>
-                        <p class="font-body-sm text-on-surface-variant text-xs">
-                            Sesi ini akan dihapus dari kurikulum batch. Tindakan ini tidak dapat dibatalkan.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container-high">
-                        <button wire:click="cancelDeleteSession" type="button" class="px-4 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-md text-xs font-semibold">
-                            Batal
-                        </button>
-                        <button wire:click="deleteSession" type="button" class="px-5 py-2 rounded-xl bg-error text-white font-headline-sm text-xs font-bold">
-                            Ya, Hapus Sesi
-                        </button>
-                    </div>
                 </div>
             </div>
         @endif

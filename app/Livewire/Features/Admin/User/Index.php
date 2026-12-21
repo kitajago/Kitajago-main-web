@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -29,6 +30,9 @@ class Index extends Component
         $policies = DB::table('portal_settings')->whereIn('key', ['terms', 'privacy'])->pluck('value', 'key');
         $this->terms = $policies['terms'] ?? '';
         $this->privacy = $policies['privacy'] ?? '';
+        if ($id = request()->integer('student')) {
+            $this->selectUser(User::where('role', 'participant')->findOrFail($id)->id);
+        }
     }
 
     public function savePolicies(): void
@@ -53,6 +57,40 @@ class Index extends Component
 
     public string $newRole = '';
 
+    public ?int $privateBatchId = null;
+
+    private function privateBatches(): Builder
+    {
+        return Batch::whereHas('course', fn ($query) => $query->whereIn('service_type', ['online-exclusive', 'offline-exclusive']));
+    }
+
+    public function grantPrivateAccess(): void
+    {
+        abort_unless(auth()->user()->hasRole('admin') && $this->selected, 403);
+        $this->validate(['privateBatchId' => ['required', 'integer']]);
+
+        DB::transaction(function () {
+            $batch = $this->privateBatches()->lockForUpdate()->find($this->privateBatchId);
+            $student = User::where('role', 'participant')->whereNull('disabled_at')->lockForUpdate()->findOrFail($this->selected->id);
+
+            if ($batch?->students()->whereKey($student->id)->exists()) {
+                return;
+            }
+
+            if (! $batch || $batch->status === 'completed' || $batch->availableSeats() === 0) {
+                throw ValidationException::withMessages(['privateBatchId' => 'Pilih batch Kitajago Private yang masih memiliki kursi kosong.']);
+            }
+            if ($batch->orders()->pending()->where('user_id', $student->id)->exists()) {
+                throw ValidationException::withMessages(['privateBatchId' => 'Siswa mempunyai pesanan aktif untuk batch ini.']);
+            }
+
+            $batch->students()->attach($student->id);
+        }, attempts: 5);
+
+        $this->reset('privateBatchId');
+        session()->flash('message', 'Akses Kitajago Private aktif.');
+    }
+
     public function markContacted(int $interestId): void
     {
         abort_unless(auth()->user()->hasRole('admin'), 403);
@@ -61,6 +99,7 @@ class Index extends Component
 
     public function selectUser(int $id): void
     {
+        $this->reset('privateBatchId');
         $this->selected = User::findOrFail($id);
         $this->newRole = $this->selected->role;
     }
@@ -143,6 +182,8 @@ class Index extends Component
 
     public function render(): View
     {
-        return view('livewire.features.admin.user.index', ['users' => $this->users()->paginate(20), 'interests' => DB::table('program_interests')->orderByDesc('id')->paginate(15, ['*'], 'interestsPage')])->layout('layouts.admin');
+        return view('livewire.features.admin.user.index', ['privateBatches' => $this->privateBatches()->where('status', '!=', 'completed')->with('course')->withCount(['students', 'orders as reserved_count' => fn ($query) => $query->pending()])->orderBy('name')->get(),
+            'privateEnrollments' => $this->selected?->enrolledBatches()->whereHas('course', fn ($query) => $query->whereIn('service_type', ['online-exclusive', 'offline-exclusive']))->with('course')->get() ?? collect(),
+            'users' => $this->users()->paginate(20), 'interests' => DB::table('program_interests')->orderByDesc('id')->paginate(15, ['*'], 'interestsPage')])->layout('layouts.admin');
     }
 }

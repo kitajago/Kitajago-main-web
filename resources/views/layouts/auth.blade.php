@@ -123,7 +123,7 @@
             <p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">© {{ date('Y') }}
                 Kitajago
                 Education Platform. Seluruh hak cipta dilindungi undang-undang.</p>
-            <div class="flex flex-wrap gap-3"><a href="{{ route('landing') }}#faq">Pusat bantuan</a>
+            <div class="flex flex-wrap gap-3"><a href="{{ route('landing') }}#cara-daftar">Pusat bantuan</a>
                 @foreach($policyLinks ?? [] as $key => $content)
                     @if(filled($content))<a href="{{ route('public.policy', $key) }}">{{ $key === 'privacy' ? 'Kebijakan privasi' : 'Syarat dan ketentuan' }}</a>@endif
                 @endforeach</div>

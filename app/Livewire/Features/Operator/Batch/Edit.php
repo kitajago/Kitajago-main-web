@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
@@ -25,6 +26,10 @@ class Edit extends Component
 
     #[Validate('nullable|string|max:50')]
     public string $batchCode = '';
+
+    public ?int $batchNumber = null;
+
+    public bool $requiresAttendance = true;
 
     #[Validate('nullable|exists:users,id,role,teacher')]
     public ?int $teacherId = null;
@@ -56,6 +61,9 @@ class Edit extends Component
     #[Validate('nullable|url:http,https|max:255')]
     public ?string $groupUrl = null;
 
+    #[Validate('nullable|url:http,https|max:255')]
+    public ?string $coursePlanUrl = null;
+
     #[Validate('nullable|integer|min:0')]
     public ?int $price = null;
 
@@ -71,9 +79,12 @@ class Edit extends Component
         $this->price = $batch->price;
         $this->operatorId = $batch->operator_id;
         $this->groupUrl = $batch->group_url;
+        $this->coursePlanUrl = $batch->course_plan_url;
         $this->courseId = $batch->course_id;
         $this->name = $batch->name;
         $this->batchCode = $batch->batch_code ?? '';
+        $this->batchNumber = $batch->batch_number;
+        $this->requiresAttendance = $batch->requires_attendance;
         $this->teacherId = $batch->teacher_id;
         $this->startDate = $batch->start_date?->format('Y-m-d');
         $this->endDate = $batch->end_date?->format('Y-m-d');
@@ -87,7 +98,7 @@ class Edit extends Component
     #[Computed]
     public function courses(): Collection
     {
-        return Course::orderBy('name')->get(['id', 'name', 'category']);
+        return Course::orderBy('name')->get(['id', 'name', 'category', 'quota', 'service_type', 'study_format']);
     }
 
     #[Computed]
@@ -98,10 +109,18 @@ class Edit extends Component
 
     public function update(): void
     {
-        $this->validate();
+        $this->validate(['batchNumber' => ['nullable', 'integer', 'between:1,1000000']] + $this->getRules());
 
         DB::transaction(function () {
+            $course = Course::lockForUpdate()->findOrFail($this->courseId);
             $batch = Batch::lockForUpdate()->findOrFail($this->batch->id);
+            if ($course->id !== $batch->course_id || $batch->quota !== $this->quota) {
+                Course::validateCapacity($course->service_type, $this->quota);
+            }
+            if ($course->id !== $batch->course_id && $batch->hasLearningHistory()) {
+                throw ValidationException::withMessages(['courseId' => 'Kelas pada batch yang sudah memiliki histori tidak bisa dipindah.']);
+            }
+            $this->validate(['batchNumber' => [Rule::unique('batches', 'batch_number')->where('course_id', $course->id)->ignore($batch)]]);
             if ($this->quota < $batch->students()->count() + $batch->orders()->pending()->count()) {
                 throw ValidationException::withMessages(['quota' => 'Kuota lebih kecil dari jumlah kursi terisi dan dipesan.']);
             }
@@ -109,11 +128,14 @@ class Edit extends Component
                 'course_id' => $this->courseId,
                 'name' => $this->name,
                 'batch_code' => $this->batchCode ?: null,
+                'batch_number' => $this->batchNumber ?? ($course->service_type ? ($course->batches()->max('batch_number') ?? 0) + 1 : null),
+                'requires_attendance' => $this->requiresAttendance,
                 'teacher_id' => $this->teacherId,
                 'start_date' => $this->startDate ?: null,
                 'end_date' => $this->endDate ?: null,
                 'quota' => $this->quota,
                 'group_url' => $this->groupUrl ?: null,
+                'course_plan_url' => $this->coursePlanUrl ?: null,
                 'price' => $this->price,
                 'operator_id' => $this->operatorId,
                 'status' => $this->status,

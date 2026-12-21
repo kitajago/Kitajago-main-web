@@ -2,7 +2,9 @@
     @if(session('error'))<p role="alert" class="rounded-xl bg-error-container p-3">{{ session('error') }}</p>@endif
     <div class="w-full max-w-[1160px] mx-auto flex flex-col gap-6">
         <div class="flex flex-wrap gap-4 rounded-xl bg-white p-4"><span>Operator teknis: {{ $batch->operator?->name ?? 'Belum ditugaskan' }}</span>
-        <strong>Rp {{ number_format($batch->fee(), 0, ',', '.') }}</strong>@if($batch->group_url)<a class="text-jk-blue" href="{{ $batch->group_url }}" target="_blank" rel="noopener">Grup siswa</a>@endif</div>
+        <span>{{ $batch->course->serviceLabel() }} @if ($batch->batch_number) · Batch {{ $batch->batch_number }} @endif</span>
+        @if ($batch->course->service_type !== 'visit') <strong>Rp {{ number_format($batch->fee(), 0, ',', '.') }}</strong> @endif
+        @if($batch->group_url)<a class="text-jk-blue" href="{{ $batch->group_url }}" target="_blank" rel="noopener">Grup siswa</a>@endif</div>
 
 
         {{-- Breadcrumb --}}
@@ -69,6 +71,30 @@
                 </button>
             </div>
         </div>
+
+        <section class="space-y-4 rounded-2xl bg-white p-5 shadow-sm">
+            <h2 class="text-xl font-bold text-jk-navy">Peserta batch <span class="text-base">{{ $enrolled->count() }}/{{ $batch->quota }}</span></h2>
+            @if(session('success')) <p role="status" class="rounded-xl bg-jk-lime-20 p-3">{{ session('success') }}</p> @endif
+            @error('studentId') <p role="alert" class="text-error">{{ $message }}</p> @enderror
+            <ul class="flex flex-wrap gap-2">
+                @forelse ($enrolled as $student)
+                    <li wire:key="enrolled-{{ $student->id }}" class="rounded-full bg-jk-bg px-3 py-1">{{ $student->name }}</li>
+                @empty <li>Belum ada peserta.</li> @endforelse
+            </ul>
+            @if ($availableStudents->isNotEmpty())
+                <form wire:submit="enroll" class="flex flex-wrap items-end gap-2">
+                    <label class="block">Tambahkan siswa
+                        <select wire:model="studentId" required class="mt-1 block max-w-full rounded-xl border border-jk-line p-2">
+                            <option value="">Pilih akun siswa</option>
+                            @foreach ($availableStudents as $student)
+                                <option wire:key="available-{{ $student->id }}" value="{{ $student->id }}">{{ $student->name }} · {{ $student->email }}</option>
+                            @endforeach
+                        </select>
+                    </label>
+                    <button type="submit" wire:loading.attr="disabled" class="rounded-xl bg-jk-blue px-4 py-2 font-semibold text-white">Tambahkan peserta</button>
+                </form>
+            @endif
+        </section>
 
         {{-- Bento Grid Layout --}}
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">

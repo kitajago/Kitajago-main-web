@@ -30,6 +30,7 @@ use Illuminate\Validation\ValidationException;
     'attendance_filled_at',
     'attendance_locked_at',
     'description',
+    'location',
     'internal_notes',
 ])]
 class CourseSession extends Model
@@ -81,6 +82,9 @@ class CourseSession extends Model
         DB::transaction(function () use ($actor, $rows, $lock) {
             $session = self::lockForUpdate()->findOrFail($this->id);
             abort_unless($actor->hasRole('operator') || ($actor->hasRole('teacher') && $session->batch->teacher_id === $actor->id), 403);
+            if (! $session->batch->requires_attendance) {
+                throw ValidationException::withMessages(['attendance' => 'Presensi tidak diwajibkan untuk batch ini.']);
+            }
             if ($session->isAttendanceLocked()) {
                 throw ValidationException::withMessages(['attendance' => 'Presensi sudah dikunci oleh pengelola.']);
             }

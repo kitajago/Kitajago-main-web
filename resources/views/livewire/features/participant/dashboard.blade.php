@@ -5,7 +5,7 @@
             <a class="font-semibold text-jk-blue hover:underline ml-2" href="{{ route('participant.payment-status.index', $pending) }}">Lihat pembayaran</a>
         </section>
     @endif
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-jk-line py-3 last:border-0"><h2 class="font-title-md text-lg font-bold text-jk-navy">Kelas saya</h2><a class="font-semibold text-jk-blue hover:underline" href="{{ route('landing') }}#jadwal">Jelajahi kelas</a></div>
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-jk-line py-3 last:border-0"><h2 class="font-title-md text-lg font-bold text-jk-navy">Kelas saya</h2><a class="font-semibold text-jk-blue hover:underline" href="{{ route('landing') }}#program">Jelajahi kelas</a></div>
     <x-enrolled-classes :classes="$classes"/>
     <section class="rounded-2xl border border-jk-line bg-white p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-jk-line py-3 last:border-0"><h2 class="font-title-md text-lg font-bold text-jk-navy">Jadwal terdekat</h2><a class="font-semibold text-jk-blue hover:underline" href="{{ route('learning.calendar') }}">Unduh kalender</a></div>
