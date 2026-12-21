@@ -4,6 +4,7 @@ use App\Http\Controllers\AccountAccessController;
 use App\Http\Controllers\GoogleLoginController;
 use App\Livewire\Auth;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth as AuthFacade;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,15 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::post('/modules/{role}', function (Request $request, string $role): RedirectResponse {
+        $user = $request->user();
+        abort_unless(in_array($role, $user->availableRoles(), true), 403);
+
+        $request->session()->put('active_role.'.$user->getKey(), $role);
+
+        return redirect()->route($user->dashboardRoute());
+    })->middleware('role:participant,teacher,admin,operator')->name('modules.switch');
+
     // Logout
     Route::post('/logout', function (Request $request) {
         AuthFacade::logout();

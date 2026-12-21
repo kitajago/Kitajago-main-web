@@ -34,6 +34,6 @@ class Show extends Component
 
     public function render(): View
     {
-        return view('livewire.features.operator.material.show')->layout('layouts.'.auth()->user()->role, ['headerTitle' => 'Detail materi']);
+        return view('livewire.features.operator.material.show')->layout('layouts.'.auth()->user()->activeRole(), ['headerTitle' => 'Detail materi']);
     }
 }

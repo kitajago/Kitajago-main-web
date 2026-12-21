@@ -12,11 +12,26 @@
         @else <span class="inline-flex rounded-full bg-jk-lime-20 px-3 py-1 text-sm font-semibold text-jk-navy">{{ $user->email_verified_at ? 'Email terverifikasi' : 'Menunggu verifikasi email' }}</span>@endif</div>
     @empty <p>Belum ada pengguna yang sesuai.</p>@endforelse {{ $users->links() }}</section>
     @if($selected)<section class="space-y-3 rounded-xl bg-white p-5"><h2 class="font-bold">{{ $selected->name }}</h2><p>{{ $selected->email }} · {{ $selected->phone_number }}</p><p>Terdaftar {{ $selected->created_at->format('d/m/Y') }} · {{ $selected->disabled_at ? 'Nonaktif' : 'Aktif' }}</p>
-        @if($selected->hasRole('participant') && ! $selected->hasVerifiedEmail() && ! $selected->disabled_at)
+        @if(in_array('participant', $selected->availableRoles(), true) && ! $selected->hasVerifiedEmail() && ! $selected->disabled_at)
             <button class="font-semibold text-jk-blue" wire:click="verifyEmail" wire:confirm="Kepemilikan email peserta sudah Anda verifikasi secara langsung?">Verifikasi email secara manual</button>
         @endif
         @if($selected->id !== auth()->id())
-            <label>Hak akses<select class="rounded-xl border p-2" wire:model="newRole"><option value="participant">Peserta</option><option value="teacher">Guru</option><option value="operator">Operator</option><option value="admin">Admin</option></select></label>
+            <label class="flex flex-wrap items-center gap-2">Peran utama
+                <select class="rounded-xl border p-2" wire:model="newRole">
+                    @foreach (\App\Models\User::ROLE_LABELS as $key => $label)
+                        <option wire:key="primary-role-{{ $key }}" value="{{ $key }}">{{ $label }}</option>
+                    @endforeach
+                </select>
+            </label>
+            <fieldset class="flex flex-wrap gap-x-5 gap-y-2">
+                <legend class="mb-2 font-semibold">Modul tambahan</legend>
+                @foreach (\App\Models\User::ROLE_LABELS as $key => $label)
+                    <label wire:key="additional-role-{{ $selected->id }}-{{ $key }}" class="flex items-center gap-2">
+                        <input type="checkbox" wire:model="additionalRoles" value="{{ $key }}">
+                        {{ $label }}
+                    </label>
+                @endforeach
+            </fieldset>
             <button class="font-semibold text-jk-blue" wire:click="updateAccess" wire:confirm="Simpan perubahan hak akses?">Simpan peran</button>
             <button class="font-semibold text-jk-blue" wire:click="toggleAccess" wire:confirm="Ubah status akses akun ini?">{{ $selected->disabled_at ? 'Aktifkan kembali' : 'Nonaktifkan akun' }}</button>
         @endif</section>@endif<section class="space-y-3 rounded-xl bg-white p-5"><h2 class="font-bold">Daftar minat program</h2>

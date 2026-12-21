@@ -26,7 +26,7 @@ class Edit extends Component
     #[Validate('nullable|string|max:50')]
     public string $batchCode = '';
 
-    #[Validate('nullable|exists:users,id,role,teacher')]
+    #[Validate]
     public ?int $teacherId = null;
 
     #[Validate('nullable|date')]
@@ -50,7 +50,7 @@ class Edit extends Component
     #[Validate('nullable|string|max:2000')]
     public string $description = '';
 
-    #[Validate('nullable|exists:users,id,role,operator')]
+    #[Validate]
     public ?int $operatorId = null;
 
     #[Validate('nullable|url:http,https|max:255')]
@@ -62,7 +62,7 @@ class Edit extends Component
     #[Computed]
     public function operators(): Collection
     {
-        return User::where('role', 'operator')->orderBy('name')->get(['id', 'name']);
+        return User::withRole('operator')->orderBy('name')->get(['id', 'name']);
     }
 
     public function mount(Batch $batch): void
@@ -93,7 +93,15 @@ class Edit extends Component
     #[Computed]
     public function teachers(): Collection
     {
-        return User::where('role', 'teacher')->orderBy('name')->get(['id', 'name']);
+        return User::withRole('teacher')->orderBy('name')->get(['id', 'name']);
+    }
+
+    protected function rules(): array
+    {
+        return [
+            'teacherId' => ['nullable', User::existsWithRole('teacher')],
+            'operatorId' => ['nullable', User::existsWithRole('operator')],
+        ];
     }
 
     public function update(): void
@@ -131,7 +139,7 @@ class Edit extends Component
     public function render(): View
     {
         return view('livewire.features.operator.batch.edit')
-            ->layout('layouts.'.auth()->user()->role, [
+            ->layout('layouts.'.auth()->user()->activeRole(), [
                 'title' => "Edit Batch: {$this->batch->name} | Kitajago",
                 'headerTitle' => 'Edit Batch',
             ]);

@@ -22,7 +22,7 @@ class Dashboard extends Component
 
         return view('livewire.features.admin.dashboard', [
             'revenue' => $revenueByDate->sum(), 'revenueByDate' => $revenueByDate,
-            'pending' => Order::pending()->count(), 'students' => User::where('role', 'participant')->count(),
+            'pending' => Order::pending()->count(), 'students' => User::withRole('participant')->count(),
             'orders' => Order::with('user')->latest('id')->limit(8)->get(),
             'batches' => Batch::openForEnrollment()->with('course')->withCount(['students', 'orders as reserved_count' => fn ($q) => $q->pending()])->get()->sortBy(fn ($batch) => $batch->availableSeats())->take(5),
         ])->layout('layouts.admin');

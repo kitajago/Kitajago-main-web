@@ -47,7 +47,7 @@ class Landing extends Component
             'testimonials' => DB::table('batch_students')->join('users', 'users.id', '=', 'batch_students.user_id')
                 ->join('batches', 'batches.id', '=', 'batch_students.batch_id')->join('courses', 'courses.id', '=', 'batches.course_id')
                 ->whereNotNull('testimonial_published_at')->orderByDesc('testimonial_published_at')->limit(6)->get(['users.name', 'courses.name as program', 'testimonial']),
-            'participants' => User::where('role', 'participant')->count(),
+            'participants' => User::withRole('participant')->count(),
         ])->layout('layouts.public');
     }
 }

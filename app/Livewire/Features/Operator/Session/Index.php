@@ -245,7 +245,7 @@ class Index extends Component
             'scheduledCount' => CourseSession::where('status', 'scheduled')->count(),
             'ongoingCount' => CourseSession::where('status', 'ongoing')->count(),
             'completedCount' => CourseSession::where('status', 'completed')->count(),
-        ])->layout('layouts.'.auth()->user()->role, [
+        ])->layout('layouts.'.auth()->user()->activeRole(), [
             'title' => 'Sesi & Jadwal | Kitajago',
             'headerTitle' => 'Sesi & Jadwal Pembelajaran',
         ]);

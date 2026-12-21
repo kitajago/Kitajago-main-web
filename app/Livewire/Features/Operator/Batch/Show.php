@@ -46,7 +46,7 @@ class Show extends Component
     public function render(): View
     {
         return view('livewire.features.operator.batch.view')
-            ->layout('layouts.'.auth()->user()->role, [
+            ->layout('layouts.'.auth()->user()->activeRole(), [
                 'title' => "Detail Batch: {$this->batch->name} | Kitajago",
                 'headerTitle' => "Detail Batch: {$this->batch->name}",
             ]);

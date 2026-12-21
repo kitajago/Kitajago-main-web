@@ -58,7 +58,7 @@ class Index extends Component
             'pendingCount' => $pendingCount,
             'approvedCount' => $approvedCount,
             'revisionCount' => $revisionCount,
-        ])->layout('layouts.'.auth()->user()->role, [
+        ])->layout('layouts.'.auth()->user()->activeRole(), [
             'title' => 'Review Materi Modul | Kitajago Operator',
             'headerTitle' => 'Review Materi Modul',
         ]);

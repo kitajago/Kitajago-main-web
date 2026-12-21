@@ -46,7 +46,7 @@ class Show extends Component
     public function render(): View
     {
         return view('livewire.features.operator.class.view')
-            ->layout('layouts.'.auth()->user()->role, [
+            ->layout('layouts.'.auth()->user()->activeRole(), [
                 'title' => "Detail Kelas: {$this->course->name} | Kitajago",
                 'headerTitle' => 'Detail Kelas',
             ]);

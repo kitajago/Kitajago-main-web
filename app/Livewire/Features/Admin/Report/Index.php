@@ -54,7 +54,7 @@ class Index extends Component
     {
         $batches = $this->batches()->get();
         $selected = $batches->firstWhere('id', $this->selectedBatchId);
-        $dailyRegistrations = $this->period(User::where('role', 'participant'), 'created_at')
+        $dailyRegistrations = $this->period(User::withRole('participant'), 'created_at')
             ->selectRaw('DATE(created_at) as day, COUNT(*) as total')->groupByRaw('DATE(created_at)')->orderBy('day')->pluck('total', 'day');
 
         return view('livewire.features.admin.report.index', [

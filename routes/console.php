@@ -3,6 +3,7 @@
 use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -24,3 +25,46 @@ Artisan::command('kitajago:admin {email} {name}', function (): int {
 
     return 0;
 })->purpose('Buat akun administrator Kitajago');
+
+Artisan::command('kitajago:demo-module-users {--password-stdin : Baca kata sandi dari stdin}', function (): int {
+    if (! app()->environment('local', 'testing')) {
+        $this->error('Akun contoh hanya tersedia di lingkungan lokal atau pengujian.');
+
+        return 1;
+    }
+
+    $accounts = [
+        'rapipna19@gmail.com' => 'Rapip',
+        'zakyzahran96@gmail.com' => 'Zaky Zahran',
+    ];
+
+    if (User::whereIn('email', array_keys($accounts))->exists()) {
+        $this->error('Email akun contoh sudah terdaftar.');
+
+        return 1;
+    }
+
+    $password = $this->option('password-stdin')
+        ? rtrim((string) fgets(STDIN), "\r\n")
+        : $this->secret('Kata sandi akun contoh (minimal 10 karakter)');
+    $validator = validator(['password' => $password], ['password' => ['required', 'string', 'min:10', 'max:72']]);
+
+    if ($validator->fails()) {
+        $this->error($validator->errors()->first());
+
+        return 1;
+    }
+
+    DB::transaction(function () use ($accounts, $password): void {
+        foreach ($accounts as $email => $name) {
+            $user = new User(['email' => $email, 'name' => $name, 'password' => $password, 'role' => 'participant']);
+            $user->additional_roles = ['admin', 'operator'];
+            $user->email_verified_at = now();
+            $user->saveOrFail();
+        }
+    });
+
+    $this->info('Dua akun contoh dengan modul Siswa, Admin, dan Operator dibuat.');
+
+    return 0;
+})->purpose('Buat dua akun contoh untuk pengujian modul Kitajago');

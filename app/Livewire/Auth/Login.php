@@ -79,7 +79,7 @@ class Login extends Component
         session()->forget('login_challenge');
         Auth::login($user, $remember);
         session()->regenerate();
-        $this->redirect($user->hasRole('participant') ? redirect()->intended(route('participant.dashboard'))->getTargetUrl() : route($user->dashboardRoute()));
+        $this->redirect($user->loginRedirect()->getTargetUrl());
     }
 
     public function render(): View

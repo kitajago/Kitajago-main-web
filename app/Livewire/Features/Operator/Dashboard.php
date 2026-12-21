@@ -107,7 +107,7 @@ class Dashboard extends Component
 
         // General operator statistics
         $totalBatches = Batch::count();
-        $totalStudents = User::where('role', 'participant')->count();
+        $totalStudents = User::withRole('participant')->count();
 
         $startOfWeek = now()->startOfWeek()->toDateString();
         $endOfWeek = now()->endOfWeek()->toDateString();
