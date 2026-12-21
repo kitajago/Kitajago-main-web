@@ -116,21 +116,24 @@ jobs:
           select_php() {
             for candidate do
               if [ -n "$candidate" ] && [ -x "$candidate" ] && "$candidate" -r 'exit(PHP_SAPI === "cli" && PHP_VERSION_ID >= 80401 ? 0 : 1);'; then
-                printf '%s\n' "$candidate"
-                return 0
+                if "$candidate" -r 'exit(class_exists("DOMDocument") ? 0 : 1);'; then
+                  printf '%s\n' "$candidate"
+                  return 0
+                fi
+                printf 'PHP CLI %s is missing ext-dom. Enable the dom extension for this PHP version.\n' "$candidate" >&2
               fi
             done
             return 1
           }
 
           if [ -n "$1" ]; then
-            php_bin=$(select_php "$1") || { echo "HOSTING_PHP_BIN does not point to PHP CLI 8.4.1 or newer." >&2; exit 1; }
+            php_bin=$(select_php "$1") || { echo "HOSTING_PHP_BIN must point to PHP CLI 8.4.1 or newer with ext-dom enabled." >&2; exit 1; }
           else
             php_bin=$(select_php \
               "$(command -v php || true)" "$(command -v php8.4 || true)" \
               /opt/cpanel/ea-php84/root/usr/bin/php /opt/alt/php84/usr/bin/php \
               /usr/local/php84/bin/php /usr/local/bin/php84 /usr/bin/php8.4) || {
-                echo "PHP CLI 8.4.1 or newer was not found. Enable it in hosting or set HOSTING_PHP_BIN." >&2
+                echo "PHP CLI 8.4.1 or newer with ext-dom was not found. Enable it in hosting or set HOSTING_PHP_BIN." >&2
                 exit 1
               }
           fi
@@ -184,7 +187,8 @@ jobs:
           set -eu
           cd "$HOME/domains/kitajago.id/public_html"
           mkdir -p bootstrap/cache storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs
-          "$1" artisan optimize:clear --no-interaction
+          "$1" artisan optimize:clear --except=cache --no-interaction
           "$1" artisan migrate --force --no-interaction
+          "$1" artisan cache:clear --no-interaction
           printf 'Deployment completed in %s\n' "$PWD"
           REMOTE
