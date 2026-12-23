@@ -9,7 +9,6 @@ use App\Livewire\Features\Operator\Batch\Show;
 use App\Models\Batch;
 use App\Models\Course;
 use App\Models\User;
-use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -251,26 +250,5 @@ class OperatorBatchCrudTest extends TestCase
             ->set('filterCourseId', (string) $course1->id)
             ->assertSee('Batch Awal Laravel')
             ->assertDontSee('Batch Data Science');
-    }
-
-    public function test_demo_data_is_only_created_by_the_explicit_demo_seeder(): void
-    {
-        $this->seed();
-        $this->assertDatabaseCount('courses', 0);
-        $this->assertDatabaseCount('users', 0);
-        $this->seed(DemoSeeder::class);
-
-        $this->assertDatabaseCount('courses', 10);
-        $this->assertDatabaseCount('batches', 10);
-
-        // Assert diverse course statuses
-        $this->assertTrue(Course::where('status', 'active')->exists());
-        $this->assertTrue(Course::where('status', 'draft')->exists());
-        $this->assertTrue(Course::where('status', 'completed')->exists());
-
-        // Assert diverse batch statuses
-        $this->assertTrue(Batch::where('status', 'active')->exists());
-        $this->assertTrue(Batch::where('status', 'upcoming')->exists());
-        $this->assertTrue(Batch::where('status', 'completed')->exists());
     }
 }

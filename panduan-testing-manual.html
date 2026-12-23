@@ -32,22 +32,22 @@
 </div></header>
 <main>
   <section>
-    <h2>Akun demo</h2>
-    <p>Gunakan akun berikut di lingkungan lokal atau pengujian yang sudah memuat data demo. Kata sandi keempat akun adalah <code>password</code>.</p>
+    <h2>Akun multi-role</h2>
+    <p>Gunakan kata sandi yang ditentukan saat akun dibuat. Setelah masuk, pilih modul yang sesuai dengan langkah pengujian.</p>
     <table>
       <thead><tr><th scope="col">Peran</th><th scope="col">Email</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Operator</th><td><code>operator1@kitajago.id</code></td></tr>
-        <tr><th scope="row">Guru</th><td><code>teacher1@kitajago.id</code></td></tr>
-        <tr><th scope="row">Peserta</th><td><code>participant1@kitajago.id</code></td></tr>
-        <tr><th scope="row">Admin</th><td><code>admin@kitajago.id</code></td></tr>
+        <tr><th scope="row">Operator</th><td><code>rapipna19@gmail.com</code></td></tr>
+        <tr><th scope="row">Guru</th><td><code>kelvinmaulana0123@gmail.com</code></td></tr>
+        <tr><th scope="row">Peserta</th><td><code>achmadrochman29@gmail.com</code></td></tr>
+        <tr><th scope="row">Admin</th><td><code>zakyzahran96@gmail.com</code></td></tr>
       </tbody>
     </table>
     <details>
-      <summary>Jika akun demo belum tersedia</summary>
-      <p>Di database lokal khusus tes, jalankan migrasi jika belum dilakukan, lalu siapkan data demo.</p>
+      <summary>Jika akun belum tersedia</summary>
+      <p>Di database lokal khusus tes, jalankan migrasi jika belum dilakukan, lalu jalankan seeder akun. Masukkan kata sandi untuk setiap akun baru saat diminta.</p>
       <pre><code>php artisan migrate --no-interaction
-php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
+php artisan db:seed</code></pre>
     </details>
     <p>Dari beranda, klik <strong>Masuk</strong>, isi email dan kata sandi, lalu klik <strong>Masuk ke Ruang Belajar</strong>. Untuk berganti akun, klik profil → <strong>Keluar</strong> → <strong>Ya, Keluar</strong>.</p>
   </section>
@@ -55,10 +55,10 @@ php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
   <section>
     <h2>1. Operator membuat kelas</h2>
     <ol>
-      <li>Masuk sebagai <code>operator1@kitajago.id</code>.</li>
+      <li>Masuk sebagai <code>rapipna19@gmail.com</code>.</li>
       <li>Buka <strong>Kelas &amp; Pembelajaran → Kelola Kelas → Tambah Kelas</strong>.</li>
       <li>Isi <strong>Nama Kelas</strong> dengan <code>QA Matematika Dasar</code>. Pilih <strong>Layanan privat</strong> <em>Privat Online · Basic</em>, <strong>Kategori Program</strong> <em>Matematika</em>, dan <strong>Status Awal</strong> <em>Aktif (Sedang Berjalan / Dibuka)</em>.</li>
-      <li>Pilih <strong>Guru Pengampu Utama</strong> <em>Teacher 1</em>. Isi kuota <code>7</code> dan harga <code>0</code>. Klik <strong>Simpan Kelas</strong>.</li>
+      <li>Pilih <strong>Guru Pengampu Utama</strong> <em>Kelvin Maulana</em>. Isi kuota <code>7</code> dan harga <code>0</code>. Klik <strong>Simpan Kelas</strong>.</li>
     </ol>
     <p class="result"><strong>Cek</strong> — <em>QA Matematika Dasar</em> muncul di daftar kelas.</p>
   </section>
@@ -67,11 +67,11 @@ php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
     <h2>2. Operator membuat batch dan menambah peserta</h2>
     <ol>
       <li>Buka <strong>Kelas &amp; Pembelajaran → Batch Ditugaskan → Tambah Batch</strong>.</li>
-      <li>Pilih program <em>QA Matematika Dasar</em>. Isi nama <code>QA Batch Matematika</code>, pilih status <em>Berjalan (Aktif)</em>, dan pilih <em>Teacher 1</em> di <strong>Guru Pengampu Batch</strong>.</li>
-      <li>Isi kuota <code>7</code>, pilih <em>Operator 1</em> sebagai operator teknis, centang <strong>Presensi diwajibkan pada batch ini</strong>, lalu klik <strong>Simpan Batch</strong>.</li>
-      <li>Cari batch tersebut dan klik <strong>Lihat Batch</strong>. Di kolom <strong>Tambahkan siswa</strong>, pilih <em>Participant 1</em> (<code>participant1@kitajago.id</code>) lalu klik <strong>Tambahkan peserta</strong>.</li>
+      <li>Pilih program <em>QA Matematika Dasar</em>. Isi nama <code>QA Batch Matematika</code>, pilih status <em>Berjalan (Aktif)</em>, dan pilih <em>Kelvin Maulana</em> di <strong>Guru Pengampu Batch</strong>.</li>
+      <li>Isi kuota <code>7</code>, pilih <em>Rapip</em> sebagai operator teknis, centang <strong>Presensi diwajibkan pada batch ini</strong>, lalu klik <strong>Simpan Batch</strong>.</li>
+      <li>Cari batch tersebut dan klik <strong>Lihat Batch</strong>. Di kolom <strong>Tambahkan siswa</strong>, pilih <em>Achmad Rochman</em> (<code>achmadrochman29@gmail.com</code>) lalu klik <strong>Tambahkan peserta</strong>.</li>
     </ol>
-    <p class="result"><strong>Cek</strong> — <em>Participant 1</em> muncul di daftar peserta batch.</p>
+    <p class="result"><strong>Cek</strong> — <em>Achmad Rochman</em> muncul di daftar peserta batch.</p>
   </section>
 
   <section>
@@ -87,10 +87,10 @@ php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
   <section>
     <h2>4. Guru mengunggah materi dan mengisi presensi</h2>
     <ol>
-      <li>Masuk sebagai <code>teacher1@kitajago.id</code>. Buka <strong>Kelas &amp; Pembelajaran → Batch Saya</strong> dan pastikan <em>QA Batch Matematika</em> terlihat.</li>
+      <li>Masuk sebagai <code>kelvinmaulana0123@gmail.com</code>. Buka <strong>Kelas &amp; Pembelajaran → Batch Saya</strong> dan pastikan <em>QA Batch Matematika</em> terlihat.</li>
       <li>Buka <strong>Kelas &amp; Pembelajaran → Materi &amp; Modul → + Unggah Materi Baru</strong>.</li>
       <li>Pilih <em>QA Batch Matematika</em> dan sesi <em>Pengenalan Pecahan</em>. Isi judul <code>Modul Pecahan</code>, pilih tipe dokumen, lalu unggah satu PDF dari komputer (maks. 12 MB). Klik <strong>Unggah &amp; Simpan Materi</strong>.</li>
-      <li>Buka <strong>Kelas &amp; Pembelajaran → Absensi</strong>. Pilih sesi <em>Pengenalan Pecahan</em>, ubah presensi <em>Participant 1</em> menjadi <strong>Hadir</strong>, lalu klik <strong>Simpan Presensi</strong>.</li>
+      <li>Buka <strong>Kelas &amp; Pembelajaran → Absensi</strong>. Pilih sesi <em>Pengenalan Pecahan</em>, ubah presensi <em>Achmad Rochman</em> menjadi <strong>Hadir</strong>, lalu klik <strong>Simpan Presensi</strong>.</li>
     </ol>
     <p class="result"><strong>Cek</strong> — Materi berstatus <strong>Menunggu Review</strong> dan riwayat absensi mencatat satu peserta hadir. Keluar dari akun guru.</p>
   </section>
@@ -98,7 +98,7 @@ php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
   <section>
     <h2>5. Operator menyetujui materi</h2>
     <ol>
-      <li>Masuk lagi sebagai <code>operator1@kitajago.id</code>.</li>
+      <li>Masuk lagi sebagai <code>rapipna19@gmail.com</code>.</li>
       <li>Buka <strong>Kelas &amp; Pembelajaran → Review Materi</strong>. Cari <em>Modul Pecahan</em> dari <em>QA Batch Matematika</em>, lalu klik <strong>Tinjau materi</strong>.</li>
       <li>Buka berkas untuk memastikan PDF benar, lalu klik <strong>Setujui dan publikasikan</strong>.</li>
     </ol>
@@ -108,7 +108,7 @@ php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
   <section>
     <h2>6. Peserta membuka materi</h2>
     <ol>
-      <li>Masuk sebagai <code>participant1@kitajago.id</code>. Buka <strong>Pembelajaran → Kelas Saya</strong>.</li>
+      <li>Masuk sebagai <code>achmadrochman29@gmail.com</code>. Buka <strong>Pembelajaran → Kelas Saya</strong>.</li>
       <li>Pada <em>QA Batch Matematika</em>, klik <strong>Lihat kelas dan materi</strong>.</li>
       <li>Di <strong>Materi kelas</strong>, buka <em>Modul Pecahan</em> dan coba unduh PDF.</li>
     </ol>
@@ -118,7 +118,7 @@ php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
   <section>
     <h2>7. Admin melihat laporan kelas</h2>
     <ol>
-      <li>Masuk sebagai <code>admin@kitajago.id</code>. Buka <strong>Administrasi → Kelola User</strong> dan cari <em>Participant 1</em> pada daftar peserta.</li>
+      <li>Masuk sebagai <code>zakyzahran96@gmail.com</code>. Buka <strong>Administrasi → Kelola User</strong> dan cari <em>Achmad Rochman</em> pada daftar peserta.</li>
       <li>Buka <strong>Administrasi → Laporan</strong> dan pilih program <em>QA Matematika Dasar</em>.</li>
       <li>Di baris <em>QA Batch Matematika</em>, klik <strong>Detail presensi</strong>. Klik <strong>Ekspor CSV untuk Excel</strong> dan buka file yang terunduh.</li>
     </ol>
@@ -128,7 +128,7 @@ php artisan db:seed --class=DemoSeeder --no-interaction</code></pre>
   <section>
     <h2>Tiga percobaan tambahan</h2>
     <ul>
-      <li><strong>Kata sandi salah.</strong> Coba masuk dengan email demo dan sandi <code>salah123</code>. Pesan kesalahan muncul dan dashboard tetap tertutup.</li>
+      <li><strong>Kata sandi salah.</strong> Coba masuk dengan salah satu email akun dan sandi <code>salah123</code>. Pesan kesalahan muncul dan dashboard tetap tertutup.</li>
       <li><strong>Nama kelas kosong.</strong> Saat menambah kelas sebagai operator, kosongkan <strong>Nama Kelas</strong> lalu klik <strong>Simpan Kelas</strong>. Formulir menolak penyimpanan.</li>
       <li><strong>Materi belum disetujui.</strong> Ulangi unggah dengan judul <code>Modul Pecahan 2</code>, lalu masuk sebagai peserta sebelum operator menyetujui. Judul kedua belum muncul di <strong>Materi kelas</strong>.</li>
     </ul>

@@ -9,12 +9,42 @@ use App\Models\Batch;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 use Tests\TestCase;
 
 class ModuleSwitchingTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_database_seeder_creates_only_the_requested_accounts_and_preserves_existing_credentials(): void
+    {
+        $rapip = User::factory()->create(['email' => 'rapipna19@gmail.com', 'role' => 'admin']);
+        $password = 'unique-test-password';
+
+        $this->artisan('db:seed')
+            ->expectsQuestion('Kata sandi untuk zakyzahran96@gmail.com (minimal 12 karakter)', $password)
+            ->expectsQuestion('Kata sandi untuk kelvinmaulana0123@gmail.com (minimal 12 karakter)', $password)
+            ->expectsQuestion('Kata sandi untuk achmadrochman29@gmail.com (minimal 12 karakter)', $password)
+            ->assertSuccessful();
+
+        $this->artisan('db:seed')->assertSuccessful();
+
+        $this->assertDatabaseCount('users', 4);
+        $this->assertDatabaseCount('courses', 0);
+        $this->assertDatabaseCount('batches', 0);
+        $this->assertSame($rapip->password, $rapip->fresh()->password);
+        $this->assertSame('admin', $rapip->fresh()->role);
+        $this->assertSame(['participant', 'teacher', 'admin', 'operator'], $rapip->fresh()->availableRoles());
+
+        $zaky = User::where('email', 'zakyzahran96@gmail.com')->sole();
+        $this->assertSame(['participant', 'teacher', 'admin', 'operator'], $zaky->availableRoles());
+        $this->assertTrue(Hash::check($password, $zaky->password));
+
+        foreach (['kelvinmaulana0123@gmail.com', 'achmadrochman29@gmail.com'] as $email) {
+            $this->assertSame(['participant', 'teacher', 'admin'], User::where('email', $email)->sole()->availableRoles());
+        }
+    }
 
     public function test_multi_role_user_can_switch_between_assigned_dashboards_with_one_login(): void
     {
