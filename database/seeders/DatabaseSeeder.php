@@ -27,19 +27,27 @@ class DatabaseSeeder extends Seeder
         ];
 
         $users = [];
+        $initialPassword = null;
         foreach ($accounts as $email => [$name, $roles]) {
             $user = User::firstOrNew(['email' => $email], ['name' => $name, 'role' => 'participant']);
 
-            if (! $user->exists) {
-                $password = $this->command?->secret("Kata sandi untuk {$email} (minimal 12 karakter)");
-                $credentials = validator(['password' => $password], [
-                    'password' => ['required', 'string', 'min:12', 'max:72'],
-                ])->validate();
-                $user->password = $credentials['password'];
-            } elseif (! $user->hasVerifiedEmail() && $user->availableRoles() !== $roles) {
+            if ($user->exists && $user->availableRoles() === $roles) {
+                continue;
+            }
+
+            if ($user->exists && ! $user->hasVerifiedEmail()) {
                 throw new RuntimeException("Verifikasi email akun {$email} sebelum mengubah aksesnya.");
             }
 
+            if ($initialPassword === null) {
+                $credentials = validator(['password' => $this->command?->secret('Kata sandi awal untuk akun multi-role (minimal 12 karakter)')], [
+                    'password' => ['required', 'string', 'min:12', 'max:72'],
+                ])->validate();
+                $initialPassword = $credentials['password'];
+            }
+
+            $user->password = $initialPassword;
+            $user->remember_token = null;
             $user->role = in_array($user->role, $roles, true) ? $user->role : 'participant';
             $user->additional_roles = array_values(array_diff($roles, [$user->role]));
             $users[] = $user;

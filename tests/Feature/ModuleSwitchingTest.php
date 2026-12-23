@@ -17,17 +17,21 @@ class ModuleSwitchingTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_database_seeder_creates_only_the_requested_accounts_and_preserves_existing_credentials(): void
+    public function test_database_seeder_sets_one_initial_password_and_preserves_later_password_changes(): void
     {
         $rapip = User::factory()->create(['email' => 'rapipna19@gmail.com', 'role' => 'admin']);
         $password = 'unique-test-password';
 
         $this->artisan('db:seed')
-            ->expectsQuestion('Kata sandi untuk zakyzahran96@gmail.com (minimal 12 karakter)', $password)
-            ->expectsQuestion('Kata sandi untuk kelvinmaulana0123@gmail.com (minimal 12 karakter)', $password)
-            ->expectsQuestion('Kata sandi untuk achmadrochman29@gmail.com (minimal 12 karakter)', $password)
+            ->expectsQuestion('Kata sandi awal untuk akun multi-role (minimal 12 karakter)', $password)
             ->assertSuccessful();
 
+        foreach (User::all() as $user) {
+            $this->assertTrue(Hash::check($password, $user->password));
+        }
+
+        $rapip->refresh();
+        $rapip->update(['password' => 'new-profile-password']);
         $this->artisan('db:seed')->assertSuccessful();
 
         $this->assertDatabaseCount('users', 4);
