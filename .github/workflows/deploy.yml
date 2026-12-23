@@ -154,10 +154,44 @@ jobs:
             set -eu
             cd "$HOME/domains/kitajago.id/public_html"
             archive=$(mktemp "$HOME/.kitajago-release.XXXXXXXX")
-            trap "rm -f \"$archive\"" EXIT
+            new_manifest=$(mktemp "$HOME/.kitajago-manifest.XXXXXXXX")
+            old_manifest="$HOME/.kitajago-release-manifest.txt"
+            trap "rm -f \"$archive\" \"$new_manifest\"" EXIT
             cat > "$archive"
-            tar -tzf "$archive" >/dev/null
+            tar -tzf "$archive" | sed -e "s|^\./||" -e "s|/$||" | grep -v "^$" | LC_ALL=C sort -u > "$new_manifest"
             tar --no-same-owner --no-same-permissions -xzf "$archive"
+
+            # Remove stale files inside mirrored Laravel directories that no longer exist in Git.
+            for dir in app config database public/build resources routes tests; do
+              [ -d "$dir" ] || continue
+              find "$dir" \( -type f -o -type l \) | sed "s|^\./||" | while IFS= read -r path; do
+                case "$path" in
+                  database/*.sqlite*) continue ;;
+                esac
+                if ! grep -Fxq "$path" "$new_manifest"; then
+                  rm -f -- "$path"
+                  printf "Removed stale file: %s\n" "$path"
+                fi
+              done
+              find "$dir" -depth -type d -empty -exec rmdir -- {} + 2>/dev/null || true
+            done
+
+            # Remove files tracked in the previous deploy manifest that were deleted from Git.
+            if [ -f "$old_manifest" ]; then
+              LC_ALL=C comm -23 "$old_manifest" "$new_manifest" | while IFS= read -r path; do
+                case "$path" in
+                  ""|.env|.env.*|vendor|vendor/*|storage|storage/*|public/storage|public/storage/*|bootstrap/cache|bootstrap/cache/*|database/*.sqlite*)
+                    continue
+                    ;;
+                esac
+                if [ -f "$path" ] || [ -L "$path" ]; then
+                  rm -f -- "$path"
+                  printf "Removed deleted release file: %s\n" "$path"
+                fi
+              done
+            fi
+
+            mv "$new_manifest" "$old_manifest"
             test -f artisan
             test -f public/build/manifest.json
             printf "Release files installed in %s\n" "$PWD"
