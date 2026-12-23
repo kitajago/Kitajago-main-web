@@ -40,9 +40,9 @@ class DatabaseSeeder extends Seeder
             }
 
             if ($initialPassword === null) {
-                $credentials = validator(['password' => $this->command?->secret('Kata sandi awal untuk akun multi-role (minimal 12 karakter)')], [
+                $credentials = validator(['password' => config('auth.seed_initial_password')], [
                     'password' => ['required', 'string', 'min:12', 'max:72'],
-                ])->validate();
+                ], ['password.required' => 'Isi KITAJAGO_SEED_PASSWORD di .env sebelum menjalankan seeder.'])->validate();
                 $initialPassword = $credentials['password'];
             }
 

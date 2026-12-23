@@ -45,9 +45,9 @@
     </table>
     <details>
       <summary>Jika akun belum tersedia</summary>
-      <p>Di database lokal khusus tes, jalankan migrasi jika belum dilakukan, lalu jalankan seeder akun. Masukkan kata sandi awal bersama saat diminta. Setelah masuk, ganti kata sandi lewat Profil Saya di modul Siswa.</p>
+      <p>Di database lokal khusus tes, jalankan migrasi jika belum dilakukan, lalu jalankan seeder akun. Atur variabel environment KITAJAGO_SEED_PASSWORD sebelum menjalankan seeder. Setelah masuk, ganti kata sandi lewat Profil Saya di modul Siswa.</p>
       <pre><code>php artisan migrate --no-interaction
-php artisan db:seed</code></pre>
+php artisan db:seed --no-interaction</code></pre>
     </details>
     <p>Dari beranda, klik <strong>Masuk</strong>, isi email dan kata sandi, lalu klik <strong>Masuk ke Ruang Belajar</strong>. Untuk berganti akun, klik profil → <strong>Keluar</strong> → <strong>Ya, Keluar</strong>.</p>
   </section>

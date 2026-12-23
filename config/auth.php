@@ -6,6 +6,8 @@ return [
 
     'require_registration_email_verification' => env('REQUIRE_REGISTRATION_EMAIL_VERIFICATION', false),
 
+    'seed_initial_password' => env('KITAJAGO_SEED_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults

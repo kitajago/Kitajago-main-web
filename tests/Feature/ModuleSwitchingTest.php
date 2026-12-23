@@ -22,9 +22,8 @@ class ModuleSwitchingTest extends TestCase
         $rapip = User::factory()->create(['email' => 'rapipna19@gmail.com', 'role' => 'admin']);
         $password = 'unique-test-password';
 
-        $this->artisan('db:seed')
-            ->expectsQuestion('Kata sandi awal untuk akun multi-role (minimal 12 karakter)', $password)
-            ->assertSuccessful();
+        config(['auth.seed_initial_password' => $password]);
+        $this->artisan('db:seed')->assertSuccessful();
 
         foreach (User::all() as $user) {
             $this->assertTrue(Hash::check($password, $user->password));
@@ -32,6 +31,7 @@ class ModuleSwitchingTest extends TestCase
 
         $rapip->refresh();
         $rapip->update(['password' => 'new-profile-password']);
+        config(['auth.seed_initial_password' => null]);
         $this->artisan('db:seed')->assertSuccessful();
 
         $this->assertDatabaseCount('users', 4);
