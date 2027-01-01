@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\InvoiceController;
 use App\Livewire\Features\Admin;
 use App\Livewire\Features\Operator;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::livewire('/course', Admin\Course\Index::class)->name('course.index');
     Route::livewire('/batch', Admin\Batch\Index::class)->name('batch.index');
     Route::livewire('/order', Admin\Order\Index::class)->name('order.index');
+    Route::livewire('/invoice', Admin\Invoice\Index::class)->name('invoice.index');
+    Route::livewire('/invoice/create', Admin\Invoice\Form::class)->name('invoice.create');
+    Route::livewire('/invoice/{invoice}/edit', Admin\Invoice\Form::class)->name('invoice.edit');
+    Route::get('/invoice/{invoice}', [InvoiceController::class, 'show'])->name('invoice.show');
+    Route::get('/invoice/{invoice}/pdf', [InvoiceController::class, 'pdf'])->name('invoice.pdf');
     Route::livewire('/user/students', Admin\User\Students::class)->name('user.students');
     Route::livewire('/user', Admin\User\Index::class)->name('user.index');
     Route::livewire('/report', Admin\Report\Index::class)->name('report.index');

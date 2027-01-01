@@ -25,6 +25,7 @@
                 ['title' => 'Belajar Mandiri', 'route' => 'lms.product.manage', 'icon' => 'play_lesson'],
                 ['title' => 'Permintaan Program', 'route' => 'lms.interests', 'icon' => 'contact_phone'],
                 ['title' => 'Order & Pembayaran', 'route' => 'admin.order.index', 'icon' => 'receipt_long', 'matches' => ['admin.order.*']],
+                ['title' => 'Invoice', 'route' => 'admin.invoice.index', 'icon' => 'request_quote', 'matches' => ['admin.invoice.*']],
             ],
         ],
         [
