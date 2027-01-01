@@ -137,7 +137,7 @@ jobs:
           printf 'Using PHP CLI %s (%s)\n' "$php_bin" "$("$php_bin" -r 'echo PHP_VERSION;')" >&2
           printf 'KITAJAGO_PHP_BIN=%s\n' "$php_bin"
           test -s .env || { echo "Production .env is missing or empty. Set it up in the hosting panel." >&2; exit 1; }
-          test -f vendor/autoload.php || { echo "Production vendor/autoload.php is missing. Install Composer dependencies on the hosting server first." >&2; exit 1; }
+          "$php_bin" -r 'exit(extension_loaded("gd") ? 0 : 1);' || echo "::warning::PHP extension gd is not enabled on the hosting PHP CLI; invoice PDF downloads need it. Enable gd in the hosting panel." >&2
           REMOTE
           )
 
@@ -146,6 +146,23 @@ jobs:
             echo "::error::Could not determine the remote PHP CLI path."
             exit 1
           fi
+
+          # Ship the production Composer dependencies built above, so new packages reach the server.
+          test -f vendor/autoload.php
+          tar -C vendor -czf "$RUNNER_TEMP/kitajago-vendor.tar.gz" .
+          echo "Uploading Composer dependencies over SSH..."
+          sshpass -e ssh "${ssh_options[@]}" "$destination" '
+            set -eu
+            cd "$HOME/domains/kitajago.id/public_html"
+            rm -rf vendor.next vendor.old
+            mkdir vendor.next
+            tar --no-same-owner --no-same-permissions -xzf - -C vendor.next
+            test -f vendor.next/autoload.php
+            if [ -d vendor ]; then mv vendor vendor.old; fi
+            mv vendor.next vendor
+            rm -rf vendor.old
+            printf "Composer dependencies installed in %s/vendor\n" "$PWD"
+          ' < "$RUNNER_TEMP/kitajago-vendor.tar.gz"
 
           tar -C release --exclude='./.env' --exclude='./.env.*' --exclude='./vendor' \
             -czf "$RUNNER_TEMP/kitajago-release.tar.gz" .
@@ -202,6 +219,7 @@ jobs:
           cd "$HOME/domains/kitajago.id/public_html"
           mkdir -p bootstrap/cache storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs
           "$1" artisan optimize:clear --except=cache --no-interaction
+          "$1" artisan package:discover --no-interaction
           "$1" artisan migrate --force --no-interaction
           "$1" artisan cache:clear --no-interaction
           printf 'Deployment completed in %s\n' "$PWD"

@@ -17,7 +17,13 @@ class InvoiceController extends Controller
 
     public function pdf(Invoice $invoice): Response
     {
-        return Pdf::loadView('invoices.document', $this->document($invoice) + ['forPdf' => true])
+        $document = $this->document($invoice);
+
+        if (! extension_loaded('gd')) {
+            $document = array_merge($document, ['logo' => null, 'signature' => null]);
+        }
+
+        return Pdf::loadView('invoices.document', $document + ['forPdf' => true])
             ->setPaper('a4')
             ->download($invoice->fileName());
     }
