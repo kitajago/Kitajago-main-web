@@ -68,7 +68,7 @@
             </div>
             <dl class="ml-auto w-full max-w-sm space-y-1 rounded-xl bg-jk-lime-20 p-4">
                 <div class="flex justify-between"><dt>Subtotal</dt><dd>{{ \App\Models\Invoice::rupiah($this->totals['subtotal']) }}</dd></div>
-                <div class="flex justify-between"><dt>Potongan</dt><dd>- {{ \App\Models\Invoice::rupiah(max(0, $discount)) }}</dd></div>
+                <div class="flex justify-between"><dt>Potongan</dt><dd>- {{ \App\Models\Invoice::rupiah(max(0, (int) $discount)) }}</dd></div>
                 <div class="flex justify-between text-lg font-bold text-jk-navy"><dt>Total bayar</dt><dd>{{ \App\Models\Invoice::rupiah($this->totals['total']) }}</dd></div>
             </dl>
         </section>

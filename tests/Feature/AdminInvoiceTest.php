@@ -78,6 +78,22 @@ class AdminInvoiceTest extends TestCase
         $this->assertDatabaseCount('invoices', 0);
     }
 
+    public function test_clearing_discount_field_counts_as_no_discount(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        Livewire::actingAs($admin)->test(Form::class)
+            ->set('clientName', 'Klien')
+            ->set('items.0.name', 'Sesi privat')
+            ->set('items.0.unitPrice', 100_000)
+            ->set('discount', '')
+            ->assertOk()
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertSame(0, Invoice::firstOrFail()->discount);
+    }
+
     public function test_selecting_participant_fills_client_name_and_rejects_non_participants(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);

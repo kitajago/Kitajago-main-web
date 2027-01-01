@@ -25,7 +25,7 @@ class Form extends Component
 
     public string $dueNote = 'Sebelum sesi pertama';
 
-    public int $discount = 0;
+    public ?int $discount = 0;
 
     public string $discountLabel = 'Potongan harga paket';
 
@@ -86,7 +86,7 @@ class Form extends Component
     {
         $subtotal = collect($this->items)->sum(fn (array $item) => max(0, (int) $item['quantity']) * max(0, (int) $item['unitPrice']));
 
-        return ['subtotal' => $subtotal, 'total' => max(0, $subtotal - max(0, $this->discount))];
+        return ['subtotal' => $subtotal, 'total' => max(0, $subtotal - max(0, (int) $this->discount))];
     }
 
     public function updatedUserId(?int $value): void
@@ -109,6 +109,8 @@ class Form extends Component
 
     public function save(): void
     {
+        $this->discount ??= 0;
+
         $this->validate([
             'userId' => ['nullable', User::existsWithRole('participant')],
             'clientName' => ['required', 'string', 'max:255'],
