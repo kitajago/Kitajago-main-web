@@ -20,7 +20,7 @@
 
     <section class="rounded-2xl border border-jk-line bg-white p-5 shadow-sm">
         @forelse ($invoices as $invoice)
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-jk-line py-3 last:border-0" wire:key="invoice-{{ $invoice->id }}">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-jk-line py-3 last:border-0" wire:key="invoice-{{ $invoice->uuid }}">
                 <div>
                     <strong>{{ $invoice->number }} · {{ $invoice->client_name }}</strong>
                     <p class="text-sm text-on-surface-variant">{{ $invoice->issued_on->locale('id')->translatedFormat('j F Y') }}{{ $invoice->client_note ? ' · '.$invoice->client_note : '' }}</p>
@@ -34,11 +34,11 @@
                     <a class="font-semibold text-jk-blue hover:underline" href="{{ route('admin.invoice.pdf', $invoice) }}">PDF</a>
                     <a wire:navigate class="font-semibold text-jk-blue hover:underline" href="{{ route('admin.invoice.edit', $invoice) }}">Edit</a>
                     @if ($invoice->isPaid())
-                        <button class="font-semibold text-jk-blue hover:underline" wire:click="markUnpaid({{ $invoice->id }})" wire:confirm="Kembalikan status invoice ini ke BELUM DIBAYAR?">Batal lunas</button>
+                        <button class="font-semibold text-jk-blue hover:underline" wire:click="markUnpaid('{{ $invoice->uuid }}')" wire:confirm="Kembalikan status invoice ini ke BELUM DIBAYAR?">Batal lunas</button>
                     @else
-                        <button class="font-semibold text-jk-blue hover:underline" wire:click="markPaid({{ $invoice->id }})" wire:confirm="Pembayaran invoice ini sudah diterima?">Tandai lunas</button>
+                        <button class="font-semibold text-jk-blue hover:underline" wire:click="markPaid('{{ $invoice->uuid }}')" wire:confirm="Pembayaran invoice ini sudah diterima?">Tandai lunas</button>
                     @endif
-                    <button class="font-semibold text-error hover:underline" wire:click="delete({{ $invoice->id }})" wire:confirm="Hapus invoice {{ $invoice->number }}?">Hapus</button>
+                    <button class="font-semibold text-error hover:underline" wire:click="delete('{{ $invoice->uuid }}')" wire:confirm="Hapus invoice {{ $invoice->number }}?">Hapus</button>
                 </div>
             </div>
         @empty

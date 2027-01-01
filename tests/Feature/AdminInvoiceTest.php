@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -116,14 +117,14 @@ class AdminInvoiceTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
         $invoice = Invoice::factory()->withItem()->create();
 
-        $component = Livewire::actingAs($admin)->test(Index::class)->call('markPaid', $invoice->id);
+        $component = Livewire::actingAs($admin)->test(Index::class)->call('markPaid', $invoice->uuid);
         $this->assertTrue($invoice->refresh()->isPaid());
 
-        $component->call('markUnpaid', $invoice->id);
+        $component->call('markUnpaid', $invoice->uuid);
         $this->assertFalse($invoice->refresh()->isPaid());
         $this->assertNull($invoice->paid_at);
 
-        $component->call('delete', $invoice->id);
+        $component->call('delete', $invoice->uuid);
         $this->assertModelMissing($invoice);
         $this->assertDatabaseCount('invoice_items', 0);
     }
@@ -166,6 +167,19 @@ class AdminInvoiceTest extends TestCase
         $response->assertOk()->assertHeader('content-type', 'application/pdf');
         $this->assertStringContainsString('Invoice_KJ-2027-01-001_ratu_salsabila.pdf', $response->headers->get('content-disposition'));
         $this->assertStringStartsWith('%PDF', $response->getContent());
+    }
+
+    public function test_invoice_urls_use_uuid_instead_of_numeric_id(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $invoice = Invoice::factory()->withItem()->create();
+
+        $this->assertTrue(Str::isUuid($invoice->uuid));
+        $this->assertSame(url('/admin/invoice/'.$invoice->uuid), route('admin.invoice.show', $invoice));
+
+        $this->actingAs($admin)->get('/admin/invoice/'.$invoice->uuid)->assertOk();
+        $this->actingAs($admin)->get('/admin/invoice/'.$invoice->id)->assertNotFound();
+        $this->actingAs($admin)->get('/admin/invoice/'.$invoice->id.'/pdf')->assertNotFound();
     }
 
     public function test_amounts_are_spelled_out_in_indonesian(): void

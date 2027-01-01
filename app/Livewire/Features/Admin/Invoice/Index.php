@@ -42,23 +42,23 @@ class Index extends Component
         $this->resetPage();
     }
 
-    public function markPaid(int $id): void
+    public function markPaid(string $uuid): void
     {
-        $invoice = Invoice::findOrFail($id);
+        $invoice = Invoice::where('uuid', $uuid)->firstOrFail();
         $invoice->markPaid();
         session()->flash('message', 'Invoice '.$invoice->number.' ditandai LUNAS.');
     }
 
-    public function markUnpaid(int $id): void
+    public function markUnpaid(string $uuid): void
     {
-        $invoice = Invoice::findOrFail($id);
+        $invoice = Invoice::where('uuid', $uuid)->firstOrFail();
         $invoice->markUnpaid();
         session()->flash('message', 'Invoice '.$invoice->number.' ditandai BELUM DIBAYAR.');
     }
 
-    public function delete(int $id): void
+    public function delete(string $uuid): void
     {
-        $invoice = Invoice::findOrFail($id);
+        $invoice = Invoice::where('uuid', $uuid)->firstOrFail();
         $invoice->delete();
         session()->flash('message', 'Invoice '.$invoice->number.' dihapus.');
     }
