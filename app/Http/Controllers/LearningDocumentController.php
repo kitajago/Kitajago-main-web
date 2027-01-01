@@ -55,8 +55,15 @@ class LearningDocumentController extends Controller
     public function material(Request $request, CourseMaterial $material): StreamedResponse
     {
         $user = $request->user();
-        abort_unless($user->hasRole('operator', 'admin') || ($user->hasRole('teacher') && $material->teacher_id === $user->id)
-            || ($material->status === 'approved' && $user->enrolledBatches()->whereKey($material->batch_id)->exists()), 403);
+        $hasParticipantAccess = $material->status === 'approved' && (
+            ($material->batch_id && $user->enrolledBatches()->whereKey($material->batch_id)->exists())
+            || ($material->course_id && $user->enrolledBatches()->where('batches.course_id', $material->course_id)->exists())
+        );
+        $hasTeacherAccess = $user->hasRole('teacher') && (
+            $material->teacher_id === $user->id
+            || ($material->course_id && Batch::where('teacher_id', $user->id)->where('course_id', $material->course_id)->exists())
+        );
+        abort_unless($user->hasRole('operator', 'admin') || $hasTeacherAccess || $hasParticipantAccess, 403);
         abort_unless($material->file_path && Storage::disk('local')->exists($material->file_path), 404);
 
         return Storage::disk('local')->download($material->file_path, $material->file_name);
@@ -65,7 +72,15 @@ class LearningDocumentController extends Controller
     public function archive(Request $request, Batch $batch): BinaryFileResponse
     {
         abort_unless($request->user()->enrolledBatches()->whereKey($batch->id)->exists(), 403);
-        $files = $batch->materials()->where('status', 'approved')->get();
+        $files = CourseMaterial::query()
+            ->where('status', 'approved')
+            ->where(function ($query) use ($batch) {
+                $query->where('batch_id', $batch->id)
+                    ->orWhere(function ($classQuery) use ($batch) {
+                        $classQuery->whereNull('batch_id')->where('course_id', $batch->course_id);
+                    });
+            })
+            ->get();
         $disk = Storage::disk('local');
         $path = tempnam(sys_get_temp_dir(), 'kitajago-');
         $zip = new \ZipArchive;

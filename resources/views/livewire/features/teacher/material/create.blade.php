@@ -103,19 +103,24 @@
             @error('type') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
         </div>
 
-        <!-- Field 5: Tautan Eksternal / Google Drive / Repository -->
+        <!-- Field 5: Tautan Eksternal / YouTube / Google Drive -->
+        <label class="inline-flex items-center gap-2 text-sm font-semibold text-jk-navy cursor-pointer">
+            <input wire:model="isAnnotated" type="checkbox" class="rounded border-jk-line text-jk-blue focus:ring-jk-blue">
+            Tandai sebagai PPT / materi yang sudah dicoret (anotasi)
+        </label>
+
         <div class="flex flex-col gap-1.5">
             <label for="externalLink" class="font-label-md text-sm font-semibold text-jk-navy flex items-center justify-between">
-                <span>Tautan Berkas Cloud / Google Drive / GitHub <span class="font-normal text-xs text-on-surface-variant">(Opsional)</span></span>
+                <span>Tautan Video YouTube / Google Drive / GitHub <span class="font-normal text-xs text-on-surface-variant">(Opsional jika unggah berkas)</span></span>
             </label>
             <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3.5 text-[18px] text-on-surface-variant">link</span>
-                <input wire:model="externalLink" id="externalLink" type="text" placeholder="https://www.youtube.com/watch?v=..." class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+                <input wire:model="externalLink" id="externalLink" type="text" placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/..." class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
             </div>
             @error('externalLink') <span data-swal-validation hidden style="display: none" class="text-error text-xs">{{ $message }}</span> @enderror
         </div>
 
-        <label class="block font-semibold">Berkas materi (maks. 12 MB)<input wire:model="file" type="file" class="block w-full py-2"></label>
+        <label class="block font-semibold">Berkas tambahan (segala jenis file, maks. 25 MB)<input wire:model="file" type="file" class="block w-full py-2"></label>
             @error('file')<span role="alert">{{ $message }}</span>@enderror
             <!-- Field 6: Deskripsi Materi -->
         <div class="flex flex-col gap-1.5">

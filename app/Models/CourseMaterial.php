@@ -11,11 +11,14 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
+    'course_id',
     'batch_id',
     'course_session_id',
     'teacher_id',
     'title',
     'type',
+    'source',
+    'is_annotated',
     'description',
     'file_path',
     'file_name',
@@ -29,8 +32,18 @@ class CourseMaterial extends Model
     /** @use HasFactory<CourseMaterialFactory> */
     use HasFactory;
 
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'is_annotated' => 'boolean',
+        ];
+    }
+
     /** @param array<string, mixed> $attributes */
-    public function submitForReview(array $attributes, ?UploadedFile $file): void
+    public function submitForReview(array $attributes, ?UploadedFile $file, string $status = 'pending', string $source = 'teacher'): void
     {
         $oldPath = $this->file_path;
         if ($file) {
@@ -42,7 +55,7 @@ class CourseMaterial extends Model
             $attributes['file_size'] = number_format($file->getSize() / 1024, 1, ',', '.').' KB';
         }
         try {
-            $this->fill([...$attributes, 'status' => 'pending', 'curator_notes' => null])->saveOrFail();
+            $this->fill([...$attributes, 'status' => $status, 'source' => $source, 'curator_notes' => null])->saveOrFail();
         } catch (\Throwable $error) {
             if ($file) {
                 Storage::disk('local')->delete($attributes['file_path']);
@@ -68,6 +81,11 @@ class CourseMaterial extends Model
         return filled($this->file_path) && Storage::disk('local')->exists($this->file_path);
     }
 
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class);
+    }
+
     public function batch(): BelongsTo
     {
         return $this->belongsTo(Batch::class);
@@ -81,6 +99,11 @@ class CourseMaterial extends Model
     public function teacher(): BelongsTo
     {
         return $this->belongsTo(User::class, 'teacher_id');
+    }
+
+    public function sourceLabel(): string
+    {
+        return $this->source === 'operator' ? 'Operator' : 'Pengajar';
     }
 
     public function typeLabel(): string

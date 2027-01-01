@@ -29,6 +29,8 @@ class Create extends Component
 
     public ?string $externalLink = '';
 
+    public bool $isAnnotated = false;
+
     public ?CourseMaterial $material = null;
 
     public function mount(): void
@@ -39,6 +41,7 @@ class Create extends Component
             $this->sessionId = $this->material->course_session_id;
             $this->title = $this->material->title;
             $this->type = $this->material->type;
+            $this->isAnnotated = (bool) $this->material->is_annotated;
             $this->description = $this->material->description;
             $this->externalLink = $this->material->external_link;
 
@@ -79,7 +82,7 @@ class Create extends Component
             'sessionId' => ['nullable', Rule::exists('course_sessions', 'id')->where('batch_id', $this->batchId)],
             'description' => ['nullable', 'string', 'max:1500'],
             'externalLink' => [Rule::requiredIf(! $this->file && ! $this->material?->hasStoredFile()), 'nullable', 'url:http,https', 'max:255'],
-            'file' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,zip,mp4,xlsx,png,jpg', 'max:12288'],
+            'file' => ['nullable', 'file', 'max:25600'],
         ], [
             'batchId.required' => 'Batch kelas wajib dipilih.',
             'title.required' => 'Judul materi atau modul pembelajaran wajib diisi.',
@@ -91,11 +94,13 @@ class Create extends Component
 
         $material = $this->material ? CourseMaterial::where('teacher_id', auth()->id())->findOrFail($this->material->id) : new CourseMaterial;
         $material->submitForReview([
+            'course_id' => $batch->course_id,
             'batch_id' => $batch->id,
             'course_session_id' => $this->sessionId ?: null,
             'teacher_id' => auth()->id(),
             'title' => $this->title,
             'type' => $this->type,
+            'is_annotated' => $this->isAnnotated,
             'description' => $this->description ?: null,
             'external_link' => $this->externalLink ?: null,
         ], $this->file);

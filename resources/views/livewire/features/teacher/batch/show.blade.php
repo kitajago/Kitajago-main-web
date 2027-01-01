@@ -547,11 +547,16 @@
                             </div>
                         </div>
 
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-jk-navy cursor-pointer">
+                            <input wire:model="materialIsAnnotated" type="checkbox" class="rounded border-jk-line text-jk-blue focus:ring-jk-blue">
+                            Tandai sebagai PPT / materi yang sudah dicoret (anotasi)
+                        </label>
+
                         <div class="flex flex-col gap-1.5">
-                            <label class="block font-semibold">Berkas materi (maks. 12 MB)<input wire:model="file" type="file" class="block w-full py-2"></label>
+                            <label class="block font-semibold">Berkas tambahan (segala jenis file, maks. 25 MB)<input wire:model="file" type="file" class="block w-full py-2"></label>
             @error('file')<span role="alert">{{ $message }}</span>@enderror
-            <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan / Link Berkas Eksternal (Opsional)</label>
-                            <input wire:model="materialLink" type="text" placeholder="https://drive.google.com/... atau tautan materi" class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
+            <label class="font-label-md text-xs font-semibold text-jk-navy">Tautan Video YouTube / Link Eksternal (Opsional)</label>
+                            <input wire:model="materialLink" type="text" placeholder="https://youtu.be/... atau https://drive.google.com/..." class="w-full h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-xs focus:outline-none focus:ring-2 focus:ring-jk-blue"/>
                             @error('materialLink') <span data-swal-validation hidden style="display: none" class="text-error text-[11px]">{{ $message }}</span> @enderror
                         </div>
 

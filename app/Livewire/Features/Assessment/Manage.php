@@ -5,6 +5,7 @@ namespace App\Livewire\Features\Assessment;
 use App\Models\Assessment;
 use App\Models\Batch;
 use App\Models\Course;
+use App\Models\CourseSession;
 use App\Models\Question;
 use App\Models\User;
 use Carbon\Carbon;
@@ -38,6 +39,8 @@ class Manage extends Component
 
     public ?int $examBatch = null;
 
+    public ?int $courseSessionId = null;
+
     public array $batchIds = [];
 
     public array $courseIds = [];
@@ -69,6 +72,7 @@ class Manage extends Component
         $this->deadline = $assessment->deadline?->tz('Asia/Jakarta')->format('Y-m-d\TH:i') ?? '';
         $this->duration = $assessment->duration_minutes;
         $this->participantMode = $assessment->participant_mode ?? 'batch';
+        $this->courseSessionId = $assessment->course_session_id;
         $this->batchIds = $assessment->batches()->pluck('batches.id')->map(fn ($id) => (string) $id)->all();
         $this->examBatch = $this->kind === 'exam' ? (int) ($this->batchIds[0] ?? 0) : null;
         $this->courseIds = $assessment->courses()->pluck('courses.id')->map(fn ($id) => (string) $id)->all();
@@ -97,6 +101,7 @@ class Manage extends Component
                 'batchIds.*' => ['required', 'integer', 'distinct'],
                 'courseIds' => [$actor->hasRole('teacher') ? 'prohibited' : 'array', 'max:100'],
                 'courseIds.*' => ['required', 'integer', 'distinct'],
+                'courseSessionId' => ['nullable', 'integer', 'exists:course_sessions,id'],
             ]),
         ]);
 
@@ -117,8 +122,19 @@ class Manage extends Component
                 throw ValidationException::withMessages(['questionIds' => 'Pilih soal terverifikasi dengan jenis yang sesuai.']);
             }
 
+            $sessionId = $exam ? null : ($data['courseSessionId'] ?? null);
+            if ($sessionId) {
+                $allowedSession = CourseSession::whereKey($sessionId)
+                    ->whereIn('batch_id', $this->batchesFor($actor)->select('id'))
+                    ->exists();
+                if (! $allowedSession) {
+                    throw ValidationException::withMessages(['courseSessionId' => 'Pilih sesi dari batch yang bisa Anda kelola.']);
+                }
+            }
+
             $model->fill([
                 'created_by' => $actor->id,
+                'course_session_id' => $sessionId,
                 'kind' => $this->kind,
                 'title' => trim($data['title']),
                 'description' => $data['description'] ?: null,
@@ -144,7 +160,7 @@ class Manage extends Component
             }
         }, attempts: 5);
 
-        $this->reset('revisionId', 'title', 'description', 'deadline', 'duration', 'participantMode', 'examBatch', 'batchIds', 'courseIds', 'studentIds', 'questionIds');
+        $this->reset('revisionId', 'title', 'description', 'deadline', 'duration', 'participantMode', 'examBatch', 'courseSessionId', 'batchIds', 'courseIds', 'studentIds', 'questionIds');
         session()->flash('lms', $actor->hasRole('teacher') ? 'Dikirim untuk verifikasi.' : 'Sudah dirilis.');
     }
 
@@ -230,7 +246,15 @@ class Manage extends Component
             ->when($actor->hasRole('teacher'), fn (Builder $query) => $query->where(fn (Builder $scope) => $scope
                 ->where('created_by', $actor->id)->orWhere(fn (Builder $released) => $released->where('status', 'released')
                 ->whereHas('batches', fn (Builder $assigned) => $assigned->where('teacher_id', $actor->id)))))
-            ->with(['batches.course', 'courses', 'questions'])->withCount('participants')->latest('id')->paginate(10);
+            ->with(['batches.course', 'courses', 'questions', 'session'])->withCount('participants')->latest('id')->paginate(10);
+
+        $availableSessions = $this->kind === 'practice'
+            ? CourseSession::with('batch.course')
+                ->whereIn('batch_id', $this->batchesFor($actor)->select('id'))
+                ->orderBy('batch_id')
+                ->orderBy('session_number')
+                ->get()
+            : collect();
 
         return view('livewire.features.assessment.manage', [
             'assessments' => $assessments,
@@ -238,6 +262,7 @@ class Manage extends Component
             'batches' => $batches->with('course')->orderBy('name')->get(),
             'courses' => $actor->hasRole('teacher') ? collect() : Course::orderBy('name')->get(),
             'students' => $selectedBatch?->students()->withRole('participant')->orderBy('users.name')->get() ?? collect(),
+            'availableSessions' => $availableSessions,
         ])->layout('layouts.'.$actor->activeRole(), ['headerTitle' => $this->kind === 'exam' ? 'Tryout' : 'Bank Package']);
     }
 }

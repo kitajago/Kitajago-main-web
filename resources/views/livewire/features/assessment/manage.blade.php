@@ -61,6 +61,14 @@
                     </fieldset>
                 @endif
             </div>
+            <label class="block font-semibold">Tautkan ke Sesi Tertentu (Opsional)
+                <select wire:model="courseSessionId" class="mt-1 block w-full rounded-lg border border-jk-line p-2">
+                    <option value="">— Berlaku umum (tidak terikat satu sesi) —</option>
+                    @foreach ($availableSessions as $sess)
+                        <option wire:key="practice-session-{{ $sess->id }}" value="{{ $sess->id }}">{{ $sess->batch->course->name }} · {{ $sess->batch->name }} — Sesi #{{ $sess->session_number }}: {{ $sess->title }}</option>
+                    @endforeach
+                </select>
+            </label>
         @endif
         <fieldset class="max-h-64 space-y-2 overflow-auto rounded-lg border border-jk-line p-3">
             <legend class="font-semibold">Soal terverifikasi</legend>
@@ -80,7 +88,7 @@
                     <span class="rounded-full bg-jk-lime-20 px-3 py-1 text-sm">{{ ['pending' => 'Menunggu verifikasi', 'released' => 'Dirilis', 'rejected' => 'Perlu revisi'][$assessment->status] }}</span>
                 </div>
                 <p>{{ $assessment->description }}</p>
-                <p class="text-sm">{{ $assessment->questions->count() }} soal · {{ $assessment->batches->pluck('name')->merge($assessment->courses->pluck('name'))->join(', ') }}</p>
+                <p class="text-sm">{{ $assessment->questions->count() }} soal · {{ $assessment->batches->pluck('name')->merge($assessment->courses->pluck('name'))->join(', ') }}@if ($assessment->session) · Sesi #{{ $assessment->session->session_number }}: {{ $assessment->session->title }}@endif</p>
                 @if ($assessment->isExam())
                     <p class="text-sm">{{ $assessment->duration_minutes }} menit · Tenggat {{ $assessment->deadline->tz('Asia/Jakarta')->format('d/m/Y H:i') }} WIB · {{ $assessment->participant_mode === 'batch' ? 'Seluruh peserta batch' : $assessment->participants_count.' peserta terpilih' }}</p>
                 @endif

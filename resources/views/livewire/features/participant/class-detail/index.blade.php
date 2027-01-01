@@ -20,32 +20,136 @@
                 <p>Course Plan belum tersedia.</p>
             @endif
         </section>
-        <section id="pertemuan" class="scroll-mt-24 space-y-4 rounded-2xl border border-jk-line bg-white p-5 shadow-sm"><h2 class="font-title-md text-lg font-bold text-jk-navy">Pertemuan dan rekaman</h2>
+        <section id="pertemuan" class="scroll-mt-24 space-y-4 rounded-2xl border border-jk-line bg-white p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-title-md text-lg font-bold text-jk-navy">Pertemuan, materi, soal, dan rekaman</h2>
+                <span class="rounded-full bg-jk-blue-08 px-3 py-1 text-xs font-semibold text-jk-blue">{{ $batch->sessions->count() }} sesi · standar 8 sesi/bulan (bisa lebih)</span>
+            </div>
             @forelse ($batch->sessions as $session)
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-jk-line py-3 last:border-0" wire:key="session-{{ $session->id }}"><div><strong>{{ $session->session_number }}. {{ $session->title }}</strong>
-                    <p class="text-sm text-on-surface-variant">{{ $session->date->format('d/m/Y') }} · {{ $session->formattedTime() }} · {{ $session->statusLabel() }}</p>
-                    @if ($session->location) <p class="text-sm">{{ $session->location }}</p> @endif
-                    @if ($attendance = $batch->attendances->firstWhere('course_session_id', $session->id))
-                        <p>Presensi: {{ $attendance->statusLabel() }} {{ $attendance->notes }}</p>
-                    @elseif ($batch->requires_attendance) <p class="text-sm text-on-surface-variant">Presensi belum tercatat</p> @endif
-                </div><div>
-                    @if (in_array($session->status, ['ongoing', 'scheduled']) && ($link = $session->zoom_link ?: $batch->zoom_link))
-                        <a class="inline-flex items-center justify-center rounded-xl bg-jk-blue px-4 py-2.5 font-semibold text-white hover:bg-jk-navy" href="{{ $link }}" target="_blank" rel="noopener">Gabung Zoom</a>
+                @php
+                    $sessionMaterials = $batch->materials->where('course_session_id', $session->id);
+                    $sessionPractices = $practices->where('course_session_id', $session->id);
+                @endphp
+                <div class="space-y-3 border-b border-jk-line py-4 last:border-0" wire:key="session-{{ $session->id }}">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <strong>{{ $session->session_number }}. {{ $session->title }}</strong>
+                            <p class="text-sm text-on-surface-variant">{{ $session->date->format('d/m/Y') }} · {{ $session->formattedTime() }} · {{ $session->statusLabel() }}</p>
+                            @if ($session->location) <p class="text-sm">{{ $session->location }}</p> @endif
+                            @if ($attendance = $batch->attendances->firstWhere('course_session_id', $session->id))
+                                <p class="text-sm">Presensi: {{ $attendance->statusLabel() }} {{ $attendance->notes }}</p>
+                            @elseif ($batch->requires_attendance)
+                                <p class="text-sm text-on-surface-variant">Presensi belum tercatat</p>
+                            @endif
+                        </div>
+                        <div>
+                            @if (in_array($session->status, ['ongoing', 'scheduled']) && ($link = $session->zoom_link ?: $batch->zoom_link))
+                                <a class="inline-flex items-center justify-center rounded-xl bg-jk-blue px-4 py-2.5 font-semibold text-white hover:bg-jk-navy" href="{{ $link }}" target="_blank" rel="noopener">Gabung Zoom</a>
+                            @endif
+                        </div>
+                    </div>
+
+                    @if ($session->recording_link)
+                        <div><x-learning-link :url="$session->recording_link" :label="$session->title" link-text="Tonton rekaman"/></div>
+                    @else
+                        <p class="text-sm text-on-surface-variant">Rekaman belum tersedia.</p>
                     @endif
-                </div>
-                @if ($session->recording_link)
-                    <div class="w-full"><x-learning-link :url="$session->recording_link" :label="$session->title" link-text="Tonton rekaman"/></div>
-                @else
-                    <p class="w-full text-sm text-on-surface-variant">Rekaman belum tersedia.</p>
-                @endif
+
+                    @if ($sessionMaterials->isNotEmpty())
+                        <div class="space-y-2 rounded-xl bg-surface-container-low p-3">
+                            <p class="text-xs font-bold uppercase tracking-wide text-jk-navy">Materi &amp; PPT sesi ini</p>
+                            @foreach ($sessionMaterials as $material)
+                                <div wire:key="session-material-{{ $session->id }}-{{ $material->id }}" class="space-y-1 border-b border-jk-line/60 pb-2 last:border-0 last:pb-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="material-symbols-outlined text-[16px] text-jk-blue">{{ $material->typeIcon() }}</span>
+                                        <span class="text-sm font-semibold text-jk-navy">{{ $material->title }}</span>
+                                        <span class="rounded-full bg-white px-2 py-0.5 text-[11px] text-on-surface-variant">{{ $material->typeLabel() }}</span>
+                                        <span class="rounded-full bg-jk-blue-08 px-2 py-0.5 text-[11px] font-semibold text-jk-blue">{{ $material->sourceLabel() }}</span>
+                                        @if ($material->is_annotated)
+                                            <span class="rounded-full bg-jk-lime-20 px-2 py-0.5 text-[11px] font-semibold text-jk-navy">PPT Dicoret</span>
+                                        @endif
+                                    </div>
+                                    @if ($material->description)
+                                        <p class="text-xs text-on-surface-variant">{{ $material->description }}</p>
+                                    @endif
+                                    <x-material-links :material="$material" embed/>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    @if ($sessionPractices->isNotEmpty())
+                        <div class="space-y-2 rounded-xl bg-jk-blue-08/50 p-3">
+                            <p class="text-xs font-bold uppercase tracking-wide text-jk-blue">Soal &amp; latihan sesi ini</p>
+                            @foreach ($sessionPractices as $practice)
+                                <div wire:key="session-practice-{{ $session->id }}-{{ $practice->id }}" class="flex flex-wrap items-center justify-between gap-2">
+                                    <p class="text-sm font-semibold text-jk-navy">{{ $practice->title }} <span class="font-normal text-on-surface-variant">({{ $practice->questions_count }} soal @if ($practice->submitted) · Sudah dikerjakan @endif)</span></p>
+                                    <a href="#latihan" wire:click="selectPractice({{ $practice->id }})" class="rounded-lg bg-jk-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-jk-navy">
+                                        {{ $practice->submitted ? 'Lihat hasil & soal' : 'Lihat soal' }}
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             @empty <p>Belum ada jadwal sesi.</p> @endforelse
         </section>
-        <section id="materi" class="scroll-mt-24 space-y-4 rounded-2xl border border-jk-line bg-white p-5 shadow-sm"><h2 class="font-title-md text-lg font-bold text-jk-navy">Modul kelas</h2>
-            @if ($batch->materials->isNotEmpty() || $batch->sessions->contains('recording_link', '!=', null))<a class="font-semibold text-jk-blue" href="{{ route('learning.archive', $batch) }}">Unduh berkas dan daftar tautan (ZIP)</a>@endif
-            @forelse ($batch->materials as $material)
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-jk-line py-3 last:border-0" wire:key="material-{{ $material->id }}"><div><strong>{{ $material->title }}</strong><p>{{ $material->description }}</p></div><x-material-links :material="$material" embed/></div>
-            @empty <p>Belum ada materi yang dipublikasikan.</p> @endforelse
+        <section id="materi" class="scroll-mt-24 space-y-4 rounded-2xl border border-jk-line bg-white p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-title-md text-lg font-bold text-jk-navy">Modul ajar &amp; materi kelas</h2>
+                @if ($classMaterials->isNotEmpty() || $batch->materials->isNotEmpty() || $batch->sessions->contains('recording_link', '!=', null))
+                    <a class="text-sm font-semibold text-jk-blue hover:underline" href="{{ route('learning.archive', $batch) }}">Unduh berkas dan daftar tautan (ZIP)</a>
+                @endif
+            </div>
+
+            @if ($classMaterials->isNotEmpty())
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wide text-on-surface-variant">Materi kelas (Operator)</h3>
+                    @foreach ($classMaterials as $material)
+                        <div class="space-y-1 border-b border-jk-line py-3 last:border-0" wire:key="class-material-{{ $material->id }}">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px] text-jk-blue">{{ $material->typeIcon() }}</span>
+                                <strong>{{ $material->title }}</strong>
+                                <span class="rounded-full bg-surface-container px-2 py-0.5 text-[11px] text-on-surface-variant">{{ $material->typeLabel() }}</span>
+                                <span class="rounded-full bg-jk-blue-08 px-2 py-0.5 text-[11px] font-semibold text-jk-blue">Operator</span>
+                                @if ($material->is_annotated)
+                                    <span class="rounded-full bg-jk-lime-20 px-2 py-0.5 text-[11px] font-semibold text-jk-navy">PPT Dicoret</span>
+                                @endif
+                            </div>
+                            @if ($material->description)<p class="text-sm text-on-surface-variant">{{ $material->description }}</p>@endif
+                            <x-material-links :material="$material" embed/>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+
+            <div class="space-y-2">
+                @if ($classMaterials->isNotEmpty())
+                    <h3 class="text-xs font-bold uppercase tracking-wide text-on-surface-variant">Materi &amp; dokumen tambahan (Pengajar / Batch)</h3>
+                @endif
+                @forelse ($batch->materials as $material)
+                    <div class="space-y-1 border-b border-jk-line py-3 last:border-0" wire:key="material-{{ $material->id }}">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px] text-jk-blue">{{ $material->typeIcon() }}</span>
+                            <strong>{{ $material->title }}</strong>
+                            <span class="rounded-full bg-surface-container px-2 py-0.5 text-[11px] text-on-surface-variant">{{ $material->typeLabel() }}</span>
+                            <span class="rounded-full bg-jk-blue-08 px-2 py-0.5 text-[11px] font-semibold text-jk-blue">{{ $material->sourceLabel() }}</span>
+                            @if ($material->is_annotated)
+                                <span class="rounded-full bg-jk-lime-20 px-2 py-0.5 text-[11px] font-semibold text-jk-navy">PPT Dicoret</span>
+                            @endif
+                            @if ($material->course_session_id && ($sess = $batch->sessions->firstWhere('id', $material->course_session_id)))
+                                <span class="rounded-full bg-surface-container-low px-2 py-0.5 text-[11px] text-jk-navy">Sesi #{{ $sess->session_number }}</span>
+                            @endif
+                        </div>
+                        @if ($material->description)<p class="text-sm text-on-surface-variant">{{ $material->description }}</p>@endif
+                        <x-material-links :material="$material" embed/>
+                    </div>
+                @empty
+                    @if ($classMaterials->isEmpty())
+                        <p>Belum ada materi yang dipublikasikan.</p>
+                    @endif
+                @endforelse
+            </div>
         </section>
         <section id="latihan" class="scroll-mt-24 space-y-4 rounded-2xl border border-jk-line bg-white p-5 shadow-sm">
             <h2 class="text-lg font-bold text-jk-navy">Latihan</h2>

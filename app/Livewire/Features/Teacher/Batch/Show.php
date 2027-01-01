@@ -35,6 +35,8 @@ class Show extends Component
 
     public ?string $materialLink = '';
 
+    public bool $materialIsAnnotated = false;
+
     // Delete Modals
     public bool $showDeleteMaterialModal = false;
 
@@ -137,6 +139,7 @@ class Show extends Component
         $this->materialSessionId = $this->batch->sessions->first()?->id;
         $this->materialDescription = '';
         $this->materialLink = '';
+        $this->materialIsAnnotated = false;
         $this->reset('file');
         $this->showMaterialModal = true;
     }
@@ -156,18 +159,20 @@ class Show extends Component
             'materialSessionId' => ['nullable', Rule::exists('course_sessions', 'id')->where('batch_id', $this->batch->id)],
             'materialDescription' => ['nullable', 'string', 'max:1000'],
             'materialLink' => ['required_without:file', 'nullable', 'url:http,https', 'max:255'],
-            'file' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,zip,mp4,xlsx,png,jpg', 'max:12288'],
+            'file' => ['nullable', 'file', 'max:25600'],
         ], [
             'materialTitle.required' => 'Judul modul atau materi ajar wajib diisi.',
             'materialType.required' => 'Tipe format materi wajib dipilih.',
         ]);
 
         $data = [
+            'course_id' => $this->batch->course_id,
             'batch_id' => $this->batch->id,
             'course_session_id' => $this->materialSessionId ?: null,
             'teacher_id' => auth()->id(),
             'title' => $this->materialTitle,
             'type' => $this->materialType,
+            'is_annotated' => $this->materialIsAnnotated,
             'description' => $this->materialDescription ?: null,
             'external_link' => $this->materialLink ?: null,
         ];

@@ -71,6 +71,11 @@ class CourseSession extends Model
         return $this->hasMany(CourseMaterial::class, 'course_session_id')->latest();
     }
 
+    public function assessments(): HasMany
+    {
+        return $this->hasMany(Assessment::class, 'course_session_id')->orderBy('title');
+    }
+
     public function attendances(): HasMany
     {
         return $this->hasMany(Attendance::class, 'course_session_id');

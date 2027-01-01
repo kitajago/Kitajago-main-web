@@ -6,12 +6,13 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-#[Fillable(['created_by', 'reviewed_by', 'kind', 'title', 'description', 'status', 'review_notes', 'reviewed_at', 'released_at', 'deadline', 'duration_minutes', 'participant_mode'])]
+#[Fillable(['created_by', 'reviewed_by', 'course_session_id', 'kind', 'title', 'description', 'status', 'review_notes', 'reviewed_at', 'released_at', 'deadline', 'duration_minutes', 'participant_mode'])]
 class Assessment extends Model
 {
     use HasFactory;
@@ -19,6 +20,11 @@ class Assessment extends Model
     public function questions(): BelongsToMany
     {
         return $this->belongsToMany(Question::class)->orderByPivot('position');
+    }
+
+    public function session(): BelongsTo
+    {
+        return $this->belongsTo(CourseSession::class, 'course_session_id');
     }
 
     public function batches(): BelongsToMany

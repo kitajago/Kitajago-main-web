@@ -137,35 +137,129 @@
                     </div>
                 </div>
 
+                {{-- Materi & Modul Ajar Kelas (Operator Input) --}}
+                <div class="p-6 sm:p-8 rounded-[24px] bg-surface-container-lowest shadow-sm flex flex-col gap-5">
+                    <div class="flex items-center justify-between gap-3 pb-3 border-b border-surface-container">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-jk-blue text-[22px]">menu_book</span>
+                            <h2 class="font-title-md text-jk-navy font-bold text-[17px]">Materi &amp; Modul Ajar Kelas</h2>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-jk-blue-08 text-jk-blue font-label-sm text-[11px] font-semibold">
+                            Otomatis tampil ke semua batch
+                        </span>
+                    </div>
+
+                    @if (session('success'))
+                        <p role="status" class="rounded-xl bg-jk-lime-20 px-4 py-2.5 text-sm font-medium text-jk-navy">{{ session('success') }}</p>
+                    @endif
+
+                    <form wire:submit="addMaterial" class="space-y-4 rounded-2xl bg-surface-container-low p-4 sm:p-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex flex-col gap-1 text-xs font-semibold text-jk-navy">
+                                Judul Materi *
+                                <input wire:model="materialTitle" type="text" placeholder="Contoh: Modul 1 / PPT Pembahasan" class="h-10 rounded-xl border border-jk-line bg-white px-3 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-jk-blue">
+                                @error('materialTitle') <span class="text-error font-normal">{{ $message }}</span> @enderror
+                            </label>
+                            <label class="flex flex-col gap-1 text-xs font-semibold text-jk-navy">
+                                Jenis Materi *
+                                <select wire:model="materialType" class="h-10 rounded-xl border border-jk-line bg-white px-3 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-jk-blue">
+                                    <option value="document">Dokumen / Modul Ajar</option>
+                                    <option value="slide">Slide / PPT</option>
+                                    <option value="video">Video (Link YouTube / Berkas)</option>
+                                    <option value="code">Starter Code / Arsip</option>
+                                    <option value="worksheet">Lembar Kerja / Soal</option>
+                                </select>
+                                @error('materialType') <span class="text-error font-normal">{{ $message }}</span> @enderror
+                            </label>
+                        </div>
+
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-jk-navy cursor-pointer">
+                            <input wire:model="materialIsAnnotated" type="checkbox" class="rounded border-jk-line text-jk-blue focus:ring-jk-blue">
+                            Tandai sebagai PPT / materi yang sudah dicoret (anotasi)
+                        </label>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex flex-col gap-1 text-xs font-semibold text-jk-navy">
+                                Unggah Berkas (semua format, maks. 25 MB)
+                                <input wire:model="materialFile" type="file" class="block w-full rounded-xl border border-jk-line bg-white px-3 py-1.5 text-xs font-normal">
+                                @error('materialFile') <span class="text-error font-normal">{{ $message }}</span> @enderror
+                            </label>
+                            <label class="flex flex-col gap-1 text-xs font-semibold text-jk-navy">
+                                Tautan Eksternal / Link YouTube
+                                <input wire:model="materialExternalLink" type="text" placeholder="https://youtu.be/... atau link Drive" class="h-10 rounded-xl border border-jk-line bg-white px-3 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-jk-blue">
+                                @error('materialExternalLink') <span class="text-error font-normal">{{ $message }}</span> @enderror
+                            </label>
+                        </div>
+
+                        <label class="flex flex-col gap-1 text-xs font-semibold text-jk-navy">
+                            Catatan / Deskripsi (Opsional)
+                            <textarea wire:model="materialDescription" rows="2" placeholder="Ringkasan materi yang akan dibahas di kelas ini..." class="rounded-xl border border-jk-line bg-white p-3 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-jk-blue"></textarea>
+                            @error('materialDescription') <span class="text-error font-normal">{{ $message }}</span> @enderror
+                        </label>
+
+                        <div class="flex justify-end">
+                            <button type="submit" wire:loading.attr="disabled" class="inline-flex items-center gap-2 rounded-xl bg-jk-blue px-5 py-2.5 text-xs font-semibold text-white hover:bg-jk-navy disabled:opacity-60">
+                                <span class="material-symbols-outlined text-[16px]">upload_file</span>
+                                <span>Tambahkan Materi Kelas</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="divide-y divide-surface-container">
+                        @forelse ($course->materials as $material)
+                            <div wire:key="course-material-{{ $material->id }}" class="py-3.5 flex flex-wrap items-start justify-between gap-3">
+                                <div class="space-y-1 min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="material-symbols-outlined text-jk-blue text-[18px]">{{ $material->typeIcon() }}</span>
+                                        <strong class="text-sm text-jk-navy">{{ $material->title }}</strong>
+                                        <span class="rounded-full bg-surface-container px-2 py-0.5 text-[11px] font-medium text-on-surface-variant">{{ $material->typeLabel() }}</span>
+                                        <span class="rounded-full bg-jk-blue-08 px-2 py-0.5 text-[11px] font-semibold text-jk-blue">{{ $material->sourceLabel() }}</span>
+                                        @if ($material->is_annotated)
+                                            <span class="rounded-full bg-jk-lime-20 px-2 py-0.5 text-[11px] font-semibold text-jk-navy">PPT Dicoret</span>
+                                        @endif
+                                    </div>
+                                    @if ($material->description)
+                                        <p class="text-xs text-on-surface-variant">{{ $material->description }}</p>
+                                    @endif
+                                    <x-material-links :material="$material" embed />
+                                </div>
+                                <button type="button" wire:click="deleteMaterial({{ $material->id }})" wire:confirm="Hapus materi ini dari kelas?" class="rounded-lg bg-error-container/50 px-3 py-1.5 text-xs font-semibold text-error hover:bg-error-container">
+                                    Hapus
+                                </button>
+                            </div>
+                        @empty
+                            <p class="py-3 text-sm text-on-surface-variant italic">Belum ada materi yang diinput untuk kelas ini.</p>
+                        @endforelse
+                    </div>
+                </div>
+
             </div>
 
             {{-- Right 1 Column: Teacher & Metadata Cardlets --}}
             <div class="flex flex-col gap-6">
 
                 {{-- Guru Pengampu Cardlet --}}
+                @php($assignedTeachers = $course->assignedTeachers())
                 <div class="p-6 rounded-[24px] bg-surface-container-lowest shadow-sm flex flex-col gap-4">
                     <span class="font-label-sm text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold">
-                        Guru Pengampu
+                        Guru Pengampu ({{ $assignedTeachers->count() }})
                     </span>
-                    @if ($course->teacher)
-                        <div class="flex items-center gap-3.5 pt-1">
+                    @forelse ($assignedTeachers as $idx => $assignedTeacher)
+                        <div wire:key="assigned-teacher-{{ $assignedTeacher->id }}" class="flex items-center gap-3.5 pt-1">
                             <div class="w-12 h-12 rounded-2xl bg-jk-blue text-jk-white flex items-center justify-center font-bold text-[16px] shadow-sm flex-shrink-0">
-                                {{ strtoupper(substr($course->teacher->name, 0, 2)) }}
+                                {{ strtoupper(substr($assignedTeacher->name, 0, 2)) }}
                             </div>
                             <div class="flex flex-col min-w-0">
                                 <span class="font-title-md text-jk-navy font-bold text-[15px] truncate">
-                                    {{ $course->teacher->name }}
+                                    {{ $assignedTeacher->name }}
                                 </span>
                                 <span class="font-body-sm text-on-surface-variant text-[12px] truncate">
-                                    {{ $course->teacher->email }}
+                                    {{ $assignedTeacher->email }}
                                 </span>
+                                <span class="text-[11px] font-semibold text-jk-blue">{{ $idx === 0 ? 'Instruktur Utama' : 'Instruktur Pendamping' }}</span>
                             </div>
                         </div>
-                        <div class="pt-2 flex items-center justify-between text-on-surface-variant text-[12px] border-t border-surface-container">
-                            <span>Peran</span>
-                            <span class="font-semibold text-jk-navy">Instruktur Utama</span>
-                        </div>
-                    @else
+                    @empty
                         <div class="p-4 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-2">
                             <span class="material-symbols-outlined text-[28px] text-on-surface-variant/50">person_off</span>
                             <span class="font-body-sm text-on-surface-variant text-[13px]">Belum ada guru yang ditugaskan</span>
@@ -174,7 +268,7 @@
                                 Tugaskan Guru Sekarang
                             </a>
                         </div>
-                    @endif
+                    @endforelse
                 </div>
 
                 {{-- Metadata Riwayat --}}

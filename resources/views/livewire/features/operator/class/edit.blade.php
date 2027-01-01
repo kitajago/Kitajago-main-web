@@ -38,16 +38,59 @@
 
         {{-- Form Card --}}
         <form wire:submit="update" class="rounded-[24px] bg-surface-container-lowest shadow-sm p-6 sm:p-8 flex flex-col gap-6">
-            <div class="grid gap-4 md:grid-cols-2"><label class="block font-semibold">Layanan privat
-                <select wire:model.live="serviceType" class="mt-1 block w-full rounded-xl border border-jk-line p-2" >
-                    <option value="">Kelas historis</option>
-                    @foreach (\App\Models\Course::PrivateServices as $key => $service)
-                        <option wire:key="class-service-{{ $key }}" value="{{ $key }}">{{ $service['label'] }}</option>
-                    @endforeach
-                </select>
-                @error('serviceType') <span class="text-error">{{ $message }}</span> @enderror
-            </label>
-            <label>Tingkat / jenjang<input wire:model="level" class="block w-full rounded-xl border p-2" maxlength="100"></label></div>
+            @if (session('option_notice'))
+                <p role="status" class="rounded-xl bg-jk-lime-20 px-4 py-2.5 text-sm font-medium text-jk-navy">{{ session('option_notice') }}</p>
+            @endif
+            <div class="grid gap-4 md:grid-cols-2">
+                <div class="space-y-2">
+                    <label class="block font-semibold">Layanan / Program
+                        <select wire:model.live="serviceType" class="mt-1 block w-full rounded-xl border border-jk-line p-2">
+                            <option value="">Kelas historis</option>
+                            @foreach ($this->services as $key => $service)
+                                <option wire:key="class-service-{{ $key }}" value="{{ $key }}">
+                                    {{ $service['label'] }}@if ($service['capacity']) ({{ $service['capacity'][0] === $service['capacity'][1] ? $service['capacity'][0] : $service['capacity'][0].'–'.$service['capacity'][1] }} org)@endif
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('serviceType') <span class="text-error text-xs">{{ $message }}</span> @enderror
+                    </label>
+                    @if (auth()->user()->hasRole('admin'))
+                        <button type="button" wire:click="$toggle('showAddService')" class="text-xs font-semibold text-jk-blue hover:underline">+ Tambah layanan / program baru</button>
+                        @if ($showAddService)
+                            <div class="space-y-2 rounded-xl bg-surface-container-low p-3">
+                                <input wire:model="newServiceLabel" type="text" placeholder="Nama layanan (mis. KitaJago Semi-Private)" class="block w-full rounded-lg border border-jk-line bg-white px-3 py-1.5 text-xs">
+                                @error('newServiceLabel') <span class="text-error text-xs">{{ $message }}</span> @enderror
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input wire:model="newServiceMinQuota" type="number" min="1" max="200" placeholder="Min org (opsional)" class="block w-full rounded-lg border border-jk-line bg-white px-3 py-1.5 text-xs">
+                                    <input wire:model="newServiceMaxQuota" type="number" min="1" max="200" placeholder="Maks org (opsional)" class="block w-full rounded-lg border border-jk-line bg-white px-3 py-1.5 text-xs">
+                                </div>
+                                <button type="button" wire:click="addService" class="rounded-lg bg-jk-blue px-3 py-1.5 text-xs font-semibold text-white">Simpan Layanan</button>
+                            </div>
+                        @endif
+                    @endif
+                </div>
+                <div class="space-y-2">
+                    <label class="block font-semibold">Tingkat / Jenjang
+                        <select wire:model="level" class="mt-1 block w-full rounded-xl border border-jk-line p-2">
+                            <option value="">Pilih tingkat / jenjang</option>
+                            @foreach ($this->levels as $lvl)
+                                <option wire:key="class-level-{{ $lvl }}" value="{{ $lvl }}">{{ $lvl }}</option>
+                            @endforeach
+                        </select>
+                        @error('level') <span class="text-error text-xs">{{ $message }}</span> @enderror
+                    </label>
+                    @if (auth()->user()->hasRole('admin'))
+                        <button type="button" wire:click="$toggle('showAddLevel')" class="text-xs font-semibold text-jk-blue hover:underline">+ Tambah tingkat / jenjang baru</button>
+                        @if ($showAddLevel)
+                            <div class="flex gap-2 rounded-xl bg-surface-container-low p-3">
+                                <input wire:model="newLevelName" type="text" placeholder="Contoh: UTBK / TK / Alumni" class="flex-1 rounded-lg border border-jk-line bg-white px-3 py-1.5 text-xs">
+                                <button type="button" wire:click="addLevel" class="rounded-lg bg-jk-blue px-3 py-1.5 text-xs font-semibold text-white">Simpan</button>
+                            </div>
+                            @error('newLevelName') <span class="text-error text-xs">{{ $message }}</span> @enderror
+                        @endif
+                    @endif
+                </div>
+            </div>
 
             {{-- Section 1: Informasi Dasar --}}
             <div class="flex flex-col gap-4">
@@ -127,20 +170,26 @@
                     <h2 class="font-title-md text-jk-navy font-bold text-[16px]">Penugasan Guru & Kuota</h2>
                 </div>
 
-                {{-- Guru Pengampu --}}
-                <div class="flex flex-col gap-1.5">
+                {{-- Guru Pengampu (1 atau lebih) --}}
+                <div class="flex flex-col gap-2">
                     <label class="font-label-md text-on-surface font-semibold text-[13px]">
-                        Guru Pengampu Utama <span class="text-on-surface-variant font-normal">(Dapat ditentukan nanti)</span>
+                        Guru Pengampu <span class="text-on-surface-variant font-normal">(Bisa pilih 1 atau lebih guru)</span>
                     </label>
-                    <select wire:model="teacherId"
-                            class="h-11 px-4 rounded-xl bg-surface-container-low border border-transparent focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all">
-                        <option value="">— Belum Ditugaskan —</option>
-                        @foreach ($this->teachers as $teacher)
-                            <option value="{{ $teacher->id }}">{{ $teacher->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('teacherId')
-                        <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 rounded-xl bg-surface-container-low p-3 max-h-48 overflow-y-auto">
+                        @forelse ($this->teachers as $teacher)
+                            <label wire:key="class-teacher-{{ $teacher->id }}" class="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-[13px] cursor-pointer border border-transparent hover:border-jk-blue/30">
+                                <input type="checkbox" wire:model="teacherIds" value="{{ $teacher->id }}" class="rounded border-jk-line text-jk-blue focus:ring-jk-blue">
+                                <span class="truncate">{{ $teacher->name }}</span>
+                            </label>
+                        @empty
+                            <p class="text-xs text-on-surface-variant col-span-full">Belum ada akun guru terdaftar.</p>
+                        @endforelse
+                    </div>
+                    @error('teacherIds')
+                        <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
+                    @enderror
+                    @error('teacherIds.*')
+                        <span class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -156,6 +205,11 @@
                                    class="w-full h-11 pl-4 pr-16 rounded-xl bg-surface-container-low border {{ $errors->has('quota') ? 'border-error' : 'border-transparent' }} focus:outline-none focus:ring-2 focus:ring-jk-blue/25 font-body-sm text-on-surface text-[14px] transition-all" />
                             <span class="absolute right-4 text-on-surface-variant text-[13px] font-label-sm pointer-events-none">Orang</span>
                         </div>
+                        @if ($selectedCap = $this->services[$serviceType]['capacity'] ?? null)
+                            <span class="text-[11px] text-jk-blue font-medium">
+                                Menyesuaikan program: {{ $selectedCap[0] === $selectedCap[1] ? "otomatis {$selectedCap[0]} orang" : "rentang {$selectedCap[0]}–{$selectedCap[1]} orang" }}.
+                            </span>
+                        @endif
                         @error('quota')
                             <span data-swal-validation hidden style="display: none" class="font-label-sm text-error text-[12px]">{{ $message }}</span>
                         @enderror
